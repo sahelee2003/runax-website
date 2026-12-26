@@ -1,0 +1,110 @@
+---
+import { aboutOverview } from '@/data/about/overview';
+import { metadataFor } from '@/data/seo';
+import Layout from '@/layouts/Layout.astro';
+import PageBanner from '@/components/ui/PageBanner.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import Associates from '@/components/home/Associates.astro';
+import ChefButton from '@/components/ui/ChefButton.astro';
+import PageMotion from '@/components/ui/PageMotion.astro';
+
+const metadata = metadataFor(Astro.url.pathname);
+---
+<Layout {metadata}>
+  <PageBanner
+    heading="About Us"
+    tagline={aboutOverview.tagline}
+    subtagline={aboutOverview.subtagline}
+    image={aboutOverview.banner.src}
+    crumbs={[
+      { label: 'Home', url: '/' },
+      { label: 'About Us', url: '/about-us/' },
+    ]}
+  />
+
+  <!-- Intro -->
+  <section class="bg-white py-[clamp(3.2rem,6vw,5.25rem)]">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.15fr_0.9fr] lg:gap-14">
+        <div data-reveal>
+          <p class="mb-3! border-l-[3px] border-(--brand-red) pl-3 text-xs font-extrabold uppercase tracking-[.12em] text-(--brand-red)">
+            About Runax Institute
+          </p>
+          <h2 class="font-display text-[clamp(1.7rem,2.9vw,2.4rem)] font-semibold leading-[1.15] text-(--brand-deep)">
+            {aboutOverview.heading}
+          </h2>
+          <div class="mt-5 space-y-4 text-[1.02rem] leading-[1.8] text-(--body-text)">
+            {aboutOverview.introParagraphs.map((p) => <p>{p}</p>)}
+          </div>
+          <div class="mt-7">
+            <ChefButton href="/admissions/apply-online/">Join Us — Apply Online</ChefButton>
+          </div>
+        </div>
+        <div class="overflow-hidden rounded-3xl border border-(--line) bg-(--surface) p-2 shadow-[0_24px_56px_rgba(30,22,102,0.12)]" data-reveal>
+          <img
+            src={aboutOverview.image.src}
+            width={aboutOverview.image.width}
+            height={aboutOverview.image.height}
+            alt={aboutOverview.imageAlt}
+            class="aspect-[4/3.5] w-full rounded-2xl object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chairman Desk -->
+  <section class="relative overflow-clip bg-(--brand-deep) bg-[radial-gradient(ellipse_at_top_right,#3e3a9a_0%,transparent_58%)] py-[clamp(3.2rem,6vw,5.5rem)] text-white" id="chairman-desk">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-[0.78fr_1.4fr] lg:gap-14">
+        <div class="lg:sticky lg:top-28" data-reveal>
+          <div class="overflow-hidden rounded-3xl border border-white/20 bg-white/10 p-2 backdrop-blur-sm shadow-2xl">
+            <img
+              src={aboutOverview.chairman.image.src}
+              width={aboutOverview.chairman.image.width}
+              height={aboutOverview.chairman.image.height}
+              alt={aboutOverview.chairman.imageAlt}
+              loading="lazy"
+              class="aspect-[4/4.4] w-full rounded-2xl object-cover object-top"
+            />
+            <div class="px-4 py-4 text-center">
+              <p class="text-[.78rem] font-extrabold uppercase tracking-[.12em] text-[#ff8a8f]">Chairman</p>
+              <h3 class="mt-1! font-display text-[1.15rem] font-semibold text-white">{aboutOverview.chairman.name}</h3>
+            </div>
+          </div>
+        </div>
+        <div data-reveal>
+          <SectionHeading inverse eyebrow="Leadership Message" title={aboutOverview.chairman.title} />
+          <div class="mt-6 space-y-4 text-[1.01rem] leading-[1.82] text-white/85">
+            {aboutOverview.chairman.paragraphs.map((p) => <p>{p}</p>)}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who We Are / What Makes Us Different / Our Ideologies -->
+  <section class="bg-white py-[clamp(3.2rem,6vw,5.25rem)]">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 gap-7 lg:grid-cols-3" data-reveal>
+        {aboutOverview.pillars.map((pillar, i) => (
+          <article class="flex flex-col rounded-3xl border border-(--line) bg-(--surface) p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-(--brand-red)/40 hover:bg-white hover:shadow-[0_18px_42px_rgba(30,22,102,0.09)]">
+            <span class="mb-4 inline-flex size-10 items-center justify-center rounded-xl bg-(--brand) font-display text-sm font-bold text-white">
+              0{i + 1}
+            </span>
+            <h2 class="font-display text-[1.45rem] font-semibold text-(--brand-deep) before:mb-3 before:block before:h-[3px] before:w-10 before:rounded-full before:bg-(--brand-red)">
+              {pillar.title}
+            </h2>
+            <div class="mt-4 space-y-3 text-[.95rem] leading-[1.75] text-(--body-text)">
+              {pillar.paragraphs.map((p) => <p>{p}</p>)}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Associates -->
+  <Associates />
+  <PageMotion />
+</Layout>

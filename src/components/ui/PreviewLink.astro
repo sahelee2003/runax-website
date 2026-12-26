@@ -1,0 +1,11 @@
+---
+interface Props { image: ImageMetadata; caption: string; class?: string; enabled?: boolean }
+const { image, caption, enabled = true } = Astro.props;
+---
+{enabled ? (
+  <a href={image.src} data-gallery-item data-caption={caption} aria-haspopup="dialog"
+    aria-label={'Preview ' + caption}
+    class:list={['block cursor-pointer', Astro.props.class]}>
+    <slot />
+  </a>
+) : <slot />}

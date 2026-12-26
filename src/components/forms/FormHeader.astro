@@ -1,0 +1,11 @@
+---
+interface Props { title: string; titleId: string; noticeId: string; popup?: boolean }
+const { title, titleId, noticeId, popup } = Astro.props;
+---
+<header data-reveal class:list={[
+  '-mx-5 -mt-5 border-b border-(--line) bg-linear-to-r from-(--surface) to-white p-5',
+  popup ? 'sm:-mx-6 sm:-mt-6 sm:px-6' : 'rounded-t-3xl sm:-mx-8 sm:-mt-8 sm:px-8 sm:py-6',
+]}>
+  <h2 class:list={['mb-2! before:mb-3 before:block before:h-[3px] before:w-12 before:rounded-full before:bg-(--brand-red)', popup && 'text-[1.4rem] font-semibold text-(--brand-deep)']} id={titleId}>{title}</h2>
+  <p class="text-sm!" id={noticeId}>Fields marked <span class="font-bold text-(--brand-red)">*</span> are required.</p>
+</header>

@@ -1,0 +1,97 @@
+---
+import { Mail, Phone, CreditCard, Sparkles } from 'lucide-react';
+import logo from '../../assets/brand/runax-logo.webp';
+import { site, pageUrl } from '../../data/site';
+import { socialLinks } from '../../data/footer';
+import SiteNavigation from './SiteNavigation';
+import { navigation } from '../../data/navigation';
+---
+<div transition:persist="utility-bar" transition:animate="none" id="site-utility-bar" class="bg-(--brand-red) text-[.78rem] text-white">
+  <div class="container mx-auto px-4 flex min-h-[42px] flex-wrap items-center justify-between gap-x-5 gap-y-1 py-1.5">
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+      <a href={`mailto:${site.email}`} class="inline-flex items-center gap-1.5 font-medium text-white/95 hover:text-white hover:underline! max-sm:hidden">
+        <Mail size={13} aria-hidden="true" />
+        <span>{site.email}</span>
+      </a>
+      <a href={site.phoneHref} class="inline-flex items-center gap-1.5 font-bold text-white hover:underline!">
+        <Phone size={13} aria-hidden="true" />
+        <span>{site.phone}</span>
+      </a>
+      <div class="hidden md:flex items-center gap-2.5 border-l border-white/30 pl-4 text-xs">
+        {socialLinks.map(([label, url]) => (
+          <a href={url} target="_blank" rel="noopener noreferrer" class="text-white/90 hover:text-white hover:underline! transition-opacity">
+            {label}
+          </a>
+        ))}
+      </div>
+    </div>
+    <div class="flex items-center gap-3 font-bold">
+      <a href={pageUrl('/admissions/apply-online/')} class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-white hover:bg-white/25 transition-colors">
+        <Sparkles size={12} aria-hidden="true" />
+        <span>Admission Open {site.intake}</span>
+      </a>
+      <a href={pageUrl('/payment/')} class="inline-flex items-center gap-1.5 rounded-full bg-(--brand-deep) px-3 py-1 text-white hover:bg-(--brand-dark) transition-colors shadow-sm">
+        <CreditCard size={12} aria-hidden="true" />
+        <span>Quick Pay</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<header transition:persist="site-header" transition:animate="none" class="site-header group/header sticky top-0 z-40 border-b border-white/10 bg-(--brand)
+  [transition:background-color_240ms_ease,border-color_240ms_ease]
+  data-floating:top-2.5 data-floating:border-transparent data-floating:bg-transparent data-floating:pointer-events-none">
+  <div class="relative isolate container mx-auto px-5 max-[701px]:px-3.5 flex h-[78px] items-center justify-between gap-4 xl:gap-6 max-[1081px]:h-[72px] [&_astro-island]:contents
+    before:absolute before:inset-0 before:-z-1 before:pointer-events-none before:rounded-[20px] max-[701px]:before:rounded-[16px]
+    before:border before:border-transparent before:opacity-0 before:[transition:opacity_240ms_ease,box-shadow_240ms_ease]
+    group-data-floating/header:pointer-events-auto group-data-floating/header:w-[calc(100%-24px)] max-[701px]:group-data-floating/header:w-[calc(100%-16px)]
+    group-data-floating/header:before:opacity-100 group-data-floating/header:before:border-white/15 group-data-floating/header:before:bg-[#2d2b75f2]
+    group-data-floating/header:before:[box-shadow:0_14px_38px_rgba(18,13,66,0.34),0_2px_10px_rgba(18,13,66,0.18)]
+    supports-backdrop-filter:group-data-floating/header:before:backdrop-blur-xl">
+    <a class="shrink-0 flex max-w-[200px] items-center rounded-xl bg-white px-2.5 py-1.5 shadow-sm transition-transform duration-200 group-data-floating/header:scale-[0.94]" href="/" aria-label="Runax Institute home">
+      <img class="h-[44px] w-auto max-w-full object-contain max-[701px]:h-[36px]" src={logo.src} width={logo.width} height={logo.height} alt="Runax Institute" />
+    </a>
+    <noscript>
+      <style is:inline>.site-header astro-island { display: none !important; }</style>
+      <nav aria-label="Main navigation">
+        <details>
+          <summary class="cursor-pointer rounded-lg border border-white/25 bg-white/10 px-3 py-2 font-bold text-white">Menu</summary>
+          <div class="absolute inset-x-0 top-full max-h-[70svh] overflow-auto rounded-xl bg-white p-5 text-(--ink) shadow-xl [&_a]:block [&_a]:py-2.5 [&_summary]:cursor-pointer [&_summary]:py-2.5">
+            {navigation.map(item => item.groups ? (
+              <details>
+                <summary>{item.label}</summary>
+                {item.groups.map(group => (
+                  <div class="pl-4">
+                    <p class="font-bold text-(--brand)">{group.label}</p>
+                    {group.links.map(link => <a href={link.href}>{link.label}</a>)}
+                  </div>
+                ))}
+              </details>
+            ) : <a href={item.href}>{item.label}</a>)}
+          </div>
+        </details>
+      </nav>
+    </noscript>
+    <SiteNavigation items={navigation} currentPath={Astro.url.pathname} client:load />
+  </div>
+</header>
+
+<div id="navigation-portals" transition:persist="navigation-portals"></div>
+
+<script>
+  const utility = document.querySelector<HTMLElement>('#site-utility-bar');
+  const header = document.querySelector<HTMLElement>('.site-header');
+
+  if (utility && header) {
+    function updateHeader() {
+      const floating = window.scrollY >= Math.max(0, utility!.offsetHeight - 8);
+      header!.toggleAttribute('data-floating', floating);
+    }
+
+    updateHeader();
+    window.addEventListener('scroll', updateHeader, { passive: true });
+    window.addEventListener('resize', updateHeader);
+    window.addEventListener('pageshow', updateHeader);
+    document.addEventListener('astro:after-swap', updateHeader);
+  }
+</script>

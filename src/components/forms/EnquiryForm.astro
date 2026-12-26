@@ -1,0 +1,61 @@
+---
+import FormHeader from './FormHeader.astro';
+import FormActions from './FormActions.astro';
+import { control, fields, formCard, icon } from './styles';
+import { UserRound, Phone, Mail, Tag, MessageSquare } from 'lucide-react';
+interface Props { quick?: boolean }
+const { quick = false } = Astro.props;
+---
+<form class={quick ? 'mt-5 min-w-0 rounded-2xl border border-(--line) bg-white p-4 [&_label]:min-w-0' : formCard} method="dialog" id="enquiry" aria-labelledby="enquiry-title" aria-describedby="notice enquiry-note">
+  {quick ? (
+    <header class="flex flex-wrap items-center justify-between gap-1">
+      <h2 id="enquiry-title" class="text-xl!">Quick Enquiry</h2>
+      <span id="notice" class="text-xs text-(--body-text)">* Required</span>
+    </header>
+  ) : <FormHeader title="Send an Enquiry" titleId="enquiry-title" noticeId="notice" />}
+  <div class:list={[fields, quick ? 'mt-3! gap-2.5! [&_input]:min-h-11 [&_svg]:top-[13px]' : 'sm:grid-cols-2']} data-reveal>
+    <label class:list={[!quick && "col-span-full"]}><span class="sr-only">Full name</span>
+      <UserRound size={18} className={icon} aria-hidden="true" />
+      <input class={control} placeholder="Full name *" required name="text-812" autocomplete="name" maxlength="400" pattern=".*\S.*"/>
+    </label>
+    <label><span class="sr-only">Phone number</span>
+      <Phone size={18} className={icon} aria-hidden="true" />
+      <input class={control} type="tel" placeholder="Phone number *" required name="tel-743" autocomplete="tel" maxlength="400"/>
+    </label>
+    <label><span class="sr-only">Email address</span>
+      <Mail size={18} className={icon} aria-hidden="true" />
+      <input class={control} type="email" placeholder="Email address *" required name="email-812" autocomplete="email" maxlength="400"/>
+    </label>
+    {!quick && <label class="col-span-full"><span class="sr-only">Subject</span>
+      <Tag size={18} className={icon} aria-hidden="true" />
+      <input class={control} placeholder="Subject *" required name="text-769" maxlength="400" pattern=".*\S.*"/>
+    </label>}
+    <label class="col-span-full"><span class="sr-only">Message</span>
+      <MessageSquare size={18} className={icon} aria-hidden="true" />
+      <textarea class:list={[control, 'resize-y']} placeholder="Message *" required name="textarea-188" rows={quick ? 2 : 3} maxlength="2000"></textarea>
+    </label>
+  </div>
+  <FormActions noteId="enquiry-note" compact={quick} />
+</form>
+<script>
+  import { onPage } from '@/scripts/pageLifecycle';
+
+  onPage('#enquiry', () => {
+    const form = document.querySelector<HTMLFormElement>('#enquiry')!;
+    const result = form.querySelector('[role=status]')!;
+    const phone = form.querySelector<HTMLInputElement>('input[type=tel]')!;
+    const message = form.querySelector('textarea')!;
+    function validate() {
+      result.textContent = '';
+      phone.setCustomValidity(phone.value && !/^\+?\d{7,15}$/.test(phone.value.replace(/[\s().-]/g,'')) ? 'Enter a valid phone number.' : '');
+      message.setCustomValidity(message.value && !message.value.trim() ? 'Enter a message.' : '');
+    }
+    form.oninput = validate;
+    form.onsubmit = event => {
+      event.preventDefault();
+      validate();
+      if (form.reportValidity()) result.textContent = 'Details checked. Your message was not sent or saved.';
+    };
+    form.querySelector('button')!.disabled = false;
+  });
+</script>

@@ -1,0 +1,6 @@
+---
+import CoursePageTemplate from '@/components/programmes/CoursePageTemplate.astro';
+import { getCourseBySlug } from '@/data/programmes/courses';
+const course = getCourseBySlug('bca-course-in-kolkata');
+---
+<CoursePageTemplate {course} />

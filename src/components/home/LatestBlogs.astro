@@ -1,0 +1,44 @@
+---
+import { ArrowRight, Calendar, User } from 'lucide-react';
+import { articles, formatDate } from '@/data/blog';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+---
+<section class="bg-(--surface) py-[clamp(3.2rem,6vw,5.5rem)]" id="latest-blogs">
+  <div class="container mx-auto px-4">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <SectionHeading eyebrow="Insights & Updates" title="Latest Blogs" />
+      <a href="/blog/" class="inline-flex items-center gap-2 rounded-xl border border-(--brand)/20 bg-white px-4 py-2.5 text-sm font-bold text-(--brand) shadow-xs transition hover:border-(--brand-red) hover:text-(--brand-red)!">
+        View All Posts <ArrowRight size={16} aria-hidden="true" />
+      </a>
+    </div>
+
+    <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4" data-reveal>
+      {articles.slice(0, 4).map((post) => (
+        <article class="group flex flex-col overflow-hidden rounded-2xl border border-(--line) bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-(--brand)/30 hover:shadow-[0_18px_40px_rgba(30,22,102,0.1)]">
+          <a href={`/${post.slug}/`} class="block aspect-[16/10] overflow-hidden bg-(--surface-alt)">
+            <img
+              src={post.cover.src}
+              width={post.cover.width}
+              height={post.cover.height}
+              alt={post.heading}
+              loading="lazy"
+              class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+          </a>
+          <div class="flex flex-1 flex-col p-5">
+            <h3 class="font-display text-[1.03rem] font-semibold leading-snug text-(--brand-deep)">
+              <a href={`/${post.slug}/`}>{post.heading}</a>
+            </h3>
+            <p class="mt-2.5! line-clamp-3 text-[.88rem] leading-[1.6] text-(--body-text)">
+              {post.excerpt}
+            </p>
+            <div class="mt-auto flex items-center justify-between gap-2 border-t border-(--line) pt-3.5 text-[.78rem] text-(--body-text)" style="margin-top: 1rem;">
+              <span class="inline-flex items-center gap-1"><User size={13} className="text-(--brand)" aria-hidden="true" />{post.author}</span>
+              <time datetime={post.published} class="inline-flex items-center gap-1"><Calendar size={13} className="text-(--brand-red)" aria-hidden="true" />{formatDate(post.published)}</time>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,109 @@
+---
+import { X, ChevronLeft, ChevronRight } from 'lucide-react';
+interface Props { label?: string; singleImage?: boolean; lightbox?: boolean }
+const { label = 'Event viewer', singleImage = false, lightbox = false } = Astro.props;
+const button = 'cursor-pointer rounded-full bg-white/15 p-2.5 hover:bg-(--gold)';
+---
+<dialog data-media-viewer aria-label={label} data-lenis-prevent class:list={[
+  'm-auto max-h-[95dvh] text-white',
+  lightbox ? 'bg-transparent backdrop:bg-[#030c20ed]' : 'rounded-2xl bg-(--brand-deep) backdrop:bg-[#051a42dd]',
+  singleImage || lightbox ? 'w-fit max-w-[94vw] overflow-visible' : 'w-[min(94vw,68rem)]',
+]}>
+  <div data-stage class:list={[
+    '[&_iframe]:h-[min(70dvh,53vw)] [&_iframe]:w-full',
+    lightbox
+      ? 'touch-pan-y [&_img]:max-h-[calc(100dvh_-_9rem)] [&_img]:max-w-[94vw] [&_img]:w-auto [&_img]:h-auto md:[&_img]:max-w-[calc(100vw_-_10rem)]'
+      : singleImage
+      ? 'overflow-hidden rounded-2xl bg-white [&_img]:mx-auto [&_img]:h-auto [&_img]:max-h-[min(80dvh,calc(95dvh_-_7rem))] [&_img]:w-auto [&_img]:max-w-full'
+      : '[&_img]:h-[72dvh] [&_img]:w-full [&_img]:object-contain',
+  ]}></div>
+  <button data-close autofocus aria-label="Close viewer" class="fixed top-4 right-4 z-10 grid size-11 cursor-pointer place-items-center text-white"><X /></button>
+  {lightbox && (
+    <div class="fixed inset-x-0 bottom-3 flex items-center justify-center gap-5">
+      <button class:list={[button, 'md:fixed md:left-4 md:top-1/2 md:-translate-y-1/2']} aria-label="Previous image"><ChevronLeft /></button>
+      <p class="m-0! text-sm! text-white! tabular-nums" aria-live="polite"></p>
+      <button class:list={[button, 'md:fixed md:right-4 md:top-1/2 md:-translate-y-1/2']} aria-label="Next image"><ChevronRight /></button>
+    </div>
+  )}
+  {!singleImage && !lightbox && (
+  <div class="flex items-center gap-2 p-2.5">
+    <button class={button} aria-label="Previous image"><ChevronLeft/></button>
+    <button class={button} aria-label="Next image"><ChevronRight/></button>
+    <div class="min-w-0 flex-1 text-[0.94rem]">
+      <p class="text-[0.94rem]! leading-snug! text-white!" aria-live="polite"></p>
+      <a class="text-[#edf4ff] underline" hidden target="_blank" rel="noopener">Watch on YouTube</a>
+    </div>
+  </div>
+  )}
+</dialog>
+<script>
+  import { onPage } from '@/scripts/pageLifecycle';
+
+  onPage('[data-media-viewer]', () => {
+    const viewer = document.querySelector<HTMLDialogElement>('dialog[data-media-viewer]')!;
+    const stage = viewer.querySelector<HTMLElement>('[data-stage]')!;
+    const close = viewer.querySelector<HTMLButtonElement>('[data-close]')!;
+    close.onclick = () => viewer.close();
+    viewer.onclick = event => { if (event.target === viewer) viewer.close(); };
+    viewer.onclose = () => {
+      if (!viewer.open) stage.replaceChildren();
+    };
+    const [previous, next] = viewer.querySelectorAll('button:not([data-close])');
+    const youtube = viewer.querySelector('a');
+    let items: HTMLAnchorElement[] = [];
+    let index = 0;
+    function show(i: number) {
+      index = (i + items.length) % items.length;
+      const link = items[index];
+      const title = link.dataset.caption || link.querySelector('img')!.alt;
+      const video = link.dataset.video;
+      if (previous) {
+        previous.hidden = next.hidden = items.length < 2;
+        const count = (index + 1) + ' / ' + items.length;
+        viewer.querySelector('p')!.textContent = !youtube ? count : items.length > 1 ? count + ' · ' + title : title;
+        if (youtube) youtube.hidden = !video;
+      }
+      if (video && youtube) {
+        youtube.href = link.href;
+        const frame = document.createElement('iframe');
+        frame.src = 'https://www.youtube-nocookie.com/embed/' + video + '?autoplay=1';
+        frame.title = title;
+        frame.allow = 'autoplay; fullscreen; picture-in-picture';
+        stage.replaceChildren(frame);
+      } else {
+        const img = new Image();
+        img.alt = title;
+        img.src = link.href;
+        stage.replaceChildren(img);
+      }
+    }
+    document.querySelectorAll<HTMLAnchorElement>('[data-gallery-item]').forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !viewer.showModal) return;
+        event.preventDefault();
+        items = !previous || link.dataset.video ? [link] : Array.from(link.closest('[data-album]')!.querySelectorAll<HTMLAnchorElement>('[data-gallery-item]:not([hidden])'));
+        show(items.indexOf(link));
+        viewer.showModal();
+      });
+    });
+    if (!previous) return;
+    let start: Touch | undefined;
+    stage.addEventListener('touchstart', event => {
+      start = event.touches.length === 1 ? event.touches[0] : undefined;
+    });
+    stage.addEventListener('touchend', event => {
+      if (!start || items.length < 2) return;
+      const end = event.changedTouches[0];
+      const dx = end.clientX - start.clientX;
+      if (Math.abs(dx) > Math.max(48, Math.abs(end.clientY - start.clientY))) show(index + (dx < 0 ? 1 : -1));
+      start = undefined;
+    });
+    previous.onclick = () => show(index - 1);
+    next.onclick = () => show(index + 1);
+    viewer.onkeydown = event => {
+      if (items.length < 2) return;
+      if (event.key === 'ArrowLeft') show(index - 1);
+      if (event.key === 'ArrowRight') show(index + 1);
+    };
+  });
+</script>

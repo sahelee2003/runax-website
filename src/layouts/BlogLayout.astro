@@ -1,0 +1,45 @@
+---
+import { palette } from '@/components/ui/innerPage';
+import Layout from './Layout.astro';
+import PageMotion from '@/components/ui/PageMotion.astro';
+import { metadataFor } from '@/data/seo';
+import { site } from '@/data/site';
+import type { Post } from '@/data/blog';
+
+interface Props { post?: Post }
+const { post } = Astro.props;
+const metadata = metadataFor(Astro.url.pathname);
+const schema = post && {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BlogPosting',
+      headline: post.heading,
+      description: metadata.description,
+      mainEntityOfPage: metadata.canonical,
+      datePublished: post.published,
+      dateModified: post.modified,
+      image: new URL(metadata.image.path, site.origin).href,
+      author: {
+        '@type': post.author === site.shortName ? 'Organization' : 'Person',
+        name: post.author,
+      },
+      publisher: { '@id': site.origin + '/#organization' },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: ['Home', 'Blog', post.heading].map((name, i) => ({
+        '@type': 'ListItem', position: i + 1, name,
+        item: [site.origin + '/', site.origin + '/blog/', metadata.canonical][i],
+      })),
+    },
+  ],
+};
+---
+<Layout {metadata} mainClass={palette}>
+  <Fragment slot="head">
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\u003c')} />}
+  </Fragment>
+  <slot />
+  <PageMotion />
+</Layout>

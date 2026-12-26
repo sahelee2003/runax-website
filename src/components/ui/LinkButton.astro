@@ -1,0 +1,17 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+interface Props extends HTMLAttributes<'a'> { variant?: 'gold' | 'outline' | 'indigo'; }
+const { variant = 'gold', class: className, ...props } = Astro.props;
+const variants = {
+  gold: 'border-transparent bg-(--gold) text-white! hover:bg-(--gold-light) focus-visible:bg-(--gold-light)',
+  indigo: 'border-transparent bg-(--brand) text-white! hover:bg-(--brand-deep)',
+  outline: 'border-[#ffffff70] bg-[#ffffff08] text-white! hover:bg-[#ffffff18]',
+};
+---
+<a class:list={[
+  'link-button inline-flex min-h-[52px] items-center justify-center whitespace-nowrap rounded-[4px] border px-[26px] py-[14px] text-[.9375rem] font-bold',
+  'max-[701px]:min-h-12 max-[701px]:px-[18px] max-[701px]:py-[13px] max-[701px]:text-[.8125rem]',
+  '[transition:background_.2s,transform_.2s] hover:transform-[translateY(-2px)]',
+  variants[variant],
+  className,
+]} {...props}><slot /></a>

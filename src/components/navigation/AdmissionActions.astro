@@ -1,0 +1,43 @@
+---
+import ChefButton from '@/components/ui/ChefButton.astro';
+import { Phone, X } from 'lucide-react';
+import { site } from '@/data/site';
+import page from '@/data/admissions/application';
+import ApplicationForm from '@/components/forms/ApplicationForm.astro';
+const tab = 'flex min-h-12 items-center justify-center gap-2 font-bold text-white! transition-colors max-lg:flex-1 lg:w-12 lg:flex-col lg:py-4';
+---
+<nav aria-label="Admissions shortcuts" class="fixed right-0 z-30 flex overflow-hidden text-sm shadow-xl max-lg:inset-x-0 max-lg:bottom-0 max-lg:bg-(--brand-deep) max-lg:pb-[env(safe-area-inset-bottom)] lg:top-1/2 lg:-translate-y-1/2 lg:flex-col lg:rounded-l-2xl print:hidden">
+  <a href={site.phoneHref} class:list={[tab, 'bg-(--brand-deep) hover:bg-(--brand)']}>
+    <Phone size={18} aria-hidden="true" /> <span class="lg:[writing-mode:vertical-rl]">Call</span>
+  </a>
+  <ChefButton compact href="/admissions/apply-online/" aria-haspopup="dialog" aria-controls="apply-dialog" id="apply-shortcut"
+    class="min-h-12! rounded-none! text-sm! max-lg:flex-1 lg:w-12 lg:flex-col-reverse lg:py-4 lg:[&>span:first-child]:[writing-mode:vertical-rl] lg:[&>span:last-child]:border-0 lg:[&>span:last-child]:pl-0">
+    Apply Now
+  </ChefButton>
+</nav>
+<dialog id="apply-dialog" aria-labelledby="popup-form-title" data-lenis-prevent
+  class="scroll-pt-16 m-auto max-h-[90dvh] w-[min(94vw,34rem)] overscroll-contain rounded-2xl bg-white text-(--body-text) shadow-2xl backdrop:bg-[#120d42aa] backdrop:backdrop-blur-sm">
+  <div class="sticky top-0 z-10 flex items-center justify-between bg-(--brand-deep) py-1.5 pr-2 pl-5 font-bold text-white">
+    {page.heading}
+    <button type="button" autofocus aria-label="Close application form" class="grid size-11 cursor-pointer place-items-center rounded-full hover:bg-white/15"><X aria-hidden="true" /></button>
+  </div>
+  <ApplicationForm {page} popup />
+</dialog>
+<script>
+  import { onPage } from '@/scripts/pageLifecycle';
+
+  onPage('#apply-dialog', () => {
+    const dialog = document.querySelector<HTMLDialogElement>('#apply-dialog')!;
+    document.querySelector('#apply-shortcut')!.addEventListener('click', (event) => {
+      if (!(event instanceof MouseEvent) || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      dialog.showModal();
+    });
+    dialog.querySelector('button')!.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (event) => {
+      if (event.target !== dialog) return;
+      const rect = dialog.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+    });
+  });
+</script>

@@ -1,0 +1,105 @@
+---
+import { ArrowUp, Mail, MapPin, Phone, Send } from 'lucide-react';
+import logo from '../../assets/brand/footer-logo.webp';
+import { site, pageUrl } from '../../data/site';
+import { usefulLinks, courseLinks, socialLinks } from '../../data/footer';
+
+const heading = 'font-display font-semibold text-white mb-5! text-[1.08rem] after:mt-2.5 after:block after:h-[2.5px] after:w-9 after:rounded-full after:bg-(--brand-red)';
+const navLink = 'block py-1.5 text-white/80 hover:text-white! transition-colors';
+---
+<footer transition:persist="site-footer" transition:animate="none" class="site-footer bg-(--brand-dark) bg-[radial-gradient(ellipse_at_top_left,#2d2b75_0%,transparent_60%)] text-[.94rem] leading-[1.6] text-white/80" id="footer">
+  <div class="container mx-auto px-4">
+    <!-- Top contact strip -->
+    <div class="grid grid-cols-1 gap-6 border-b border-white/15 py-9 sm:grid-cols-2 lg:flex lg:items-center lg:justify-between" data-footer-reveal>
+      <a class="shrink-0" href="/" aria-label="Runax Institute home">
+        <img class="h-14 w-auto object-contain" src={logo.src} alt={site.name} width={logo.width} height={logo.height} loading="lazy" />
+      </a>
+      <a class="flex items-center gap-3 font-semibold text-white! hover:text-[#ff7b80]! transition-colors" href={site.phoneHref}>
+        <span class="grid size-10 place-items-center rounded-xl bg-(--brand-red)/20 text-(--brand-red)"><Phone size={18} aria-hidden="true" /></span>
+        <span><small class="block text-[.76rem] font-normal text-white/65">Call us</small>{site.phone} / {site.alternatePhone}</span>
+      </a>
+      <a class="flex items-center gap-3 font-semibold text-white! hover:text-[#ff7b80]! transition-colors" href={`mailto:${site.email}`}>
+        <span class="grid size-10 place-items-center rounded-xl bg-(--brand-red)/20 text-(--brand-red)"><Mail size={18} aria-hidden="true" /></span>
+        <span><small class="block text-[.76rem] font-normal text-white/65">Admissions Email</small>{site.email}</span>
+      </a>
+    </div>
+
+    <!-- Main grid -->
+    <div class="grid grid-cols-1 gap-10 py-[clamp(2.5rem,4vw,4rem)] sm:grid-cols-2 lg:grid-cols-[1.25fr_.75fr_1fr_1.2fr] lg:gap-10">
+      <div data-footer-reveal>
+        <h2 class={heading}>About Runax</h2>
+        <p class="text-[.92rem] leading-[1.7] text-white/75">
+          Runax Institute of Hotel Management is a global provider of world-class education, training and assessment services. We prepare you for professional life with our professional preparation program.
+        </p>
+        <address class="mt-5 not-italic text-[.92rem] text-white/80">
+          <strong class="mb-1 block text-white">{site.campusName}</strong>
+          {site.address}
+          <a class="mt-2 inline-flex items-center gap-1.5 font-semibold text-[#ff6f75]! hover:text-white! transition-colors" href={site.mapLink} target="_blank" rel="noopener noreferrer">
+            <MapPin size={15} aria-hidden="true" />View on Google Maps
+          </a>
+        </address>
+      </div>
+
+      <nav aria-label="Quick links" data-footer-reveal>
+        <h2 class={heading}>Quick Links</h2>
+        {usefulLinks.map(([label, path]) => <a class={navLink} href={pageUrl(path)}>{label}</a>)}
+      </nav>
+
+      <nav aria-label="Our courses" data-footer-reveal>
+        <h2 class={heading}>Our Courses</h2>
+        {courseLinks.map(([label, path]) => <a class={navLink} href={pageUrl(path)}>{label}</a>)}
+      </nav>
+
+      <div data-footer-reveal>
+        <h2 class={heading}>Subscribe to our Newsletter</h2>
+        <p class="mb-3! text-[.88rem] text-white/70">Get the latest admission notices and industry insights from Runax Institute.</p>
+        <form id="footer-newsletter" method="dialog" class="flex flex-col gap-2.5">
+          <label class="sr-only" for="newsletter-email">Email address</label>
+          <input id="newsletter-email" type="email" required placeholder="Enter your email address"
+            class="h-11 rounded-xl border border-white/20 bg-white/10 px-3.5 text-sm text-white placeholder:text-white/55 focus:border-(--brand-red) focus:bg-white/15 focus:outline-none" />
+          <button type="submit" class="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-(--brand-red) px-5 text-sm font-bold text-white hover:bg-(--brand-red-deep) transition-colors">
+            <Send size={15} aria-hidden="true" /> Subscribe
+          </button>
+          <p class="text-xs text-white/75 empty:hidden" role="status"></p>
+        </form>
+
+        <div class="mt-6 border-t border-white/15 pt-4">
+          <p class="mb-2! text-[.82rem] font-bold uppercase tracking-[.08em] text-white/90">Follow us on</p>
+          <div class="flex flex-wrap gap-x-4 gap-y-1 text-[.88rem]">
+            {socialLinks.map(([label, url]) => (
+              <a class="text-white/80 hover:text-[#ff6f75]! transition-colors" href={url} target="_blank" rel="noopener noreferrer">{label}</a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="flex flex-col flex-wrap items-start gap-3 border-t border-white/15 py-5 text-[.82rem] text-white/70 sm:flex-row sm:items-center sm:gap-6">
+      <p class="mr-auto!">© Runax. All Rights Reserved 23-2026</p>
+      <a class="hover:text-white!" href={pageUrl('/privacy-policy/')}>Privacy Policy</a>
+      <a class="hover:text-white!" href="https://keylines.net/" target="_blank" rel="noopener noreferrer">Designed &amp; Developed by KEYLINE</a>
+      <a class="inline-flex min-h-9 items-center gap-1.5 font-semibold text-white! hover:text-[#ff6f75]!" href="#top">
+        Back to top <ArrowUp size={15} aria-hidden="true" />
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#footer-newsletter');
+  if (form) {
+    const status = form.querySelector<HTMLElement>('[role=status]')!;
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (form.reportValidity()) {
+        status.textContent = 'Thank you! Preview mode — subscription is not sent.';
+        form.reset();
+      }
+    });
+  }
+  document.addEventListener('astro:before-swap', () => {
+    const active = document.activeElement;
+    if (active instanceof HTMLElement && active.closest('#footer')) active.blur();
+  });
+</script>

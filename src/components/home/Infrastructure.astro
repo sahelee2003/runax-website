@@ -1,0 +1,38 @@
+---
+import { Maximize2 } from 'lucide-react';
+import { infrastructure } from '@/data/home';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+---
+<section class="bg-(--surface) py-[clamp(3.2rem,6vw,5.5rem)]" id="our-infrastructure">
+  <div class="container mx-auto px-4">
+    <SectionHeading center eyebrow="World-Class Campus" title={infrastructure.heading} description={infrastructure.description} />
+
+    <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3" data-album="infrastructure" data-reveal>
+      {infrastructure.items.map((item) => (
+        <a
+          href={item.image.src}
+          data-gallery-item
+          data-caption={item.label}
+          class="group overflow-hidden rounded-2xl bg-white shadow-[0_8px_24px_rgba(30,22,102,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_32px_rgba(30,22,102,0.11)]"
+        >
+          <div class="aspect-[4/3] overflow-hidden">
+            <img
+              src={item.image.src}
+              width={item.image.width}
+              height={item.image.height}
+              alt={item.label}
+              loading="lazy"
+              class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+          </div>
+          <div class="flex items-center justify-between gap-3 bg-white px-5 py-4">
+            <h3 class="font-display text-[1.02rem] font-semibold text-(--brand-deep)">{item.label}</h3>
+            <span class="grid size-8 shrink-0 place-items-center rounded-lg bg-(--surface) text-(--brand) transition-colors group-hover:bg-(--brand-red) group-hover:text-white">
+              <Maximize2 size={15} aria-hidden="true" />
+            </span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

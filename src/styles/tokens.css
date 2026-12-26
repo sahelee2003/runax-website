@@ -1,0 +1,18 @@
+:root {
+  --brand: #2d2b75;
+  --brand-deep: #1e1666;
+  --brand-dark: #120d42;
+  --brand-light: #3e3a9a;
+  --brand-blue: #09276f;
+  --brand-red: #ed1c24;
+  --brand-red-deep: #c0121a;
+  --brand-red-soft: #fff1f2;
+  --gold: #ed1c24;
+  --gold-light: #ff4f56;
+  --gold-soft: #fff1f2;
+  --ink: #1a1a2e;
+  --body-text: #4a5168;
+  --surface: #f5f6fc;
+  --surface-alt: #ebedf7;
+  --line: #d9dced;
+}

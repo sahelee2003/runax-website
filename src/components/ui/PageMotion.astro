@@ -1,0 +1,13 @@
+<script>
+  import { onPage } from '@/scripts/pageLifecycle';
+  import { gsap } from 'gsap';
+  import { initScrollMotion } from '../../scripts/scrollMotion';
+
+  onPage('main', () => {
+    const media = gsap.matchMedia();
+    media.add('(prefers-reduced-motion: no-preference)', () =>
+      initScrollMotion('a[href="#top"]', 'main [data-reveal], .article-body > :is(h2,h3), footer [data-footer-reveal]', 16)
+    );
+    return () => media.revert();
+  });
+</script>

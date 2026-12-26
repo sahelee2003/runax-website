@@ -1,0 +1,135 @@
+---
+import { UserRound, Phone, Mail, GraduationCap, MapPin, BookOpen, CalendarDays, ShieldCheck } from 'lucide-react';
+import application from '@/data/admissions/application';
+import { metadataFor } from '@/data/seo';
+import Layout from '@/layouts/Layout.astro';
+import PageBanner from '@/components/ui/PageBanner.astro';
+import FormHeader from '@/components/forms/FormHeader.astro';
+import FormActions from '@/components/forms/FormActions.astro';
+import { control, fields, formCard, icon } from '@/components/forms/styles';
+import PageMotion from '@/components/ui/PageMotion.astro';
+
+const metadata = metadataFor(Astro.url.pathname);
+const select = `${control} appearance-none cursor-pointer truncate pr-10 bg-no-repeat bg-[position:right_.75rem_center] bg-[length:1.125rem]`;
+const days = Array.from({ length: 31 }, (_, i) => i + 1);
+const years = Array.from({ length: application.lastYear - application.firstYear + 1 }, (_, i) => application.firstYear + i);
+---
+<Layout {metadata}>
+  <PageBanner
+    heading={application.heading}
+    tagline={application.tagline}
+    subtagline={application.subtagline}
+    image={application.banner.src}
+    crumbs={[
+      { label: 'Home', url: '/' },
+      { label: 'Apply Online', url: '/admissions/apply-online/' },
+    ]}
+  />
+
+  <section class="bg-(--surface) py-[clamp(3rem,5.5vw,5rem)]">
+    <div class="container mx-auto max-w-4xl px-4">
+      <form class={formCard} method="dialog" id="admission-online-form" aria-labelledby="admission-form-title">
+        <FormHeader title={application.formTitle} titleId="admission-form-title" noticeId="admission-notice" />
+
+        <div class={`${fields} sm:grid-cols-2`}>
+          <label class="col-span-full"><span class="sr-only">Course Applied for</span>
+            <GraduationCap size={18} className={icon} aria-hidden="true" />
+            <select class={select} name="course_applied" required>
+              <option value="">Course Applied for *</option>
+              {application.courses.map((course) => <option value={course}>{course}</option>)}
+            </select>
+          </label>
+          <label><span class="sr-only">First Name</span>
+            <UserRound size={18} className={icon} aria-hidden="true" />
+            <input class={control} type="text" name="first_name" placeholder="First Name *" required maxlength="100" />
+          </label>
+          <label><span class="sr-only">Middle Name</span>
+            <UserRound size={18} className={icon} aria-hidden="true" />
+            <input class={control} type="text" name="middle_name" placeholder="Middle Name *" required maxlength="100" />
+          </label>
+          <label><span class="sr-only">Surname</span>
+            <UserRound size={18} className={icon} aria-hidden="true" />
+            <input class={control} type="text" name="sur_name" placeholder="Surname *" required maxlength="100" />
+          </label>
+          <label><span class="sr-only">Mobile Number</span>
+            <Phone size={18} className={icon} aria-hidden="true" />
+            <input class={control} type="tel" name="mobile_no" placeholder="Mobile Number *" required maxlength="20" />
+          </label>
+          <label class="col-span-full"><span class="sr-only">E-Mail ID</span>
+            <Mail size={18} className={icon} aria-hidden="true" />
+            <input class={control} type="email" name="email_id" placeholder="E-Mail ID *" required maxlength="150" />
+          </label>
+          <label class="col-span-full"><span class="sr-only">Address for Correspondence</span>
+            <MapPin size={18} className={icon} aria-hidden="true" />
+            <textarea class={`${control} resize-y`} name="address_corr" placeholder="Address for Correspondence *" rows="3" required maxlength="1000"></textarea>
+          </label>
+
+          <fieldset class="col-span-full min-w-0">
+            <legend class="mb-2 flex items-center gap-2 text-sm font-bold text-(--brand-deep)">
+              <CalendarDays size={16} className="text-(--brand-red)" aria-hidden="true" />
+              Date of Birth *
+            </legend>
+            <div class="grid grid-cols-[1fr_1.4fr_1.1fr] gap-2.5 sm:gap-4">
+              <label><span class="sr-only">Date</span>
+                <select class={select} name="date" required>
+                  <option value="">Date</option>
+                  {days.map((d) => <option value={d}>{d}</option>)}
+                </select>
+              </label>
+              <label><span class="sr-only">Month</span>
+                <select class={select} name="month" required>
+                  <option value="">Month</option>
+                  {application.months.map((m) => <option value={m}>{m}</option>)}
+                </select>
+              </label>
+              <label><span class="sr-only">Year</span>
+                <select class={select} name="yearac" required>
+                  <option value="">Year</option>
+                  {years.map((y) => <option value={y}>{y}</option>)}
+                </select>
+              </label>
+            </div>
+          </fieldset>
+
+          <label class="col-span-full"><span class="sr-only">Present qualification</span>
+            <BookOpen size={18} className={icon} aria-hidden="true" />
+            <input class={control} type="text" name="qualification" placeholder="Present qualification *" required maxlength="200" />
+          </label>
+        </div>
+
+        <div class="mt-6 rounded-2xl border border-(--line) bg-(--surface) p-5">
+          <div class="flex items-start gap-3">
+            <ShieldCheck size={20} className="mt-0.5 shrink-0 text-(--brand-red)" aria-hidden="true" />
+            <div>
+              <h3 class="font-display text-sm font-bold uppercase tracking-[.08em] text-(--brand-deep)">Declaration</h3>
+              <p class="mt-1.5! text-[.92rem] leading-[1.65] text-(--body-text)">{application.declaration}</p>
+            </div>
+          </div>
+        </div>
+
+        <FormActions noteId="admission-note" />
+      </form>
+    </div>
+  </section>
+
+  <PageMotion />
+</Layout>
+
+<style>
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%232d2b75' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E");
+  }
+</style>
+
+<script>
+  import { onPage } from '@/scripts/pageLifecycle';
+  onPage('#admission-online-form', () => {
+    const form = document.querySelector<HTMLFormElement>('#admission-online-form')!;
+    const status = form.querySelector<HTMLElement>('[role=status]')!;
+    form.querySelector<HTMLButtonElement>('button[type=submit]')!.disabled = false;
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (form.reportValidity()) status.textContent = 'Application details checked. Preview only — nothing was sent or saved.';
+    });
+  });
+</script>

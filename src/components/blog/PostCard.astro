@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import { ArrowUpRight } from 'lucide-react';
+import { formatDate, type Post } from '@/data/blog';
+
+interface Props { post: Post; eager?: boolean; compact?: boolean }
+const { post, eager, compact = false } = Astro.props;
+const Heading = compact ? 'h3' : 'h2';
+---
+<article class="min-w-0 overflow-hidden rounded-3xl border border-white/90 bg-white/80 supports-backdrop-filter:bg-white/55 backdrop-blur-xl
+  shadow-[inset_0_2px_3px_#ffffffcc,0_10px_32px_#09285b10] motion-safe:transition-shadow hover:shadow-[inset_0_2px_3px_#fff,0_14px_36px_#09285b20]" data-reveal>
+  <a class:list={['group flex h-full flex-col focus-visible:-outline-offset-4', compact && 'lg:flex-row lg:items-center lg:gap-3 lg:p-2.5']} href={'/' + post.slug + '/'}>
+    <div class:list={['mx-2.5 mt-2.5 overflow-hidden rounded-2xl', compact && 'lg:m-0 lg:w-[24%] lg:shrink-0 lg:rounded-xl lg:[&_img]:aspect-square']}>
+      <Image src={post.cover} widths={[480, 768, 1024]} sizes="(max-width: 671px) 94vw, (max-width: 1023px) 46vw, 32vw"
+        alt="" loading={eager ? 'eager' : 'lazy'}
+        class="aspect-[2.15] h-auto w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.04]" />
+    </div>
+    <div class:list={['flex flex-1 flex-col', compact ? 'p-5 lg:p-0' : 'p-[clamp(1.2rem,2vw,2rem)]']}>
+      <time class:list={['flex items-center gap-2.5 text-sm font-bold text-(--body-text) before:h-[3px] before:w-7 before:bg-(--gold)', compact && 'lg:hidden']} datetime={post.published}>
+        {formatDate(post.published)}
+      </time>
+      <Heading class:list={[
+        'my-3 leading-[1.36]! tracking-tight! normal-case!',
+        compact ? 'font-[Poppins,Lato,sans-serif] text-[1.05rem] lg:text-[.96rem] lg:my-0 lg:group-hover:text-(--brand) font-semibold text-(--brand-deep)' : 'text-[clamp(1.18rem,1.45vw,1.5rem)]!',
+      ]}>{post.heading}</Heading>
+      {!compact && <p class="line-clamp-3 leading-[1.65] text-(--body-text)">{post.excerpt}</p>}
+      <span class:list={['mt-auto flex items-center gap-2 pt-4 font-bold text-(--brand) motion-safe:transition-colors group-hover:text-(--gold)', compact && 'lg:hidden']}>Read More <ArrowUpRight size={18} className="motion-safe:transition-transform motion-safe:group-hover:translate-x-1 motion-safe:group-hover:-translate-y-1"/></span>
+    </div>
+  </a>
+</article>

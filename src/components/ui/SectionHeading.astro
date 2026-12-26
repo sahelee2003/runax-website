@@ -1,0 +1,23 @@
+---
+import { markedEyebrow } from '@/components/ui/typography';
+interface Props { inverse?: boolean; eyebrow?: string; title: string; description?: string; center?: boolean }
+const { inverse, eyebrow, title, description, center = false } = Astro.props;
+---
+<div class:list={['section-heading', center && 'mx-auto max-w-3xl text-center']}>
+  {eyebrow && (
+    <p class:list={[
+      markedEyebrow,
+      'mb-3!',
+      center && 'justify-center',
+      inverse ? 'text-[#ff8a8f]' : 'text-(--brand-red)',
+    ]}>{eyebrow}</p>
+  )}
+  <h2 class:list={[center ? 'mx-auto max-w-[760px]' : 'max-w-[700px]', inverse && 'text-white!']}>{title}<slot /></h2>
+  {description && (
+    <p class:list={[
+      'mt-4! text-[1.05rem] leading-[1.75]',
+      center && 'mx-auto max-w-[64ch]',
+      inverse ? 'text-white/80' : 'text-(--body-text)',
+    ]}>{description}</p>
+  )}
+</div>

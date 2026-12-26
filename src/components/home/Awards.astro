@@ -1,0 +1,107 @@
+---
+import { ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
+import { awards } from '@/data/home';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+---
+<section class="bg-white py-[clamp(3.2rem,6vw,5.5rem)]" id="our-awards">
+  <div class="container mx-auto px-4">
+    <SectionHeading center eyebrow="Recognition & Honours" title={awards.heading} description={awards.description} />
+
+    <div class="relative mt-10 px-11 sm:px-14" data-awards-slider data-reveal>
+      <button
+        type="button"
+        data-awards-prev
+        aria-label="Previous awards"
+        class="absolute left-0 top-1/2 z-10 grid size-10 -translate-y-1/2 place-items-center rounded-full bg-white text-(--brand-deep) shadow-[0_6px_18px_rgba(30,22,102,0.14)] ring-1 ring-(--line) transition hover:bg-(--brand-red) hover:text-white hover:ring-(--brand-red) sm:size-11"
+      >
+        <ChevronLeft size={22} aria-hidden="true" />
+      </button>
+
+      <div
+        data-awards-track
+        data-album="awards"
+        class="-mx-2 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-2 py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {awards.items.map((item) => (
+          <a
+            href={item.image.src}
+            data-gallery-item
+            data-caption={item.label}
+            class="group relative w-[86%] shrink-0 snap-start overflow-hidden rounded-2xl bg-(--surface) p-2.5 shadow-[0_8px_24px_rgba(30,22,102,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_32px_rgba(30,22,102,0.12)] sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)]"
+          >
+            <div class="aspect-[4/3] overflow-hidden rounded-xl bg-white">
+              <img
+                src={item.image.src}
+                width={item.image.width}
+                height={item.image.height}
+                alt={item.label}
+                loading="lazy"
+                class="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+            <span aria-hidden="true" class="absolute right-4 bottom-4 grid size-8 place-items-center rounded-lg bg-(--brand-deep)/85 text-white opacity-0 backdrop-blur-xs transition-opacity group-hover:opacity-100">
+              <Maximize2 size={14} />
+            </span>
+          </a>
+        ))}
+      </div>
+
+      <button
+        type="button"
+        data-awards-next
+        aria-label="Next awards"
+        class="absolute right-0 top-1/2 z-10 grid size-10 -translate-y-1/2 place-items-center rounded-full bg-white text-(--brand-deep) shadow-[0_6px_18px_rgba(30,22,102,0.14)] ring-1 ring-(--line) transition hover:bg-(--brand-red) hover:text-white hover:ring-(--brand-red) sm:size-11"
+      >
+        <ChevronRight size={22} aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { onPage } from '@/scripts/pageLifecycle';
+
+  onPage('[data-awards-slider]', () => {
+    const track = document.querySelector<HTMLElement>('[data-awards-track]');
+    const prev = document.querySelector<HTMLButtonElement>('[data-awards-prev]');
+    const next = document.querySelector<HTMLButtonElement>('[data-awards-next]');
+    if (!track || !prev || !next) return;
+
+    const slides = Array.from(track.children) as HTMLElement[];
+    if (slides.length < 2) return;
+
+    const behavior = () =>
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
+    const getStep = () => {
+      const gap = parseFloat(getComputedStyle(track).gap || '20');
+      return slides[0].offsetWidth + gap;
+    };
+
+    const getPageStep = () => {
+      const step = getStep();
+      const visible = Math.max(1, Math.round(track.clientWidth / step));
+      return step * visible;
+    };
+
+    const onPrev = () => {
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+      const target = track.scrollLeft <= 2 ? maxScroll : Math.max(0, track.scrollLeft - getPageStep());
+      track.scrollTo({ left: target, behavior: behavior() });
+    };
+
+    const onNext = () => {
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+      const target = track.scrollLeft >= maxScroll - 2 ? 0 : Math.min(maxScroll, track.scrollLeft + getPageStep());
+      track.scrollTo({ left: target, behavior: behavior() });
+    };
+
+    prev.addEventListener('click', onPrev);
+    next.addEventListener('click', onNext);
+
+    return () => {
+      prev.removeEventListener('click', onPrev);
+      next.removeEventListener('click', onNext);
+    };
+  });
+</script>

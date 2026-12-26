@@ -1,0 +1,44 @@
+---
+interface Props {
+  items: readonly { id: string; question: string; answer: string | readonly string[] }[];
+}
+const { items } = Astro.props;
+---
+<div class="relative z-6 space-y-[13px]">
+  {items.map((item, index) => (
+    <details name="ihm-faq" id={item.id} open={index === 0}
+      class="group before:absolute before:inset-0 before:-z-1 before:rounded-[inherit] before:bg-[linear-gradient(120deg,#082654,#103c78)] before:opacity-0 open:before:opacity-100
+        motion-safe:[transition:color_220ms,border-color_220ms,box-shadow_280ms] motion-safe:before:[transition:opacity_220ms] relative isolate scroll-mt-28 rounded-2xl border border-[#dfe8f7] bg-white/95 px-4 shadow-[0_6px_20px_#17387308] open:border-transparent open:text-white open:shadow-[0_9px_20px_#0a28541c] sm:px-6">
+      <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-[18px] font-bold leading-normal lg:text-lg [&::-webkit-details-marker]:hidden">
+        {item.question}
+        <span aria-hidden="true" class="motion-safe:[transition:background-color_220ms,color_220ms] grid size-8 shrink-0 place-items-center rounded-full bg-[#edf4ff] text-[#09376b] group-open:bg-white/15 group-open:text-white">
+          <span class="col-start-1 row-start-1 h-0.5 w-3 bg-current"></span>
+          <span class="col-start-1 row-start-1 h-3 w-0.5 bg-current group-open:scale-y-0 motion-safe:transition-transform"></span>
+        </span>
+      </summary>
+      <div class="overflow-hidden">
+        {[item.answer].flat().map(line => (
+          <p class="pb-3 last:pb-6 leading-[1.65] group-open:text-[#e1ecff] sm:max-w-[94%]">{line}</p>
+        ))}
+      </div>
+    </details>
+  ))}
+</div>
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    details::details-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 360ms cubic-bezier(.22,.8,.3,1),
+        opacity 220ms, content-visibility 360ms allow-discrete;
+    }
+    :global(#faq[data-jump]) details::details-content {
+      transition: none;
+    }
+    details[open]::details-content {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+  }
+</style>

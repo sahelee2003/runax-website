@@ -1,0 +1,127 @@
+---
+import { CheckCircle2, GraduationCap } from 'lucide-react';
+import type { CourseFamily } from '@/data/programmes/courses';
+import { metadataFor } from '@/data/seo';
+import Layout from '@/layouts/Layout.astro';
+import PageBanner from '@/components/ui/PageBanner.astro';
+import ChefButton from '@/components/ui/ChefButton.astro';
+import ContactMapSection from '@/components/forms/ContactMapSection.astro';
+import PageMotion from '@/components/ui/PageMotion.astro';
+
+interface Props {
+  course: CourseFamily;
+}
+const { course } = Astro.props;
+const metadata = metadataFor(Astro.url.pathname);
+---
+<Layout {metadata}>
+  <PageBanner
+    heading={course.heading}
+    tagline={course.tagline}
+    subtagline={course.subtagline}
+    image={course.banner.src}
+    crumbs={[
+      { label: 'Home', url: '/' },
+      { label: 'Courses', url: '/courses/' },
+      { label: course.cardTitle, url: course.path },
+    ]}
+  />
+
+  <!-- Overview -->
+  <section class="bg-white py-[clamp(3rem,5.5vw,5rem)]">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-14">
+        <div class="overflow-hidden rounded-3xl border border-(--line) bg-(--surface) p-2 shadow-[0_20px_50px_rgba(30,22,102,0.1)]" data-reveal>
+          <img
+            src={course.introImage.src}
+            width={course.introImage.width}
+            height={course.introImage.height}
+            alt={course.heading}
+            class="aspect-[4/3] w-full rounded-2xl object-cover"
+          />
+        </div>
+        <div data-reveal>
+          <p class="mb-3! inline-flex items-center gap-1.5 border-l-[3px] border-(--brand-red) pl-3 text-xs font-extrabold uppercase tracking-[.12em] text-(--brand-red)">
+            <GraduationCap size={14} aria-hidden="true" />
+            Program Overview
+          </p>
+          <h2 class="font-display text-[clamp(1.75rem,3vw,2.45rem)] font-semibold leading-[1.15] text-(--brand-deep)">
+            {course.heading}
+          </h2>
+          <div class="mt-5 space-y-4 text-[1.02rem] leading-[1.78] text-(--body-text)">
+            {course.introParagraphs.map((p) => <p>{p}</p>)}
+          </div>
+          <div class="mt-7">
+            <ChefButton href="/admissions/apply-online/">Apply Online</ChefButton>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Qualification Cards -->
+  <section class="bg-(--surface) py-[clamp(3rem,5.5vw,5rem)] border-y border-(--line)">
+    <div class="container mx-auto px-4">
+      <div class="mx-auto max-w-2xl text-center mb-10" data-reveal>
+        <p class="mb-2! text-xs font-extrabold uppercase tracking-[.12em] text-(--brand-red)">Programs &amp; Eligibility</p>
+        <h2 class="font-display text-[clamp(1.65rem,2.8vw,2.35rem)] font-semibold text-(--brand-deep)">
+          Available {course.cardTitle} Options
+        </h2>
+      </div>
+
+      <div class="space-y-8">
+        {course.qualifications.map((q, idx) => (
+          <article
+            id={q.id}
+            class="scroll-mt-28 grid grid-cols-1 items-center gap-8 overflow-hidden rounded-3xl border border-(--line) bg-white p-5 shadow-[0_14px_40px_rgba(30,22,102,0.06)] sm:p-7 lg:grid-cols-[0.9fr_1.25fr] lg:gap-10"
+            data-reveal
+          >
+            <div class:list={['overflow-hidden rounded-2xl', idx % 2 === 1 && 'lg:order-2']}>
+              <img
+                src={q.image.src}
+                width={q.image.width}
+                height={q.image.height}
+                alt={q.imageAlt}
+                loading="lazy"
+                class="aspect-[4/3] w-full object-cover"
+              />
+            </div>
+            <div class:list={[idx % 2 === 1 && 'lg:order-1']}>
+              <p class="text-xs font-extrabold uppercase tracking-[.12em] text-(--brand-red)">{q.level}</p>
+              <h3 class="mt-1! font-display text-[clamp(1.45rem,2.4vw,1.95rem)] font-semibold text-(--brand-deep)">
+                {q.title}
+              </h3>
+              <p class="mt-4! text-[.99rem] leading-[1.78] text-(--body-text)">{q.description}</p>
+
+              <div class="mt-5 rounded-2xl border border-(--line) bg-(--surface) p-5">
+                <h4 class="mb-2! font-display text-sm font-bold uppercase tracking-[.08em] text-(--brand-deep)">Eligibility</h4>
+                {Array.isArray(q.eligibility) ? (
+                  <ul class="space-y-1.5 text-[.94rem] text-(--ink)">
+                    {q.eligibility.map((item) => (
+                      <li class="flex items-start gap-2">
+                        <CheckCircle2 size={17} className="mt-0.5 shrink-0 text-(--brand-red)" aria-hidden="true" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p class="flex items-start gap-2 text-[.95rem] text-(--ink)">
+                    <CheckCircle2 size={17} className="mt-1 shrink-0 text-(--brand-red)" aria-hidden="true" />
+                    <span>{q.eligibility}</span>
+                  </p>
+                )}
+              </div>
+
+              <div class="mt-6">
+                <ChefButton href="/admissions/apply-online/">Apply Now</ChefButton>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ContactMapSection heading="Write to Us" id={`${course.slug}-contact`} />
+  <PageMotion />
+</Layout>

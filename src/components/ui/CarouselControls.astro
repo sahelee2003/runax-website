@@ -1,0 +1,12 @@
+---
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+
+interface Props {
+  target: string;
+  label: string;
+}
+const { target, label } = Astro.props;
+const button = 'grid size-11 place-items-center rounded-[50%] bg-(--brand) text-white disabled:bg-(--accent) disabled:text-(--brand) disabled:cursor-default!';
+---
+<button class={button} type="button" aria-label={'Previous ' + label} aria-controls={target}><ArrowLeft size={20}/></button>
+<button class={button} type="button" aria-label={'Next ' + label} aria-controls={target}><ArrowRight size={20}/></button>

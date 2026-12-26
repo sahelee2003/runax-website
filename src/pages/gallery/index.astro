@@ -1,0 +1,96 @@
+---
+import { Maximize2, Play } from 'lucide-react';
+import { galleryData } from '@/data/gallery/media';
+import { metadataFor } from '@/data/seo';
+import Layout from '@/layouts/Layout.astro';
+import PageBanner from '@/components/ui/PageBanner.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import MediaViewer from '@/components/ui/MediaViewer.astro';
+import PageMotion from '@/components/ui/PageMotion.astro';
+
+const metadata = metadataFor(Astro.url.pathname);
+---
+<Layout {metadata}>
+  <PageBanner
+    heading={galleryData.heading}
+    tagline={galleryData.tagline}
+    subtagline={galleryData.subtagline}
+    image={galleryData.banner.src}
+    crumbs={[
+      { label: 'Home', url: '/' },
+      { label: 'Gallery', url: '/gallery/' },
+    ]}
+  />
+
+  {galleryData.albums.map((album, idx) => (
+    <section
+      id={album.id}
+      class:list={['py-[clamp(3rem,5.5vw,5rem)]', idx % 2 === 0 ? 'bg-white' : 'bg-(--surface) border-y border-(--line)']}
+    >
+      <div class="container mx-auto px-4">
+        <SectionHeading eyebrow="Photo Gallery" title={album.title} />
+
+        <div class="mt-9 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4" data-album={album.id} data-reveal>
+          {album.photos.map((photo) => (
+            <a
+              href={photo.image.src}
+              data-gallery-item
+              data-caption={photo.alt}
+              class="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-(--line) bg-(--surface-alt) shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_rgba(30,22,102,0.14)]"
+            >
+              <img
+                src={photo.image.src}
+                width={photo.image.width}
+                height={photo.image.height}
+                alt={photo.alt}
+                loading="lazy"
+                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <div aria-hidden="true" class="absolute inset-0 bg-(--brand-dark)/0 transition-colors group-hover:bg-(--brand-dark)/35"></div>
+              <span aria-hidden="true" class="absolute right-3 bottom-3 grid size-9 place-items-center rounded-xl bg-(--brand-red) text-white opacity-0 shadow-md transition-opacity group-hover:opacity-100">
+                <Maximize2 size={16} />
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <!-- Our Media Videos -->
+  <section class="relative overflow-clip bg-(--brand-deep) bg-[radial-gradient(ellipse_at_top_right,#3e3a9a_0%,transparent_58%)] py-[clamp(3.2rem,6vw,5.5rem)] text-white" id="our-media">
+    <div class="container mx-auto px-4">
+      <SectionHeading inverse center eyebrow="Press & Television" title={galleryData.media.title} />
+
+      <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3" data-reveal>
+        {galleryData.media.videos.map((video) => (
+          <a
+            href={`https://www.youtube.com/watch?v=${video.id}`}
+            data-gallery-item
+            data-video={video.id}
+            data-caption={video.title}
+            class="group overflow-hidden rounded-2xl border border-white/15 bg-white/8 backdrop-blur-xs transition-all duration-300 hover:-translate-y-1 hover:border-(--brand-red) hover:shadow-2xl"
+          >
+            <div class="relative aspect-video overflow-hidden bg-black">
+              <img
+                src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
+                alt={video.title}
+                loading="lazy"
+                class="h-full w-full object-cover opacity-90 transition-transform duration-500 group-hover:scale-105 group-hover:opacity-100"
+              />
+              <span class="absolute left-1/2 top-1/2 grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-(--brand-red) text-white shadow-xl transition-transform group-hover:scale-110">
+                <Play size={22} fill="currentColor" className="ml-0.5" aria-hidden="true" />
+              </span>
+            </div>
+            <p class="p-4 font-display text-[.95rem] font-semibold leading-snug text-white">
+              {video.title}
+            </p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <MediaViewer label="Runax Institute gallery viewer" />
+  <PageMotion />
+</Layout>

@@ -1,0 +1,52 @@
+---
+import { ArrowRight } from 'lucide-react';
+import { aboutSection } from '@/data/home';
+import ChefButton from '@/components/ui/ChefButton.astro';
+---
+<section class="relative py-[clamp(3.2rem,6vw,5.5rem)]" id="about-runax">
+  <div class="container mx-auto px-4">
+    <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
+      <!-- Image side -->
+      <div class="relative mx-auto w-full max-w-[340px] lg:max-w-[390px]" data-reveal>
+        <img
+          src={aboutSection.image.src}
+          width={aboutSection.image.width}
+          height={aboutSection.image.height}
+          alt={aboutSection.imageAlt}
+          loading="lazy"
+          class="h-auto w-full object-contain"
+        />
+        <div class="absolute right-0 bottom-4 rounded-2xl bg-(--brand-deep) px-5 py-3.5 text-white shadow-xl sm:-right-2">
+          <p class="text-[.72rem] font-bold uppercase tracking-[.1em] text-[#ff7c82]">Newtown, Kolkata</p>
+          <p class="font-display text-lg font-semibold leading-tight">1 Lac Sq. Ft. Campus</p>
+        </div>
+      </div>
+
+      <!-- Content side -->
+      <div data-reveal>
+        <p class="mb-3! border-l-[3px] border-(--brand-red) pl-3 text-xs font-extrabold uppercase tracking-[.12em] text-(--brand-red)">
+          {aboutSection.eyebrow}
+        </p>
+        <h2 class="font-display text-[clamp(1.9rem,3.1vw,2.75rem)] font-semibold leading-[1.12] tracking-[-.035em] text-(--brand-deep)">
+          {aboutSection.heading}
+        </h2>
+        <div class="mt-5 space-y-4 text-[1rem] leading-[1.78] text-(--body-text)">
+          {aboutSection.paragraphs.map((p) => <p>{p}</p>)}
+        </div>
+        <div class="mt-7 flex flex-wrap items-center gap-6">
+          <ChefButton href={aboutSection.cta.href}>{aboutSection.cta.label}</ChefButton>
+          <a
+            href="/courses/"
+            class="group relative inline-flex items-center gap-2 border-b-2 border-(--brand-red)/35 pb-1 font-bold text-(--brand) transition-colors hover:text-(--brand-red)!
+              after:absolute after:-bottom-[2px] after:left-0 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:bg-(--brand-red)
+              after:transition-transform after:duration-300 after:ease-out hover:after:scale-x-100 focus-visible:after:scale-x-100"
+          >
+            <span>Explore Our Courses</span>
+            <ArrowRight size={17} className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>

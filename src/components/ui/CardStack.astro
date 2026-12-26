@@ -1,0 +1,54 @@
+<div data-activity-stack class="grid gap-6 lg:auto-rows-fr lg:gap-8">
+  <slot />
+</div>
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { onPage } from '@/scripts/pageLifecycle';
+
+  onPage('[data-activity-stack]', () => {
+    gsap.registerPlugin(ScrollTrigger);
+    const stack = document.querySelector<HTMLElement>('[data-activity-stack]')!;
+    const cards = Array.from(stack.querySelectorAll<HTMLElement>(':scope > section, :scope > article'));
+    const media = gsap.matchMedia();
+    media.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
+      const top = 110;
+      const step = 16;
+      let animation: gsap.Context | undefined;
+      function update() {
+        // Leave tall cards in normal flow so the next card never hides unread text.
+        const fits = stack.clientHeight > 0 &&
+          cards.every((card, i) => card.offsetHeight + top + step * i + 16 <= innerHeight);
+        if (fits === Boolean(animation)) return;
+        animation?.revert();
+        animation = fits ? gsap.context(() => {
+          cards.forEach((card, i) => {
+            gsap.set(card, { position: 'sticky', top: top + step * i });
+            if (i === cards.length - 1) return;
+            const stride = () => card.offsetHeight + parseFloat(getComputedStyle(stack).rowGap) - step;
+            gsap.to(card, {
+              scale: 1 - (cards.length - 1 - i) * 0.025,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: stack,
+                start: () => 'top top+=' + (top - i * stride()),
+                end: () => '+=' + (cards.length - 1 - i) * stride(),
+                scrub: true,
+              },
+            });
+          });
+        }) : undefined;
+      }
+      const observer = new ResizeObserver(update);
+      observer.observe(stack);
+      window.addEventListener('resize', update);
+      update();
+      return () => {
+        observer.disconnect();
+        window.removeEventListener('resize', update);
+        animation?.revert();
+      };
+    });
+    return () => media.revert();
+  });
+</script>

@@ -1,0 +1,93 @@
+---
+import { UserRound, Mail, Phone, Tag, MessageSquare, MapPin } from 'lucide-react';
+import { site } from '@/data/site';
+import { control, fields, formCard, icon } from './styles';
+import FormActions from './FormActions.astro';
+
+interface Props {
+  heading?: string;
+  id?: string;
+}
+const { heading = 'Write to Us', id = 'write-to-us' } = Astro.props;
+---
+<section class="bg-white py-[clamp(3.2rem,6vw,5.25rem)]" id={id}>
+  <div class="container mx-auto px-4">
+    <div class="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-2">
+      <!-- Google Map -->
+      <div class="flex flex-col overflow-hidden rounded-3xl border border-(--line) bg-(--surface) shadow-[0_18px_50px_rgba(30,22,102,0.08)]" data-reveal>
+        <div class="flex items-center justify-between gap-3 border-b border-(--line) bg-(--brand-deep) px-5 py-4 text-white">
+          <div class="flex items-center gap-2.5">
+            <MapPin size={19} className="text-(--brand-red)" aria-hidden="true" />
+            <div>
+              <p class="font-display text-sm font-semibold leading-tight">{site.campusName}</p>
+              <p class="text-xs text-white/75">{site.address}</p>
+            </div>
+          </div>
+          <a href={site.mapLink} target="_blank" rel="noopener noreferrer"
+            class="shrink-0 rounded-lg bg-white/15 px-3 py-1.5 text-xs font-bold text-white! hover:bg-(--brand-red) transition-colors">
+            Open Map
+          </a>
+        </div>
+        <iframe
+          src={site.mapEmbed}
+          title="Runax Institute Location Map"
+          class="min-h-[380px] w-full flex-1 border-0"
+          loading="lazy"
+          allowfullscreen
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+
+      <!-- Write to Us Form -->
+      <form class={formCard} method="dialog" id={`${id}-form`} data-write-form aria-labelledby={`${id}-title`}>
+        <header class="-mx-5 -mt-5 border-b border-(--line) bg-linear-to-r from-(--surface) to-white p-5 rounded-t-3xl sm:-mx-8 sm:-mt-8 sm:px-8 sm:py-6">
+          <h3 id={`${id}-title`} class="font-display text-[1.6rem] font-semibold text-(--brand-deep) before:mb-3 before:block before:h-[3px] before:w-12 before:rounded-full before:bg-(--brand-red)">{heading}</h3>
+          <p class="mt-1! text-sm text-(--body-text)">Fields marked <span class="font-bold text-(--brand-red)">*</span> are required.</p>
+        </header>
+
+        <div class={`${fields} sm:grid-cols-2`}>
+          <label><span class="sr-only">Your Name</span>
+            <UserRound size={18} className={icon} aria-hidden="true" />
+            <input class={control} type="text" name="Name" placeholder="Your Name *" required maxlength="200" />
+          </label>
+          <label><span class="sr-only">Your Email</span>
+            <Mail size={18} className={icon} aria-hidden="true" />
+            <input class={control} type="email" name="email" placeholder="Your Email *" required maxlength="200" />
+          </label>
+          <label><span class="sr-only">Your Phone</span>
+            <Phone size={18} className={icon} aria-hidden="true" />
+            <input class={control} type="tel" name="YourPhone" placeholder="Your Phone *" required maxlength="30" />
+          </label>
+          <label><span class="sr-only">Subject</span>
+            <Tag size={18} className={icon} aria-hidden="true" />
+            <input class={control} type="text" name="subject" placeholder="Subject *" required maxlength="200" />
+          </label>
+          <label class="col-span-full"><span class="sr-only">Message</span>
+            <MessageSquare size={18} className={icon} aria-hidden="true" />
+            <textarea class={`${control} resize-y`} name="message" placeholder="Message *" rows="4" required maxlength="2000"></textarea>
+          </label>
+        </div>
+
+        <FormActions noteId={`${id}-note`} />
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { onPage } from '@/scripts/pageLifecycle';
+
+  onPage('[data-write-form]', () => {
+    document.querySelectorAll<HTMLFormElement>('[data-write-form]').forEach((form) => {
+      const status = form.querySelector<HTMLElement>('[role=status]')!;
+      const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+      btn.disabled = false;
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (form.reportValidity()) {
+          status.textContent = 'Thank you! Details checked (preview mode — message not sent).';
+        }
+      });
+    });
+  });
+</script>

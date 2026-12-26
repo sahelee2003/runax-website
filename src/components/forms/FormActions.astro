@@ -1,0 +1,14 @@
+---
+import { Info } from 'lucide-react';
+import ChefButton from '../ui/ChefButton.astro';
+interface Props { noteId: string; compact?: boolean }
+const { noteId, compact } = Astro.props;
+---
+<div class={compact ? 'mt-3 grid gap-2' : 'mt-5 flex flex-wrap items-center gap-x-2 gap-y-4 border-t border-(--line) pt-5'} data-reveal>
+  <p class:list={['mr-auto! mt-0! flex items-center gap-2', compact ? 'text-xs!' : 'text-sm!']} id={noteId}>
+    <Info size={17} aria-hidden="true" className="shrink-0 text-(--brand)" /> Preview only. Nothing is sent or saved.
+  </p>
+  <ChefButton type="submit" compact={compact} class={compact ? 'min-h-11! w-full text-sm!' : 'max-sm:w-full'} disabled>Submit</ChefButton>
+  <p class="w-full empty:hidden text-sm! font-bold text-(--brand)!" role="status"></p>
+  <noscript>Enable JavaScript to check your details.</noscript>
+</div>

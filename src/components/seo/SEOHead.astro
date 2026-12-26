@@ -1,0 +1,47 @@
+---
+import navFont from '@/assets/fonts/poppins-500.woff2?url';
+import latoRegular from '@/assets/fonts/lato-regular.woff2?url';
+import { site } from '../../data/site';
+import type { PageMetadata } from '@/types/seo';
+import { robotsFor, socialTags } from '@/data/seo/social';
+
+interface Props { metadata: PageMetadata }
+const { metadata } = Astro.props;
+const { title, description, canonical } = metadata;
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'EducationalOrganization',
+  '@id': `${site.origin}/#organization`,
+  name: site.name,
+  alternateName: 'Runax',
+  url: site.origin,
+  logo: `${site.origin}/runax-logo.webp`,
+  telephone: site.phone,
+  email: site.email,
+  sameAs: [site.social.facebook, site.social.instagram, site.social.youtube, site.social.linkedin],
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Runax Excellence Campus, Baligori, Newtown',
+    addressLocality: 'Kolkata',
+    addressRegion: 'West Bengal',
+    postalCode: '700156',
+    addressCountry: 'IN',
+  },
+};
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta name="robots" content={robotsFor(metadata)} />
+<meta name="theme-color" content="#2d2b75" />
+<link rel="icon" href="/favicon-32.jpg" sizes="32x32" />
+<link rel="icon" href="/favicon-192.jpg" sizes="192x192" />
+<link rel="apple-touch-icon" href="/favicon-180.jpg" />
+<link rel="preload" href={navFont} as="font" type="font/woff2" crossorigin media="(min-width: 1081px)" />
+<link rel="preload" href={latoRegular} as="font" type="font/woff2" crossorigin />
+{Object.entries(socialTags(metadata)).map(([key, content]) =>
+  key.startsWith('twitter:') ? <meta name={key} content={content} /> : <meta property={key} content={content} />
+)}
+<script type="application/ld+json" set:html={JSON.stringify(organization).replace(/</g, '\\u003c')} />
