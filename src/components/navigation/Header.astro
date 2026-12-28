@@ -59,7 +59,7 @@ import { navigation } from '../../data/navigation';
           <div class="absolute inset-x-0 top-full max-h-[70svh] overflow-auto rounded-xl bg-white p-5 text-(--ink) shadow-xl [&_a]:block [&_a]:py-2.5 [&_summary]:cursor-pointer [&_summary]:py-2.5">
             {navigation.map(item => item.groups ? (
               <details>
-                <summary>{item.label}</summary>
+                <summary>{item.href ? <a class="inline!" href={item.href}>{item.label}</a> : item.label}</summary>
                 {item.groups.map(group => (
                   <div class="pl-4">
                     <p class="font-bold text-(--brand)">{group.label}</p>

@@ -6,11 +6,12 @@ import { ChevronDownIcon } from "lucide-react"
 function NavigationMenu({
   portalContainer,
   align = "start",
+  anchor,
   className,
   children,
   ...props
 }: NavigationMenuPrimitive.Root.Props &
-  Pick<NavigationMenuPrimitive.Positioner.Props, "align"> & { portalContainer?: HTMLElement | null }) {
+  Pick<NavigationMenuPrimitive.Positioner.Props, "align" | "anchor"> & { portalContainer?: HTMLElement | null }) {
   return (
     <NavigationMenuPrimitive.Root
       data-slot="navigation-menu"
@@ -21,7 +22,7 @@ function NavigationMenu({
       {...props}
     >
       {children}
-      <NavigationMenuPositioner portalContainer={portalContainer} align={align} />
+      <NavigationMenuPositioner portalContainer={portalContainer} align={align} anchor={anchor} />
     </NavigationMenuPrimitive.Root>
   )
 }
