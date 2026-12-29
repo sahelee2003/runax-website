@@ -7,16 +7,32 @@ import ChefButton from '@/components/ui/ChefButton.astro';
   <div class="container mx-auto px-4">
     <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
       <!-- Image side -->
-      <div class="relative mx-auto w-full max-w-[340px] lg:max-w-[390px]" data-reveal>
+      <div class="relative isolate mx-auto w-full max-w-[500px] max-h-[650px] pt-6 pl-8 sm:pt-8 sm:pl-12 lg:max-w-[550px] lg:max-h-[700px]" data-reveal>
+        <!-- Dotted grid accent -->
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute top-10 left-0 -z-3 h-80 w-44 opacity-35 [background-image:radial-gradient(#03135D_1.35px,transparent_1.35px)] [background-size:12px_12px]"
+        ></div>
+        <!-- Solid blue offset card -->
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute top-4 left-8 -z-1 h-[92%] w-[74%] rounded-2xl bg-(--brand-deep)"
+        ></div>
+        <!-- Solid red offset card -->
+        <!-- <div
+          aria-hidden="true"
+          class="pointer-events-none absolute bottom-6 left-2 -z-2 h-[54%] w-[36%] rounded-2xl bg-(--brand-red)"
+        ></div> -->
+
         <img
           src={aboutSection.image.src}
           width={aboutSection.image.width}
           height={aboutSection.image.height}
           alt={aboutSection.imageAlt}
           loading="lazy"
-          class="h-auto w-full object-contain"
+          class="relative z-10 h-full w-full rounded-2xl bg-white object-fit shadow-[0_18px_42px_rgba(3,19,93,0.16)]"
         />
-        <div class="absolute right-0 bottom-4 rounded-2xl bg-(--brand-deep) px-5 py-3.5 text-white shadow-xl sm:-right-2">
+        <div class="absolute right-0 bottom-4 z-20 rounded-2xl bg-(--brand-deep) px-5 py-3.5 text-white shadow-xl sm:-right-2">
           <p class="text-[.72rem] font-bold uppercase tracking-[.1em] text-[#ff7c82]">Newtown, Kolkata</p>
           <p class="font-display text-lg font-semibold leading-tight">1 Lac Sq. Ft. Campus</p>
         </div>

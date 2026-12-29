@@ -1,38 +1,51 @@
 ---
-import { Mail, Phone, CreditCard, Sparkles } from 'lucide-react';
+import { Mail, Phone } from 'lucide-react';
 import logo from '../../assets/brand/runax-logo.webp';
 import { site, pageUrl } from '../../data/site';
 import { socialLinks } from '../../data/footer';
 import SiteNavigation from './SiteNavigation';
 import { navigation } from '../../data/navigation';
+
+const socialIcons: Record<string, string> = {
+  Facebook: '<path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/>',
+  YouTube: '<path d="M21.582 6.186a2.506 2.506 0 0 0-1.768-1.768C18.254 4 12 4 12 4s-6.254 0-7.814.418c-.86.23-1.538.908-1.768 1.768C2 7.746 2 12 2 12s0 4.254.418 5.814c.23.86.908 1.538 1.768 1.768C5.746 20 12 20 12 20s6.254 0 7.814-.418a2.506 2.506 0 0 0 1.768-1.768C22 16.254 22 12 22 12s0-4.254-.418-5.814zM10 15.464V8.536L16 12l-6 3.464z"/>',
+  LinkedIn: '<path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z"/>',
+  Instagram: '<path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/>',
+};
 ---
-<div transition:persist="utility-bar" transition:animate="none" id="site-utility-bar" class="bg-(--brand-red) text-[.78rem] text-white">
+<div transition:persist="utility-bar" transition:animate="none" id="site-utility-bar" class="relative z-41 border-b border-(--line)/70 bg-white text-[.78rem] text-(--brand-deep) shadow-[0_2px_10px_rgba(18,13,66,0.08)]">
   <div class="container mx-auto px-4 flex min-h-[42px] flex-wrap items-center justify-between gap-x-5 gap-y-1 py-1.5">
     <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
-      <a href={`mailto:${site.email}`} class="inline-flex items-center gap-1.5 font-medium text-white/95 hover:text-white hover:underline! max-sm:hidden">
-        <Mail size={13} aria-hidden="true" />
+      <a href={`mailto:${site.email}`} class="inline-flex items-center gap-1.5 font-medium text-(--body-text)! hover:text-(--brand-deep)! hover:underline! max-sm:hidden">
+        <Mail size={13} className="text-(--brand-red)" aria-hidden="true" />
         <span>{site.email}</span>
       </a>
-      <a href={site.phoneHref} class="inline-flex items-center gap-1.5 font-bold text-white hover:underline!">
-        <Phone size={13} aria-hidden="true" />
+      <a href={site.phoneHref} class="inline-flex items-center gap-1.5 font-bold text-(--brand-deep)! hover:text-(--brand-red)! hover:underline!">
+        <Phone size={13} className="text-(--brand-red)" aria-hidden="true" />
         <span>{site.phone}</span>
       </a>
-      <div class="hidden md:flex items-center gap-2.5 border-l border-white/30 pl-4 text-xs">
+      <div class="hidden md:flex items-center gap-2 border-l border-(--line) pl-4">
         {socialLinks.map(([label, url]) => (
-          <a href={url} target="_blank" rel="noopener noreferrer" class="text-white/90 hover:text-white hover:underline! transition-opacity">
-            {label}
+          <a
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={label}
+            title={label}
+            class="inline-flex size-7 items-center justify-center rounded-md text-(--brand-deep)! transition-colors hover:bg-(--brand-red-soft) hover:text-(--brand-red)!"
+          >
+            <svg class="size-[17px]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" set:html={socialIcons[label] ?? ''} />
           </a>
         ))}
       </div>
     </div>
     <div class="flex items-center gap-3 font-bold">
-      <a href={pageUrl('/admissions/apply-online/')} class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-white hover:bg-white/25 transition-colors">
-        <Sparkles size={12} aria-hidden="true" />
-        <span>Admission Open {site.intake}</span>
+      <a href={pageUrl('/admissions/apply-online/')} class="text-(--brand-red)! transition-colors hover:text-(--brand-deep)! hover:underline!">
+        Admission Open {site.intake}
       </a>
-      <a href={pageUrl('/payment/')} class="inline-flex items-center gap-1.5 rounded-full bg-(--brand-deep) px-3 py-1 text-white hover:bg-(--brand-dark) transition-colors shadow-sm">
-        <CreditCard size={12} aria-hidden="true" />
-        <span>Quick Pay</span>
+      <span aria-hidden="true" class="h-3.5 w-px bg-(--line)"></span>
+      <a href={pageUrl('/payment/')} class="text-(--brand-deep)! transition-colors hover:text-(--brand-red)! hover:underline!">
+        Quick Pay
       </a>
     </div>
   </div>
@@ -45,7 +58,7 @@ import { navigation } from '../../data/navigation';
     before:absolute before:inset-0 before:-z-1 before:pointer-events-none before:rounded-[20px] max-[701px]:before:rounded-[16px]
     before:border before:border-transparent before:opacity-0 before:[transition:opacity_240ms_ease,box-shadow_240ms_ease]
     group-data-floating/header:pointer-events-auto group-data-floating/header:w-[calc(100%-24px)] max-[701px]:group-data-floating/header:w-[calc(100%-16px)]
-    group-data-floating/header:before:opacity-100 group-data-floating/header:before:border-white/15 group-data-floating/header:before:bg-[#2d2b75f2]
+    group-data-floating/header:before:opacity-100 group-data-floating/header:before:border-white/15 group-data-floating/header:before:bg-[#03135Df2]
     group-data-floating/header:before:[box-shadow:0_14px_38px_rgba(18,13,66,0.34),0_2px_10px_rgba(18,13,66,0.18)]
     supports-backdrop-filter:group-data-floating/header:before:backdrop-blur-xl">
     <a class="shrink-0 flex max-w-[200px] items-center rounded-xl bg-white px-2.5 py-1.5 shadow-sm transition-transform duration-200 group-data-floating/header:scale-[0.94]" href="/" aria-label="Runax Institute home">

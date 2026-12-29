@@ -98,7 +98,7 @@ export default function SiteNavigation({
                     active={isActive}
                     className={
                       isCta
-                        ? `${navFont} ml-1.5 min-h-10 whitespace-nowrap rounded-lg bg-(--brand-red)! px-3.5 max-xl:px-3 text-[.82rem] max-xl:text-[.78rem] font-semibold uppercase tracking-[.04em] text-white! shadow-[0_6px_16px_rgba(237,28,36,0.3)] hover:bg-(--brand-red-deep)! transition-colors`
+                        ? `${navFont} ml-1.5 min-h-10 whitespace-nowrap rounded-lg bg-(--brand-red)! px-3.5 max-xl:px-3 text-[.82rem] max-xl:text-[.78rem] font-semibold uppercase tracking-[.04em] text-white! hover:bg-(--brand-red-deep)! transition-colors`
                         : `main-nav-link ${desktopItem} ${itemSpacing} ${isActive ? activeItem : ""}`
                     }
                   >

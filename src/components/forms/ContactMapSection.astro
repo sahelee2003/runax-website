@@ -40,7 +40,7 @@ const { heading = 'Write to Us', id = 'write-to-us' } = Astro.props;
 
       <!-- Write to Us Form -->
       <form class={formCard} method="dialog" id={`${id}-form`} data-write-form aria-labelledby={`${id}-title`}>
-        <header class="-mx-5 -mt-5 border-b border-(--line) bg-linear-to-r from-(--surface) to-white p-5 rounded-t-3xl sm:-mx-8 sm:-mt-8 sm:px-8 sm:py-6">
+        <header class="-mx-5 -mt-5 border-b border-(--line) bg-(--surface) p-5 rounded-t-3xl sm:-mx-8 sm:-mt-8 sm:px-8 sm:py-6">
           <h3 id={`${id}-title`} class="font-display text-[1.6rem] font-semibold text-(--brand-deep) before:mb-3 before:block before:h-[3px] before:w-12 before:rounded-full before:bg-(--brand-red)">{heading}</h3>
           <p class="mt-1! text-sm text-(--body-text)">Fields marked <span class="font-bold text-(--brand-red)">*</span> are required.</p>
         </header>

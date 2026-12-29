@@ -2,12 +2,18 @@
   import { onPage } from '@/scripts/pageLifecycle';
   import { gsap } from 'gsap';
   import { initScrollMotion } from '../../scripts/scrollMotion';
+  import { initHeadingReveals } from '../../scripts/headingReveal';
 
   onPage('main', () => {
     const media = gsap.matchMedia();
-    media.add('(prefers-reduced-motion: no-preference)', () =>
-      initScrollMotion('a[href="#top"]', 'main [data-reveal], .article-body > :is(h2,h3), footer [data-footer-reveal]', 16)
-    );
+    media.add('(prefers-reduced-motion: no-preference)', () => {
+      const stopScroll = initScrollMotion('a[href="#top"]', 'main [data-reveal], .article-body > :is(h2,h3), footer [data-footer-reveal]', 16);
+      const stopHeadings = initHeadingReveals();
+      return () => {
+        stopHeadings();
+        stopScroll();
+      };
+    });
     return () => media.revert();
   });
 </script>

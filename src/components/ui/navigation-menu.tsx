@@ -118,12 +118,7 @@ function NavigationMenuPositioner({
         {/* The popup is portalled outside the sticky header. */}
         <NavigationMenuPrimitive.Popup className={cn(
           "data-[ending-style]:easing-[ease] xs:w-(--popup-width) relative h-(--popup-height) w-(--popup-width) origin-(--transform-origin) rounded-lg bg-popover text-popover-foreground shadow ring-1 ring-foreground/10 transition-[opacity,transform,width,height,scale,translate] duration-[0.35s] ease-[cubic-bezier(0.22,1,0.36,1)] outline-none data-ending-style:scale-90 data-ending-style:opacity-0 data-ending-style:duration-150 data-starting-style:scale-90 data-starting-style:opacity-0",
-          "floating-nav:bg-white/95",
-          "floating-nav:ring-white/75",
-          "floating-nav:shadow-[inset_0_1px_0_#ffffffbf,0_12px_34px_rgb(13_24_84_/_14%),0_2px_8px_rgb(13_24_84_/_6%)]",
-          "supports-backdrop-filter:floating-nav:[background:linear-gradient(115deg,#ffffffd1,#f3f8ffad_56%,#ffffffc7)]",
-          "supports-backdrop-filter:floating-nav:backdrop-blur-[30px]",
-          "supports-backdrop-filter:floating-nav:backdrop-saturate-175"
+          "floating-nav:bg-white",
         )}>
           <NavigationMenuPrimitive.Viewport className="relative size-full overflow-hidden" />
         </NavigationMenuPrimitive.Popup>

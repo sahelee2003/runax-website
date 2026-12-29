@@ -1,4 +1,5 @@
 ---
+import { ArrowRight } from 'lucide-react';
 import { aboutOverview } from '@/data/about/overview';
 import { metadataFor } from '@/data/seo';
 import Layout from '@/layouts/Layout.astro';
@@ -54,7 +55,7 @@ const metadata = metadataFor(Astro.url.pathname);
   </section>
 
   <!-- Chairman Desk -->
-  <section class="relative overflow-clip bg-(--brand-deep) bg-[radial-gradient(ellipse_at_top_right,#3e3a9a_0%,transparent_58%)] py-[clamp(3.2rem,6vw,5.5rem)] text-white" id="chairman-desk">
+  <section class="relative overflow-clip bg-(--brand-deep) py-[clamp(3.2rem,6vw,5.5rem)] text-white" id="chairman-desk">
     <div class="container mx-auto px-4">
       <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-[0.78fr_1.4fr] lg:gap-14">
         <div class="lg:sticky lg:top-28" data-reveal>
@@ -84,20 +85,44 @@ const metadata = metadataFor(Astro.url.pathname);
   </section>
 
   <!-- Who We Are / What Makes Us Different / Our Ideologies -->
-  <section class="bg-white py-[clamp(3.2rem,6vw,5.25rem)]">
+  <section class="bg-white py-[clamp(3.2rem,6vw,5.25rem)]" id="about-pillars">
     <div class="container mx-auto px-4">
-      <div class="grid grid-cols-1 gap-7 lg:grid-cols-3" data-reveal>
+      <div class="grid grid-cols-1 items-start gap-7 lg:grid-cols-3" data-reveal>
         {aboutOverview.pillars.map((pillar, i) => (
-          <article class="flex flex-col rounded-3xl border border-(--line) bg-(--surface) p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-(--brand-red)/40 hover:bg-white hover:shadow-[0_18px_42px_rgba(30,22,102,0.09)]">
+          <article
+            data-pillar-card
+            class="flex flex-col rounded-3xl border border-(--line) bg-(--surface) p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-(--brand-red)/40 hover:bg-white hover:shadow-[0_18px_42px_rgba(30,22,102,0.09)]"
+          >
             <span class="mb-4 inline-flex size-10 items-center justify-center rounded-xl bg-(--brand) font-display text-sm font-bold text-white">
               0{i + 1}
             </span>
             <h2 class="font-display text-[1.45rem] font-semibold text-(--brand-deep) before:mb-3 before:block before:h-[3px] before:w-10 before:rounded-full before:bg-(--brand-red)">
               {pillar.title}
             </h2>
-            <div class="mt-4 space-y-3 text-[.95rem] leading-[1.75] text-(--body-text)">
-              {pillar.paragraphs.map((p) => <p>{p}</p>)}
+            <div id={`pillar-body-${i}`} data-pillar-body class="mt-4 space-y-3 text-[.95rem] leading-[1.75] text-(--body-text)">
+              {pillar.paragraphs.map((p, pi) => (
+                <p
+                  data-pillar-first={pi === 0 ? '' : undefined}
+                  data-pillar-extra={pi > 0 ? '' : undefined}
+                  class:list={[
+                    pi === 0 && 'line-clamp-6',
+                    pi > 0 && 'hidden',
+                  ]}
+                >
+                  {p}
+                </p>
+              ))}
             </div>
+            <button
+              type="button"
+              data-pillar-toggle
+              aria-expanded="false"
+              aria-controls={`pillar-body-${i}`}
+              class="group/more mt-5 inline-flex w-fit items-center gap-1.5 text-sm font-bold text-(--brand-red) transition-colors hover:text-(--brand-deep)"
+            >
+              <span data-pillar-label>Read More</span>
+              <ArrowRight size={15} aria-hidden="true" className="transition-transform duration-200 group-hover/more:translate-x-1" />
+            </button>
           </article>
         ))}
       </div>
@@ -108,3 +133,32 @@ const metadata = metadataFor(Astro.url.pathname);
   <Associates />
   <PageMotion />
 </Layout>
+
+<script>
+  import { onPage } from '@/scripts/pageLifecycle';
+
+  onPage('#about-pillars', () => {
+    document.querySelectorAll<HTMLElement>('[data-pillar-card]').forEach((card) => {
+      const btn = card.querySelector<HTMLButtonElement>('[data-pillar-toggle]');
+      const label = btn?.querySelector<HTMLElement>('[data-pillar-label]');
+      const first = card.querySelector<HTMLElement>('[data-pillar-first]');
+      const extras = card.querySelectorAll<HTMLElement>('[data-pillar-extra]');
+      if (!btn || !label || !first) return;
+
+      const overflows = first.scrollHeight > first.clientHeight + 2;
+      if (!overflows && extras.length === 0) {
+        btn.hidden = true;
+        return;
+      }
+
+      btn.addEventListener('click', () => {
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        const next = !expanded;
+        btn.setAttribute('aria-expanded', String(next));
+        label.textContent = next ? 'Read Less' : 'Read More';
+        first.classList.toggle('line-clamp-6', !next);
+        extras.forEach((el) => el.classList.toggle('hidden', !next));
+      });
+    });
+  });
+</script>

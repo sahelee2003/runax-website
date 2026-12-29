@@ -1,34 +1,69 @@
 ---
-import { Maximize2 } from 'lucide-react';
+import { ArrowUpRight, ChevronRight } from 'lucide-react';
 import { infrastructure } from '@/data/home';
-import SectionHeading from '@/components/ui/SectionHeading.astro';
+import { markedEyebrow } from '@/components/ui/typography';
 ---
-<section class="bg-(--surface) py-[clamp(3.2rem,6vw,5.5rem)]" id="our-infrastructure">
+<section class="pt-[clamp(2rem,3.5vw,3rem)] pb-[clamp(3.2rem,6vw,5.5rem)]" id="our-infrastructure">
   <div class="container mx-auto px-4">
-    <SectionHeading center eyebrow="World-Class Campus" title={infrastructure.heading} description={infrastructure.description} />
+    <!-- Top split header -->
+    <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end lg:gap-12" data-reveal>
+      <div>
+        <p class:list={[markedEyebrow, 'mb-3! text-(--brand-red)']}>World-Class Campus</p>
+        <h2 class="font-display text-[clamp(2rem,3.6vw,3.1rem)] font-semibold leading-[1.08] tracking-[-.035em] text-(--brand-deep)">
+          {infrastructure.heading}
+        </h2>
+      </div>
 
-    <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3" data-album="infrastructure" data-reveal>
+      <div class="max-w-[42ch] lg:pb-1">
+        <!-- <p class="text-[.96rem] leading-[1.68] text-(--body-text)">
+          {infrastructure.description}
+        </p> -->
+        <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-bold">
+          <a href="/gallery/" class="inline-flex items-center gap-1 text-(--brand-red)! transition-colors hover:text-(--brand-deep)!">
+            <span>View Gallery</span>
+            <ChevronRight size={15} aria-hidden="true" />
+          </a>
+          <a href="/admissions/apply-online/" class="inline-flex items-center gap-1 text-(--brand-red)! transition-colors hover:text-(--brand-deep)!">
+            <span>Apply Online</span>
+            <ChevronRight size={15} aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notched portrait cards row -->
+    <div class="mt-10 grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3 xl:grid-cols-6" data-album="infrastructure" data-reveal>
       {infrastructure.items.map((item) => (
         <a
           href={item.image.src}
           data-gallery-item
           data-caption={item.label}
-          class="group overflow-hidden rounded-2xl bg-white shadow-[0_8px_24px_rgba(30,22,102,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_32px_rgba(30,22,102,0.11)]"
+          class="group relative block aspect-[3/5] overflow-hidden rounded-[22px] bg-(--brand-deep)"
         >
-          <div class="aspect-[4/3] overflow-hidden">
-            <img
-              src={item.image.src}
-              width={item.image.width}
-              height={item.image.height}
-              alt={item.label}
-              loading="lazy"
-              class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-            />
-          </div>
-          <div class="flex items-center justify-between gap-3 bg-white px-5 py-4">
-            <h3 class="font-display text-[1.02rem] font-semibold text-(--brand-deep)">{item.label}</h3>
-            <span class="grid size-8 shrink-0 place-items-center rounded-lg bg-(--surface) text-(--brand) transition-colors group-hover:bg-(--brand-red) group-hover:text-white">
-              <Maximize2 size={15} aria-hidden="true" />
+          <img
+            src={item.image.src}
+            width={item.image.width}
+            height={item.image.height}
+            alt={item.label}
+            loading="lazy"
+            class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+          <!-- Solid dark-blue tint overlay (no gradient) -->
+          <div aria-hidden="true" class="absolute inset-0 bg-(--brand-deep)/45 transition-colors duration-300 group-hover:bg-(--brand-deep)/30"></div>
+
+          <!-- Label bottom-left -->
+          <h3 class="absolute bottom-3.5 left-3.5 right-14 z-10 font-display text-[.92rem] font-semibold leading-snug text-white xl:bottom-4 xl:left-4 xl:text-[.9rem]">
+            {item.label}
+          </h3>
+
+          <!-- Notched cutout + circular arrow button -->
+          <div
+            class="absolute right-0 bottom-0 z-10 grid size-13 place-items-center rounded-tl-[24px] bg-(--surface) pt-1.5 pl-1.5
+              before:pointer-events-none before:absolute before:right-0 before:-top-5 before:size-5 before:rounded-br-[18px] before:shadow-[6px_6px_0_6px_var(--surface)]
+              after:pointer-events-none after:absolute after:bottom-0 after:-left-5 after:size-5 after:rounded-br-[18px] after:shadow-[6px_6px_0_6px_var(--surface)]"
+          >
+            <span class="grid size-10 place-items-center rounded-full bg-(--brand-deep) text-white transition-all duration-200 group-hover:scale-105 group-hover:bg-(--brand-red)">
+              <ArrowUpRight size={17} aria-hidden="true" />
             </span>
           </div>
         </a>
