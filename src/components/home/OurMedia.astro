@@ -1,44 +1,17 @@
 ---
 import { Play } from 'lucide-react';
 import { featuredMedia } from '@/data/home';
-import { galleryData } from '@/data/gallery/media';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
-
-const backVideos = galleryData.media.videos
-  .filter((v) => v.id !== featuredMedia.videoId)
-  .slice(0, 2);
 ---
 <section class="relative overflow-clip bg-(--brand-deep) py-[clamp(3.2rem,6vw,5.5rem)] text-white" id="our-media">
   <div class="container mx-auto px-4">
     <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.12fr_0.88fr] lg:gap-14" data-reveal>
-      <!-- Left: Stacked video deck -->
-      <div class="relative mx-auto w-full max-w-[680px] pt-10 sm:pt-12">
-        {backVideos[1] && (
-          <div
-            aria-hidden="true"
-            class="pointer-events-none absolute inset-x-[10%] top-0 h-24 overflow-hidden rounded-t-3xl border border-white/10 bg-black opacity-35"
-          >
-            <img
-              src={`https://i.ytimg.com/vi/${backVideos[1].id}/hqdefault.jpg`}
-              alt=""
-              loading="lazy"
-              class="h-full w-full object-cover"
-            />
-          </div>
-        )}
-        {backVideos[0] && (
-          <div
-            aria-hidden="true"
-            class="pointer-events-none absolute inset-x-[5%] top-5 h-28 overflow-hidden rounded-t-3xl border border-white/15 bg-black opacity-60"
-          >
-            <img
-              src={`https://i.ytimg.com/vi/${backVideos[0].id}/hqdefault.jpg`}
-              alt=""
-              loading="lazy"
-              class="h-full w-full object-cover"
-            />
-          </div>
-        )}
+      <!-- Left: Video card with white glassmorphic shape at top-left -->
+      <div class="relative isolate mx-auto w-full max-w-[680px] pt-6 pl-6 sm:pt-8 sm:pl-8">
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute top-4 left-4 -z-1 h-[90%] w-[92%] rounded-3xl border border-white/25 bg-white/15 backdrop-blur-md"
+        ></div>
 
         <a
           href={`https://www.youtube.com/watch?v=${featuredMedia.videoId}`}

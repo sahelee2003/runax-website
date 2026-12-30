@@ -1,5 +1,5 @@
 ---
-import { ArrowUpRight, ChevronRight } from 'lucide-react';
+import { ChevronRight, Maximize2 } from 'lucide-react';
 import { infrastructure } from '@/data/home';
 import { markedEyebrow } from '@/components/ui/typography';
 ---
@@ -59,11 +59,11 @@ import { markedEyebrow } from '@/components/ui/typography';
           <!-- Notched cutout + circular arrow button -->
           <div
             class="absolute right-0 bottom-0 z-10 grid size-13 place-items-center rounded-tl-[24px] bg-(--surface) pt-1.5 pl-1.5
-              before:pointer-events-none before:absolute before:right-0 before:-top-5 before:size-5 before:rounded-br-[18px] before:shadow-[6px_6px_0_6px_var(--surface)]
-              after:pointer-events-none after:absolute after:bottom-0 after:-left-5 after:size-5 after:rounded-br-[18px] after:shadow-[6px_6px_0_6px_var(--surface)]"
+              before:pointer-events-none before:absolute before:right-0 before:-top-5 before:-z-1 before:size-5 before:rounded-br-[18px] before:shadow-[6px_6px_0_6px_var(--surface)]
+              after:pointer-events-none after:absolute after:bottom-0 after:-left-5 after:-z-1 after:size-5 after:rounded-br-[18px] after:shadow-[6px_6px_0_6px_var(--surface)]"
           >
-            <span class="grid size-10 place-items-center rounded-full bg-(--brand-deep) text-white transition-all duration-200 group-hover:scale-105 group-hover:bg-(--brand-red)">
-              <ArrowUpRight size={17} aria-hidden="true" />
+            <span class="relative z-10 grid size-10 place-items-center rounded-full bg-(--brand-deep) text-white transition-all duration-200 group-hover:scale-105 group-hover:bg-(--brand-red)">
+              <Maximize2 size={15} aria-hidden="true" />
             </span>
           </div>
         </a>
