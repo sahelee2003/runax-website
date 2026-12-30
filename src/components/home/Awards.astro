@@ -1,107 +1,89 @@
 ---
-import { ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
+import { ArrowRight, Maximize2 } from 'lucide-react';
 import { awards } from '@/data/home';
-import SectionHeading from '@/components/ui/SectionHeading.astro';
+
+// 9-column staggered mosaic matching the reference layout (13 real award certificates, no empty boxes)
+const items = awards.items;
+const columns: { cards: typeof items; offset: string; mobileShow?: boolean; tabletShow?: boolean }[] = [
+  { cards: [items[3]], offset: 'lg:pt-10', mobileShow: true },
+  { cards: [items[2], items[1], items[8]], offset: 'lg:pt-4', tabletShow: true },
+  { cards: [items[4]], offset: 'lg:pt-12', mobileShow: true, tabletShow: true },
+  { cards: [items[5]], offset: 'lg:pt-2', tabletShow: true },
+  { cards: [items[6]], offset: 'lg:pt-8', mobileShow: true, tabletShow: true },
+  { cards: [items[7]], offset: 'lg:pt-2', tabletShow: true },
+  { cards: [items[0]], offset: 'lg:pt-10', mobileShow: true },
+  { cards: [items[9], items[10]], offset: 'lg:pt-4', mobileShow: true },
+  { cards: [items[11], items[12]], offset: 'lg:pt-10', mobileShow: true },
+];
 ---
-<section class="bg-white py-[clamp(3.2rem,6vw,5.5rem)]" id="our-awards">
-  <div class="container mx-auto px-4">
-    <SectionHeading center eyebrow="Recognition & Honours" title={awards.heading} description={awards.description} />
+<section class="relative overflow-clip bg-white py-[clamp(3.2rem,6vw,5.5rem)]" id="our-awards">
+  <!-- Subtle vertical guide lines matching the reference collage -->
+  <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 hidden h-full lg:grid lg:grid-cols-9 lg:gap-3 lg:px-4">
+    {columns.map(() => <div class="h-full border-x border-(--line)/35"></div>)}
+  </div>
 
-    <div class="relative mt-10 px-11 sm:px-14" data-awards-slider data-reveal>
-      <button
-        type="button"
-        data-awards-prev
-        aria-label="Previous awards"
-        class="absolute left-0 top-1/2 z-10 grid size-10 -translate-y-1/2 place-items-center rounded-full bg-white text-(--brand-deep) shadow-[0_6px_18px_rgba(30,22,102,0.14)] ring-1 ring-(--line) transition hover:bg-(--brand-red) hover:text-white hover:ring-(--brand-red) sm:size-11"
-      >
-        <ChevronLeft size={22} aria-hidden="true" />
-      </button>
-
-      <div
-        data-awards-track
-        data-album="awards"
-        class="-mx-2 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-2 py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
-        {awards.items.map((item) => (
-          <a
-            href={item.image.src}
-            data-gallery-item
-            data-caption={item.label}
-            class="group relative w-[86%] shrink-0 snap-start overflow-hidden rounded-2xl bg-(--surface) p-2.5 shadow-[0_8px_24px_rgba(30,22,102,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_32px_rgba(30,22,102,0.12)] sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)]"
-          >
-            <div class="aspect-[4/3] overflow-hidden rounded-xl bg-white">
+  <div class="relative z-10 container mx-auto px-4" data-reveal>
+    <!-- Staggered Awards Wall -->
+    <div
+      data-album="awards"
+      class="grid grid-cols-3 items-start gap-2.5 sm:gap-3 md:grid-cols-5 lg:grid-cols-9 lg:gap-3"
+    >
+      {columns.map((col) => (
+        <div
+          class:list={[
+            'flex flex-col gap-2.5 sm:gap-3',
+            col.offset,
+            !col.mobileShow && 'hidden',
+            col.tabletShow && 'md:flex',
+            'lg:flex',
+          ]}
+        >
+          {col.cards.filter(Boolean).map((item) => (
+            <a
+              href={item.image.src}
+              data-gallery-item
+              data-caption={item.label}
+              class="group relative block overflow-hidden rounded-lg shadow-[0_6px_18px_rgba(3,19,93,0.12)] transition-all duration-300 hover:z-20 hover:-translate-y-1 hover:scale-[1.04] hover:shadow-[0_14px_30px_rgba(3,19,93,0.18)]"
+            >
               <img
                 src={item.image.src}
                 width={item.image.width}
                 height={item.image.height}
                 alt={item.label}
                 loading="lazy"
-                class="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
+                class="block h-auto w-full transition-transform duration-300 group-hover:scale-105"
               />
-            </div>
-            <span aria-hidden="true" class="absolute right-4 bottom-4 grid size-8 place-items-center rounded-lg bg-(--brand-deep)/85 text-white opacity-0 backdrop-blur-xs transition-opacity group-hover:opacity-100">
-              <Maximize2 size={14} />
-            </span>
-          </a>
-        ))}
-      </div>
+              <span
+                aria-hidden="true"
+                class="absolute right-2 bottom-2 grid size-6 place-items-center rounded-md bg-(--brand-deep) text-white opacity-0 transition-opacity group-hover:opacity-100"
+              >
+                <Maximize2 size={12} />
+              </span>
+            </a>
+          ))}
+        </div>
+      ))}
+    </div>
 
-      <button
-        type="button"
-        data-awards-next
-        aria-label="Next awards"
-        class="absolute right-0 top-1/2 z-10 grid size-10 -translate-y-1/2 place-items-center rounded-full bg-white text-(--brand-deep) shadow-[0_6px_18px_rgba(30,22,102,0.14)] ring-1 ring-(--line) transition hover:bg-(--brand-red) hover:text-white hover:ring-(--brand-red) sm:size-11"
+    <!-- Centered Editorial Content nestled under the arch -->
+    <div class="mx-auto mt-8 max-w-md text-center lg:-mt-36 lg:pb-4 xl:-mt-56 xl:max-w-xl">
+      <span class="inline-block rounded-full border border-(--line) bg-(--surface) px-4 py-1 text-xs font-semibold text-(--brand-deep)">
+        Recognition &amp; Honours
+      </span>
+      <h2 class="mt-4! font-display text-[clamp(1.9rem,1.4rem+1.8vw,3rem)] font-semibold leading-[1.12] tracking-[-.035em] text-(--brand-deep)">
+        {awards.heading}
+        <span class="block text-(--body-text)/60">across hospitality &amp; education</span>
+      </h2>
+      <p class="mx-auto mt-4! max-w-[44ch] text-[.98rem] leading-[1.68] text-(--body-text)">
+        {awards.description}
+      </p>
+      <a
+        href="/gallery/"
+        class="mt-6 inline-flex items-center gap-2 rounded-full bg-(--brand-deep) px-6 py-3 text-sm font-semibold text-white! transition-colors hover:bg-(--brand-red)"
       >
-        <ChevronRight size={22} aria-hidden="true" />
-      </button>
+        <span>View All Awards</span>
+        <ArrowRight size={15} aria-hidden="true" />
+      </a>
     </div>
   </div>
 </section>
-
-<script>
-  import { onPage } from '@/scripts/pageLifecycle';
-
-  onPage('[data-awards-slider]', () => {
-    const track = document.querySelector<HTMLElement>('[data-awards-track]');
-    const prev = document.querySelector<HTMLButtonElement>('[data-awards-prev]');
-    const next = document.querySelector<HTMLButtonElement>('[data-awards-next]');
-    if (!track || !prev || !next) return;
-
-    const slides = Array.from(track.children) as HTMLElement[];
-    if (slides.length < 2) return;
-
-    const behavior = () =>
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-
-    const getStep = () => {
-      const gap = parseFloat(getComputedStyle(track).gap || '20');
-      return slides[0].offsetWidth + gap;
-    };
-
-    const getPageStep = () => {
-      const step = getStep();
-      const visible = Math.max(1, Math.round(track.clientWidth / step));
-      return step * visible;
-    };
-
-    const onPrev = () => {
-      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
-      const target = track.scrollLeft <= 2 ? maxScroll : Math.max(0, track.scrollLeft - getPageStep());
-      track.scrollTo({ left: target, behavior: behavior() });
-    };
-
-    const onNext = () => {
-      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
-      const target = track.scrollLeft >= maxScroll - 2 ? 0 : Math.min(maxScroll, track.scrollLeft + getPageStep());
-      track.scrollTo({ left: target, behavior: behavior() });
-    };
-
-    prev.addEventListener('click', onPrev);
-    next.addEventListener('click', onNext);
-
-    return () => {
-      prev.removeEventListener('click', onPrev);
-      next.removeEventListener('click', onNext);
-    };
-  });
-</script>
