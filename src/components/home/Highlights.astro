@@ -1,17 +1,32 @@
 ---
 import { highlights } from '@/data/home';
 ---
-<section aria-label="Key highlights" class="border-y border-white/10 bg-(--brand) bg-[linear-gradient(90deg,var(--brand-dark)_0%,var(--brand)_50%,var(--brand-dark)_100%)] text-white" data-reveal>
+<section
+  aria-label="Key highlights"
+  class=" py-3 sm:py-4"
+  data-reveal
+>
   <div class="container mx-auto px-4">
-    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 lg:divide-x lg:divide-white/20">
-      {highlights.map((item) => (
-        <div class="group flex flex-col items-center justify-center px-5 py-8 text-center transition-colors duration-200 hover:bg-white/6 max-sm:last:col-span-2 lg:py-9">
-          <span class="mb-3.5 grid size-12 place-items-center transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105">
-            <img src={item.icon.src} width={item.icon.width} height={item.icon.height} alt="" loading="lazy" class="h-full w-full object-contain" />
-          </span>
-          <p class="font-display text-[.95rem] font-medium leading-snug text-white/95">{item.label}</p>
-        </div>
-      ))}
+    <div class="rounded-3xl border border-white/12 bg-(--brand-deep) px-6 py-7 text-white shadow-[0_12px_32px_rgba(18,13,66,0.14)] sm:px-8 sm:py-9 lg:rounded-full lg:px-10 lg:py-11">
+      <div class="grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:gap-x-6 lg:grid-cols-5 lg:items-center lg:gap-0 lg:divide-x lg:divide-white/18">
+        {highlights.map((item) => (
+          <div class="group flex items-center gap-3.5 sm:max-lg:last:col-span-2 sm:max-lg:last:justify-center lg:justify-center lg:px-4 xl:px-5">
+            <span class="grid size-12 shrink-0 place-items-center rounded-full border border-white/20 bg-white/12 p-2.5 shadow-sm transition-all duration-300 group-hover:scale-105 group-hover:border-(--brand-red)/75 group-hover:bg-white/18">
+              <img
+                src={item.icon.src}
+                width={item.icon.width}
+                height={item.icon.height}
+                alt=""
+                loading="lazy"
+                class="h-full w-full object-contain"
+              />
+            </span>
+            <p class="font-display text-[.98rem] font-medium leading-snug text-white lg:text-[.92rem] xl:text-[.98rem]">
+              {item.label}
+            </p>
+          </div>
+        ))}
+      </div>
     </div>
   </div>
 </section>

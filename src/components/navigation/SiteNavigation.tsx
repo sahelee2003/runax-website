@@ -1,4 +1,4 @@
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Menu } from "lucide-react";
 import type { NavItem } from "../../data/navigation";
 import {
@@ -48,13 +48,39 @@ export default function SiteNavigation({
   const currentPath = useSyncExternalStore(subscribeToRoute, () => location.pathname, () => initialPath);
   const portalContainer = typeof document === "undefined" ? null : document.getElementById("navigation-portals");
   const [open, setOpen] = useState(false);
+  const [menuValue, setMenuValue] = useState<string | null>(null);
+  const splitRefs = useRef<Record<string, HTMLDivElement | null>>({});
+  const closeTimerRef = useRef<number | null>(null);
+
+  const clearCloseTimer = () => {
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  };
+
+  const scheduleClose = () => {
+    clearCloseTimer();
+    closeTimerRef.current = window.setTimeout(() => {
+      setMenuValue(null);
+      closeTimerRef.current = null;
+    }, 180);
+  };
+
+  useEffect(() => () => clearCloseTimer(), []);
 
   return (
     <>
       <NavigationMenu
         className="min-w-0 max-w-none flex-initial max-[1081px]:hidden"
         portalContainer={portalContainer}
+        anchor={menuValue ? splitRefs.current[menuValue] ?? undefined : undefined}
         align="center"
+        value={menuValue}
+        onValueChange={(value) => {
+          clearCloseTimer();
+          setMenuValue(value as string | null);
+        }}
         aria-label="Main navigation"
       >
         <NavigationMenuList className="gap-1">
@@ -65,14 +91,14 @@ export default function SiteNavigation({
             );
             const isCta = item.label.toLowerCase() === 'apply online';
             return (
-              <NavigationMenuItem key={item.label}>
+              <NavigationMenuItem key={item.label} value={item.label}>
                 {item.href && !item.groups && (
                   <NavigationMenuLink
                     href={item.href}
                     active={isActive}
                     className={
                       isCta
-                        ? `${navFont} ml-1.5 min-h-10 whitespace-nowrap rounded-lg bg-(--brand-red)! px-3.5 max-xl:px-3 text-[.82rem] max-xl:text-[.78rem] font-semibold uppercase tracking-[.04em] text-white! shadow-[0_6px_16px_rgba(237,28,36,0.3)] hover:bg-(--brand-red-deep)! transition-colors`
+                        ? `${navFont} ml-1.5 min-h-10 whitespace-nowrap rounded-lg bg-(--brand-red)! px-3.5 max-xl:px-3 text-[.82rem] max-xl:text-[.78rem] font-semibold uppercase tracking-[.04em] text-white! hover:bg-(--brand-red-deep)! transition-colors`
                         : `main-nav-link ${desktopItem} ${itemSpacing} ${isActive ? activeItem : ""}`
                     }
                   >
@@ -81,13 +107,57 @@ export default function SiteNavigation({
                 )}
                 {item.groups && (
                   <>
-                    <NavigationMenuTrigger
-                      className={`${desktopItem} ${itemSpacing} ${isActive || hasActiveChild ? activeItem : ""} bg-transparent! data-popup-open:bg-white/15! data-popup-open:text-white!`}
-                      data-current={(isActive || hasActiveChild) || undefined}
+                    {item.href ? (
+                      <div
+                        ref={(el) => {
+                          splitRefs.current[item.label] = el;
+                        }}
+                        className={`relative inline-flex items-center rounded-lg transition-colors hover:bg-white/10 ${menuValue === item.label ? "bg-white/15" : ""} ${isActive || hasActiveChild ? activeItem : ""}`}
+                        onPointerEnter={(e) => {
+                          if (e.pointerType === "mouse") {
+                            clearCloseTimer();
+                            setMenuValue(item.label);
+                          }
+                        }}
+                        onPointerLeave={(e) => {
+                          if (e.pointerType === "mouse") {
+                            scheduleClose();
+                          }
+                        }}
+                      >
+                        <NavigationMenuLink
+                          href={item.href}
+                          active={isActive}
+                          onClick={() => {
+                            clearCloseTimer();
+                            setMenuValue(null);
+                          }}
+                          className={`main-nav-link ${navFont} whitespace-nowrap min-h-10 rounded-l-lg rounded-r-none bg-transparent! pl-2.5 pr-0.5 max-xl:pl-2 text-[.85rem] max-xl:text-[.8rem] uppercase tracking-[.03em] text-white/95! hover:bg-transparent! hover:text-white! focus:bg-transparent! data-active:bg-transparent! transition-colors`}
+                        >
+                          {item.label}
+                        </NavigationMenuLink>
+                        <NavigationMenuTrigger
+                          aria-label={`Toggle ${item.label} menu`}
+                          className={`${navFont} min-h-10 rounded-l-none rounded-r-lg bg-transparent! pl-0.5 pr-2 max-xl:pr-1.5 text-white/95! hover:bg-transparent! hover:text-white! data-popup-open:bg-transparent! data-popup-open:text-white! [&>svg]:ml-0`}
+                          data-current={(isActive || hasActiveChild) || undefined}
+                        />
+                      </div>
+                    ) : (
+                      <NavigationMenuTrigger
+                        className={`${desktopItem} ${itemSpacing} ${isActive || hasActiveChild ? activeItem : ""} bg-transparent! data-popup-open:bg-white/15! data-popup-open:text-white!`}
+                        data-current={(isActive || hasActiveChild) || undefined}
+                      >
+                        {item.label}
+                      </NavigationMenuTrigger>
+                    )}
+                    <NavigationMenuContent
+                      onPointerEnter={(e) => {
+                        if (e.pointerType === "mouse") clearCloseTimer();
+                      }}
+                      onPointerLeave={(e) => {
+                        if (e.pointerType === "mouse") scheduleClose();
+                      }}
                     >
-                      {item.label}
-                    </NavigationMenuTrigger>
-                    <NavigationMenuContent>
                       <div className={`${dropdown} w-[290px]`}>
                         {item.groups.map((group) => (
                           <div key={group.label}>
@@ -132,8 +202,27 @@ export default function SiteNavigation({
                 {items.map((item) =>
                   item.groups ? (
                     <AccordionItem value={item.label} key={item.label}>
-                      <div className="flex items-center [&>*]:flex-1">
-                        <AccordionTrigger className={`${navFont} min-h-[50px] text-[.98rem] text-(--ink)`}>{item.label}</AccordionTrigger>
+                      <div className="flex items-center">
+                        {item.href ? (
+                          <>
+                            <a
+                              href={item.href}
+                              aria-current={item.href === currentPath ? "page" : undefined}
+                              onClick={() => setOpen(false)}
+                              className={`${navFont} flex flex-1 min-h-[50px] items-center text-[.98rem] text-(--ink) hover:text-(--brand-red)!`}
+                            >
+                              {item.label}
+                            </a>
+                            <AccordionTrigger
+                              aria-label={`Toggle ${item.label} submenu`}
+                              className="min-h-[50px] min-w-11 flex-none items-center justify-center px-2 text-(--ink) [&>svg]:ml-0"
+                            />
+                          </>
+                        ) : (
+                          <div className="flex flex-1 items-center [&>*]:flex-1">
+                            <AccordionTrigger className={`${navFont} min-h-[50px] text-[.98rem] text-(--ink)`}>{item.label}</AccordionTrigger>
+                          </div>
+                        )}
                       </div>
                       <AccordionContent keepMounted>
                         {item.groups.map((group) => (

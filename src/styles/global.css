@@ -43,18 +43,18 @@
     --foreground: oklch(0.145 0 0);
     --popover: oklch(1 0 0);
     --popover-foreground: oklch(0.145 0 0);
-    --primary: #2d2b75;
+    --primary: #03135D;
     --primary-foreground: #ffffff;
     --secondary: #f5f6fc;
-    --secondary-foreground: #1e1666;
+    --secondary-foreground: #03135D;
     --muted: #f1f2f9;
     --muted-foreground: #4a5168;
-    --accent: #ed1c24;
+    --accent: #C7000A;
     --accent-foreground: #ffffff;
-    --destructive: #ed1c24;
+    --destructive: #C7000A;
     --border: #d9dced;
     --input: #d9dced;
-    --ring: #2d2b75;
+    --ring: #03135D;
     --radius: 0.75rem;
 }
 

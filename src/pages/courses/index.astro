@@ -39,7 +39,7 @@ const metadata = metadataFor(Astro.url.pathname);
                 class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
             </a>
-            <div class="flex flex-1 flex-col p-6">
+            <div class="relative z-10 -mt-5 flex flex-1 flex-col rounded-t-3xl bg-white p-6">
               <h2 class="font-display text-[1.35rem] font-semibold text-(--brand-deep) group-hover:text-(--brand-red) transition-colors">
                 <a href={course.path}>{course.cardTitle}</a>
               </h2>

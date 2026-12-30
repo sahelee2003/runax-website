@@ -7,7 +7,7 @@ const { items } = Astro.props;
 <div class="relative z-6 space-y-[13px]">
   {items.map((item, index) => (
     <details name="ihm-faq" id={item.id} open={index === 0}
-      class="group before:absolute before:inset-0 before:-z-1 before:rounded-[inherit] before:bg-[linear-gradient(120deg,#082654,#103c78)] before:opacity-0 open:before:opacity-100
+      class="group before:absolute before:inset-0 before:-z-1 before:rounded-[inherit] before:bg-(--brand-deep) before:opacity-0 open:before:opacity-100
         motion-safe:[transition:color_220ms,border-color_220ms,box-shadow_280ms] motion-safe:before:[transition:opacity_220ms] relative isolate scroll-mt-28 rounded-2xl border border-[#dfe8f7] bg-white/95 px-4 shadow-[0_6px_20px_#17387308] open:border-transparent open:text-white open:shadow-[0_9px_20px_#0a28541c] sm:px-6">
       <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-[18px] font-bold leading-normal lg:text-lg [&::-webkit-details-marker]:hidden">
         {item.question}

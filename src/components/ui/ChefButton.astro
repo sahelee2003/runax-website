@@ -1,5 +1,6 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
+import { ArrowRight } from 'lucide-react';
 
 type Props = { compact?: boolean } & (
   | (HTMLAttributes<'a'> & { href: string })
@@ -9,21 +10,17 @@ const Tag = Astro.props.href === undefined ? 'button' : 'a';
 const { class: className, compact = false, ...props } = Astro.props;
 ---
 <Tag {...props} class:list={[
-  'chef-button group/chef bg-[linear-gradient(160deg,#f52b33,#ed1c24_58%,#c0121a)] hover:bg-[linear-gradient(160deg,#ff3a42,#d91820_65%,#a80f16)] inline-flex max-w-full items-center justify-center font-bold text-white! shadow-[inset_0_1px_1px_#ffffff55,0_8px_22px_rgba(237,28,36,0.28)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[inset_0_1px_1px_#ffffff55,0_12px_28px_rgba(237,28,36,0.38)]',
-  compact ? 'min-h-[36px] gap-2 rounded-lg px-3.5 text-[.8125rem]' : 'min-h-13 gap-3.5 rounded-xl px-5 py-2.5 text-[.9375rem] max-sm:gap-2 max-sm:px-4',
-  Tag === 'button' && 'cursor-pointer disabled:cursor-default disabled:opacity-65',
+  'group/btn inline-flex max-w-full items-center justify-center rounded-lg bg-(--brand-red) font-semibold text-white! shadow-xs transition-colors duration-200 hover:bg-(--brand-red-deep)',
+  compact ? 'min-h-9 gap-1.5 px-3.5 text-[.8125rem]' : 'min-h-11 gap-2 px-5 py-2.5 text-[.9375rem]',
+  Tag === 'button' && 'cursor-pointer disabled:cursor-default disabled:opacity-60',
   className,
 ]}>
   <span><slot /></span>
-  <span class:list={['shrink-0 border-l border-white/30', compact ? 'pl-2' : 'pl-3']}>
-    <svg class:list={['overflow-visible', compact ? 'w-5' : 'w-7']} viewBox="-18 -14 36 28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M-17 10H17M-13 13H13" />
-      <path class="arrow opacity-0 transform-[translateX(-5px)] group-[:is(:hover,:focus-visible,:active)]/chef:opacity-100 group-[:is(:hover,:focus-visible,:active)]/chef:transform-[translateX(0)]
-        motion-safe:[transition:opacity_120ms,transform_160ms] motion-safe:group-[:is(:hover,:focus-visible,:active)]/chef:delay-[140ms]" d="M-8 0H8M2 -6L8 0 2 6" stroke-width="2.4" />
-      <g class="lid group-[:is(:hover,:focus-visible,:active)]/chef:transform-[translate(5px,-17px)_rotate(20deg)] motion-safe:[transition:transform_420ms_cubic-bezier(.2,.75,.25,1)]">
-        <path d="M-15 7A15 15 0 0 1 15 7Z" />
-        <path d="M-17 7H17M0 -8V-11M-2 -11H2M-10 2Q-9 -2 -5 -3" />
-      </g>
-    </svg>
+  <span class="inline-flex shrink-0 items-center">
+    <ArrowRight
+      size={compact ? 15 : 16}
+      aria-hidden="true"
+      className="transition-transform duration-200 group-hover/btn:translate-x-0.5"
+    />
   </span>
 </Tag>

@@ -12,7 +12,6 @@ export const navigation: NavItem[] = [
       {
         label: 'All Courses',
         links: [
-          { label: 'Overview — All Courses', href: '/courses/' },
           { label: 'Hotel Management', href: '/hotel-management-course-kolkata/' },
           { label: 'Hospitality Management', href: '/hospitality-management-course-kolkata/' },
           { label: 'Hospital Management', href: '/hospital-management-course-kolkata/' },
