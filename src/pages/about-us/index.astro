@@ -58,48 +58,50 @@ const metadata = metadataFor(Astro.url.pathname);
   </section>
 
   <!-- Chairman Desk -->
-  <section class="relative overflow-clip bg-(--surface)" id="chairman-desk">
+  <section class="relative overflow-clip bg-[#f5f5f5]" id="chairman-desk">
     <div class="grid grid-cols-1 lg:grid-cols-[30%_70%]">
-      <!-- Left 30%: soft light surface with subtle curved line swirl & sticky portrait -->
-      <div class="relative isolate flex items-start justify-center bg-(--surface) px-6 py-12 sm:py-16 lg:px-8 lg:py-20">
-        <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-1 overflow-hidden">
-          <svg
-            viewBox="0 0 600 720"
-            fill="none"
-            class="h-full w-full text-(--brand-deep)/20"
-            preserveAspectRatio="xMidYMid slice"
-          >
-            <path
-              d="M210 -20C90 50 75 180 185 245C310 318 490 250 470 385C452 505 230 500 265 620C285 690 360 725 430 740"
-              stroke="currentColor"
-              stroke-width="1.3"
-            />
-          </svg>
-        </div>
+      <!-- Left 30%: full-bleed Chairman portrait with name over bottom gradient -->
+      <figure class="relative min-h-[420px] overflow-hidden bg-(--brand-deep) sm:min-h-[480px] lg:min-h-full" data-reveal>
+        <img
+          src={aboutOverview.chairman.image.src}
+          width={aboutOverview.chairman.image.width}
+          height={aboutOverview.chairman.image.height}
+          alt={aboutOverview.chairman.imageAlt}
+          loading="lazy"
+          class="absolute inset-0 h-full w-full object-cover object-top"
+        />
+        <figcaption class="absolute inset-0 z-10 flex flex-col justify-end bg-[linear-gradient(0deg,rgba(2,14,71,0.92)_0%,rgba(2,14,71,0.58)_35%,rgba(2,14,71,0)_72%)] px-6 pb-7 pt-24 text-white sm:px-8 sm:pb-9">
+          <p class="text-[.75rem] font-bold uppercase tracking-[.14em] text-[#ff8a8f]">Chairman</p>
+          <h3 class="mt-1! font-display text-[1.22rem] font-semibold leading-snug text-white">{aboutOverview.chairman.name}</h3>
+        </figcaption>
+      </figure>
 
-        <figure class="relative z-10 mx-auto w-full max-w-[320px] lg:sticky lg:top-28" data-reveal>
-          <img
-            src={aboutOverview.chairman.image.src}
-            width={aboutOverview.chairman.image.width}
-            height={aboutOverview.chairman.image.height}
-            alt={aboutOverview.chairman.imageAlt}
-            loading="lazy"
-            class="aspect-[4/4.5] w-full object-cover object-top shadow-[0_20px_48px_rgba(3,19,93,0.14)]"
-          />
-          <figcaption class="mt-4 text-center">
-            <p class="text-[.75rem] font-bold uppercase tracking-[.12em] text-(--brand-red)">Chairman</p>
-            <h3 class="mt-1! font-display text-[1.15rem] font-semibold text-(--brand-deep)">{aboutOverview.chairman.name}</h3>
-          </figcaption>
-        </figure>
-      </div>
-
-      <!-- Right 70%: solid theme blue with rounded left corners, message & standard button -->
-      <div class="flex flex-col justify-center rounded-t-3xl bg-(--brand-deep) px-6 py-12 text-white sm:px-12 sm:py-16 lg:rounded-tr-none lg:rounded-l-3xl lg:px-14 lg:py-20 xl:pl-20 xl:pr-28" data-reveal>
+      <!-- Right 70%: grey background content panel -->
+      <div class="flex flex-col justify-center bg-[#f5f5f5] px-6 py-12 text-(--ink) sm:px-12 sm:py-16 lg:px-14 lg:py-20 xl:pl-20 xl:pr-28" data-reveal>
         <div class="w-full">
-          <SectionHeading inverse eyebrow="Leadership Message" title={aboutOverview.chairman.title} muted="guiding vision for tomorrow" />
-          <div class="mt-6 space-y-4 text-[17px] leading-[1.8] text-white/85">
-            {aboutOverview.chairman.paragraphs.map((p) => <p>{p}</p>)}
+          <SectionHeading eyebrow="Leadership Message" title={aboutOverview.chairman.title} muted="guiding vision for tomorrow" />
+          <div id="chairman-body" class="mt-6 space-y-4 text-[17px] leading-[1.8] text-(--body-text)">
+            {aboutOverview.chairman.paragraphs.map((p, pi) => (
+              <p
+                data-chairman-extra={pi >= 4 ? '' : undefined}
+                class:list={[pi >= 4 && 'hidden']}
+              >
+                {p}
+              </p>
+            ))}
           </div>
+          {aboutOverview.chairman.paragraphs.length > 4 && (
+            <button
+              type="button"
+              id="chairman-toggle"
+              aria-expanded="false"
+              aria-controls="chairman-body"
+              class="group/more mt-5 inline-flex w-fit items-center gap-1.5 text-sm font-bold text-(--brand-red) transition-colors hover:text-(--brand-deep)"
+            >
+              <span data-chairman-label>Read More</span>
+              <ArrowRight size={15} aria-hidden="true" className="transition-transform duration-200 group-hover/more:translate-x-1" />
+            </button>
+          )}
           <div class="mt-8">
             <ChefButton href="/admissions/apply-online/">Apply Online</ChefButton>
           </div>
@@ -161,6 +163,21 @@ const metadata = metadataFor(Astro.url.pathname);
 
 <script>
   import { onPage } from '@/scripts/pageLifecycle';
+
+  onPage('#chairman-toggle', () => {
+    const btn = document.querySelector<HTMLButtonElement>('#chairman-toggle');
+    const label = btn?.querySelector<HTMLElement>('[data-chairman-label]');
+    const extras = document.querySelectorAll<HTMLElement>('[data-chairman-extra]');
+    if (!btn || !label || extras.length === 0) return;
+
+    btn.addEventListener('click', () => {
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      const next = !expanded;
+      btn.setAttribute('aria-expanded', String(next));
+      label.textContent = next ? 'Read Less' : 'Read More';
+      extras.forEach((el) => el.classList.toggle('hidden', !next));
+    });
+  });
 
   onPage('#about-pillars', () => {
     document.querySelectorAll<HTMLElement>('[data-pillar-card]').forEach((card) => {
