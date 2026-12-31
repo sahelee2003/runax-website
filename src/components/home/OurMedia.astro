@@ -2,6 +2,7 @@
 import { Play } from 'lucide-react';
 import { featuredMedia } from '@/data/home';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
+import LoopArrow from '@/components/ui/LoopArrow.astro';
 ---
 <section class="relative overflow-clip bg-(--brand-deep) py-[clamp(3.2rem,6vw,5.5rem)] text-white" id="our-media">
   <div class="container mx-auto px-4">
@@ -42,13 +43,14 @@ import SectionHeading from '@/components/ui/SectionHeading.astro';
           muted="stories featured on screen"
           description={featuredMedia.description}
         />
-        <div class="mt-7">
+        <div class="mt-7 flex items-center gap-4">
           <a
             href={featuredMedia.cta.href}
             class="inline-flex min-h-12 items-center justify-center rounded-full bg-(--brand-red) px-7 py-3 text-[.95rem] font-bold text-white! transition-colors duration-200 hover:bg-(--brand-red-deep)"
           >
             {featuredMedia.cta.label}
           </a>
+          <LoopArrow class="hidden w-16 -scale-x-100 -rotate-12 text-white/45 lg:block" />
         </div>
       </div>
     </div>

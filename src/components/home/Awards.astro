@@ -1,6 +1,7 @@
 ---
 import { ArrowRight, Maximize2 } from 'lucide-react';
 import { awards } from '@/data/home';
+import { markedEyebrow } from '@/components/ui/typography';
 
 // 9-column staggered mosaic matching the reference layout (13 real award certificates, no empty boxes)
 const items = awards.items;
@@ -67,10 +68,10 @@ const columns: { cards: typeof items; offset: string; mobileShow?: boolean; tabl
 
     <!-- Centered Editorial Content nestled under the arch -->
     <div class="mx-auto mt-8 max-w-md text-center lg:-mt-36 lg:pb-4 xl:-mt-56 xl:max-w-xl">
-      <span class="inline-block rounded-full border border-(--line) bg-(--surface) px-4 py-1 text-xs font-semibold text-(--brand-deep)">
+      <p class:list={[markedEyebrow, 'mb-3! justify-center text-(--brand-red)']}>
         Recognition &amp; Honours
-      </span>
-      <h2 class="mt-4! font-display text-[clamp(1.9rem,1.4rem+1.8vw,3rem)] font-semibold leading-[1.12] tracking-[-.035em] text-(--brand-deep)">
+      </p>
+      <h2 class="font-display text-[clamp(1.9rem,1.4rem+1.8vw,3rem)] font-semibold leading-[1.12] tracking-[-.035em] text-(--brand-deep)">
         {awards.heading}
         <span class="block text-(--body-text)/60">across hospitality &amp; education</span>
       </h2>

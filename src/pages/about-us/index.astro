@@ -8,6 +8,7 @@ import SectionHeading from '@/components/ui/SectionHeading.astro';
 import Associates from '@/components/home/Associates.astro';
 import ChefButton from '@/components/ui/ChefButton.astro';
 import PageMotion from '@/components/ui/PageMotion.astro';
+import { markedEyebrow } from '@/components/ui/typography';
 
 const metadata = metadataFor(Astro.url.pathname);
 ---
@@ -28,10 +29,10 @@ const metadata = metadataFor(Astro.url.pathname);
     <div class="container mx-auto px-4">
       <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.15fr_0.9fr] lg:gap-14">
         <div data-reveal>
-          <span class="inline-block rounded-full border border-(--line) bg-(--surface) px-4 py-1 text-xs font-semibold text-(--brand-deep)">
+          <p class:list={[markedEyebrow, 'mb-3! text-(--brand-red)']}>
             About Runax Institute
-          </span>
-          <h2 class="mt-4! font-display text-[clamp(1.9rem,1.4rem+1.8vw,3rem)] font-semibold leading-[1.12] tracking-[-.035em] text-(--brand-deep)">
+          </p>
+          <h2 class="font-display text-[clamp(1.9rem,1.4rem+1.8vw,3rem)] font-semibold leading-[1.12] tracking-[-.035em] text-(--brand-deep)">
             {aboutOverview.heading}
             <span class="block text-(--body-text)/60">empowering careers with practical education</span>
           </h2>
@@ -56,29 +57,50 @@ const metadata = metadataFor(Astro.url.pathname);
   </section>
 
   <!-- Chairman Desk -->
-  <section class="relative overflow-clip bg-(--brand-deep) py-[clamp(3.2rem,6vw,5.5rem)] text-white" id="chairman-desk">
-    <div class="container mx-auto px-4">
-      <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-[0.78fr_1.4fr] lg:gap-14">
-        <div class="lg:sticky lg:top-28" data-reveal>
-          <div class="overflow-hidden rounded-3xl border border-white/20 bg-white/10 p-2 backdrop-blur-sm shadow-2xl">
-            <img
-              src={aboutOverview.chairman.image.src}
-              width={aboutOverview.chairman.image.width}
-              height={aboutOverview.chairman.image.height}
-              alt={aboutOverview.chairman.imageAlt}
-              loading="lazy"
-              class="aspect-[4/4.4] w-full rounded-2xl object-cover object-top"
+  <section class="relative overflow-clip bg-(--surface)" id="chairman-desk">
+    <div class="grid grid-cols-1 lg:grid-cols-[30%_70%]">
+      <!-- Left 30%: soft light surface with subtle curved line swirl & sticky portrait -->
+      <div class="relative isolate flex items-start justify-center bg-(--surface) px-6 py-12 sm:py-16 lg:px-8 lg:py-20">
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-1 overflow-hidden">
+          <svg
+            viewBox="0 0 600 720"
+            fill="none"
+            class="h-full w-full text-(--brand-deep)/20"
+            preserveAspectRatio="xMidYMid slice"
+          >
+            <path
+              d="M210 -20C90 50 75 180 185 245C310 318 490 250 470 385C452 505 230 500 265 620C285 690 360 725 430 740"
+              stroke="currentColor"
+              stroke-width="1.3"
             />
-            <div class="px-4 py-4 text-center">
-              <p class="text-[.78rem] font-extrabold uppercase tracking-[.12em] text-[#ff8a8f]">Chairman</p>
-              <h3 class="mt-1! font-display text-[1.15rem] font-semibold text-white">{aboutOverview.chairman.name}</h3>
-            </div>
-          </div>
+          </svg>
         </div>
-        <div data-reveal>
+
+        <figure class="relative z-10 mx-auto w-full max-w-[320px] lg:sticky lg:top-28" data-reveal>
+          <img
+            src={aboutOverview.chairman.image.src}
+            width={aboutOverview.chairman.image.width}
+            height={aboutOverview.chairman.image.height}
+            alt={aboutOverview.chairman.imageAlt}
+            loading="lazy"
+            class="aspect-[4/4.5] w-full object-cover object-top shadow-[0_20px_48px_rgba(3,19,93,0.14)]"
+          />
+          <figcaption class="mt-4 text-center">
+            <p class="text-[.75rem] font-bold uppercase tracking-[.12em] text-(--brand-red)">Chairman</p>
+            <h3 class="mt-1! font-display text-[1.15rem] font-semibold text-(--brand-deep)">{aboutOverview.chairman.name}</h3>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Right 70%: solid theme blue with rounded left corners, message & standard button -->
+      <div class="flex flex-col justify-center rounded-t-3xl bg-(--brand-deep) px-6 py-12 text-white sm:px-12 sm:py-16 lg:rounded-tr-none lg:rounded-l-3xl lg:px-14 lg:py-20 xl:pl-20 xl:pr-28" data-reveal>
+        <div class="w-full">
           <SectionHeading inverse eyebrow="Leadership Message" title={aboutOverview.chairman.title} muted="guiding vision for tomorrow" />
-          <div class="mt-6 space-y-4 text-[1.01rem] leading-[1.82] text-white/85">
+          <div class="mt-6 space-y-4 text-[.98rem] leading-[1.8] text-white/85">
             {aboutOverview.chairman.paragraphs.map((p) => <p>{p}</p>)}
+          </div>
+          <div class="mt-8">
+            <ChefButton href="/admissions/apply-online/">Apply Online</ChefButton>
           </div>
         </div>
       </div>

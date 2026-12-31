@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { heroSlides, bannerCards } from '@/data/home';
 import ChefButton from '@/components/ui/ChefButton.astro';
 ---
@@ -53,34 +53,6 @@ import ChefButton from '@/components/ui/ChefButton.astro';
         </div>
       </div>
     ))}
-
-    <!-- Controls -->
-    <div class="pointer-events-none absolute inset-x-0 bottom-14 z-20 container mx-auto flex items-center justify-between px-4 sm:bottom-16">
-      <div class="pointer-events-auto flex items-center gap-2" role="tablist" aria-label="Choose hero slide">
-        {heroSlides.map((_, i) => (
-          <button
-            type="button"
-            data-hero-dot={i}
-            aria-label={`Show slide ${i + 1}`}
-            aria-pressed={i === 0 ? 'true' : 'false'}
-            class:list={[
-              'h-2.5 rounded-full transition-all duration-300',
-              i === 0 ? 'w-9 bg-(--brand-red)' : 'w-2.5 bg-white/55 hover:bg-white',
-            ]}
-          ></button>
-        ))}
-      </div>
-      <div class="pointer-events-auto flex items-center gap-2">
-        <button type="button" data-hero-prev aria-label="Previous slide"
-          class="grid size-10 place-items-center rounded-full border border-white/25 bg-(--brand-dark)/60 text-white backdrop-blur-sm transition hover:bg-(--brand-red)">
-          <ChevronLeft size={20} aria-hidden="true" />
-        </button>
-        <button type="button" data-hero-next aria-label="Next slide"
-          class="grid size-10 place-items-center rounded-full border border-white/25 bg-(--brand-dark)/60 text-white backdrop-blur-sm transition hover:bg-(--brand-red)">
-          <ChevronRight size={20} aria-hidden="true" />
-        </button>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -126,9 +98,6 @@ import ChefButton from '@/components/ui/ChefButton.astro';
 
   onPage('.hero', () => {
     const slides = Array.from(document.querySelectorAll<HTMLElement>('[data-hero-slide]'));
-    const dots = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-hero-dot]'));
-    const prev = document.querySelector<HTMLButtonElement>('[data-hero-prev]');
-    const next = document.querySelector<HTMLButtonElement>('[data-hero-next]');
     if (slides.length < 2) return;
 
     let current = 0;
@@ -143,27 +112,11 @@ import ChefButton from '@/components/ui/ChefButton.astro';
         s.classList.toggle('pointer-events-none', !active);
         s.setAttribute('aria-hidden', active ? 'false' : 'true');
       });
-      dots.forEach((d, i) => {
-        const active = i === current;
-        d.setAttribute('aria-pressed', active ? 'true' : 'false');
-        d.classList.toggle('w-9', active);
-        d.classList.toggle('bg-(--brand-red)', active);
-        d.classList.toggle('w-2.5', !active);
-        d.classList.toggle('bg-white/55', !active);
-      });
     }
-
-    dots.forEach((dot, i) => dot.addEventListener('click', () => { show(i); restart(); }));
-    prev?.addEventListener('click', () => { show(current - 1); restart(); });
-    next?.addEventListener('click', () => { show(current + 1); restart(); });
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let timer: ReturnType<typeof setInterval> | undefined;
-    function restart() {
-      if (timer) clearInterval(timer);
-      if (!reduced) timer = setInterval(() => show(current + 1), 6500);
-    }
-    restart();
-    return () => { if (timer) clearInterval(timer); };
+    if (reduced) return;
+    const timer = setInterval(() => show(current + 1), 6500);
+    return () => clearInterval(timer);
   });
 </script>

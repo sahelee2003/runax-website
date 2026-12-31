@@ -7,7 +7,6 @@ import PageBanner from '@/components/ui/PageBanner.astro';
 import PageMotion from '@/components/ui/PageMotion.astro';
 
 const metadata = metadataFor(Astro.url.pathname);
-const categories = [...new Set(articles.map((p) => p.category))];
 ---
 <Layout {metadata}>
   <PageBanner
@@ -23,24 +22,9 @@ const categories = [...new Set(articles.map((p) => p.category))];
 
   <section class="bg-(--surface) py-[clamp(3rem,5.5vw,5rem)]">
     <div class="container mx-auto px-4">
-      <!-- Category filter pills -->
-      <div class="mb-9 flex flex-wrap gap-2" role="group" aria-label="Filter articles by category">
-        <button type="button" data-filter="all" aria-pressed="true"
-          class="rounded-full border border-(--brand) bg-(--brand) px-4 py-1.5 text-xs font-bold text-white transition-colors">
-          All ({articles.length})
-        </button>
-        {categories.map((cat) => (
-          <button type="button" data-filter={cat} aria-pressed="false"
-            class="rounded-full border border-(--line) bg-white px-4 py-1.5 text-xs font-bold text-(--brand-deep) transition-colors hover:border-(--brand-red) hover:text-(--brand-red)">
-            {cat}
-          </button>
-        ))}
-      </div>
-
       <div class="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3" id="blog-grid" data-reveal>
         {articles.map((post) => (
           <article
-            data-category={post.category}
             class="group flex flex-col overflow-hidden rounded-3xl border border-(--line) bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-(--brand)/35 hover:shadow-[0_20px_44px_rgba(30,22,102,0.12)]"
           >
             <a href={`/${post.slug}/`} class="block aspect-[16/10] overflow-hidden bg-(--surface-alt)">
@@ -79,29 +63,3 @@ const categories = [...new Set(articles.map((p) => p.category))];
 
   <PageMotion />
 </Layout>
-
-<script>
-  import { onPage } from '@/scripts/pageLifecycle';
-  onPage('#blog-grid', () => {
-    const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter]'));
-    const cards = Array.from(document.querySelectorAll<HTMLElement>('#blog-grid [data-category]'));
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const value = btn.dataset.filter!;
-        buttons.forEach((b) => {
-          const active = b === btn;
-          b.setAttribute('aria-pressed', active ? 'true' : 'false');
-          b.classList.toggle('bg-(--brand)', active);
-          b.classList.toggle('border-(--brand)', active);
-          b.classList.toggle('text-white', active);
-          b.classList.toggle('bg-white', !active);
-          b.classList.toggle('border-(--line)', !active);
-          b.classList.toggle('text-(--brand-deep)', !active);
-        });
-        cards.forEach((card) => {
-          card.hidden = value !== 'all' && card.dataset.category !== value;
-        });
-      });
-    });
-  });
-</script>

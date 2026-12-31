@@ -1,4 +1,5 @@
 ---
+import { markedEyebrow } from '@/components/ui/typography';
 interface Props {
   inverse?: boolean;
   eyebrow?: string;
@@ -11,16 +12,15 @@ const { inverse, eyebrow, title, muted, description, center = false } = Astro.pr
 ---
 <div class:list={['section-heading', center && 'mx-auto max-w-3xl text-center']}>
   {eyebrow && (
-    <span class:list={[
-      'inline-block rounded-full border px-4 py-1 text-xs font-semibold',
-      inverse
-        ? 'border-white/20 bg-white/10 text-white'
-        : 'border-(--line) bg-(--surface) text-(--brand-deep)',
-    ]}>{eyebrow}</span>
+    <p class:list={[
+      markedEyebrow,
+      'mb-3!',
+      inverse ? 'text-[#ff8a8f]' : 'text-(--brand-red)',
+    ]}>{eyebrow}</p>
   )}
   <h2 class:list={[
-    'mt-4! font-display text-[clamp(1.9rem,1.4rem+1.8vw,3rem)] font-semibold leading-[1.12] tracking-[-.035em] text-balance',
-    center ? 'mx-auto max-w-[760px]' : 'max-w-[700px]',
+    'font-display text-[clamp(1.9rem,1.4rem+1.8vw,3rem)] font-semibold leading-[1.12] tracking-[-.035em] text-balance',
+    center ? 'mx-auto max-w-[700px]' : 'max-w-[680px]',
     inverse ? 'text-white!' : 'text-(--brand-deep)',
   ]}>
     {title}
@@ -34,8 +34,8 @@ const { inverse, eyebrow, title, muted, description, center = false } = Astro.pr
   </h2>
   {description && (
     <p class:list={[
-      'mt-4! text-[.98rem] leading-[1.68]',
-      center && 'mx-auto max-w-[54ch]',
+      'mt-4! text-[1.05rem] leading-[1.75]',
+      center && 'mx-auto max-w-[64ch]',
       inverse ? 'text-white/80' : 'text-(--body-text)',
     ]}>{description}</p>
   )}

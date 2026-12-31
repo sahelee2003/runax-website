@@ -1,0 +1,27 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: className = 'w-16 text-current' } = Astro.props;
+---
+<svg
+  viewBox="0 0 110 90"
+  fill="none"
+  aria-hidden="true"
+  class:list={['pointer-events-none shrink-0 select-none', className]}
+>
+  <path
+    d="M18 10C10 38 24 62 50 56C72 51 73 28 57 29C42 30 40 58 64 68C76 73 88 70 98 63"
+    stroke="currentColor"
+    stroke-width="2.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M84 57C89 59 94 61 99 63C95 67 91 71 88 76"
+    stroke="currentColor"
+    stroke-width="2.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

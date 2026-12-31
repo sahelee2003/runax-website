@@ -2,6 +2,8 @@
 import { ArrowRight } from 'lucide-react';
 import { aboutSection } from '@/data/home';
 import ChefButton from '@/components/ui/ChefButton.astro';
+import { markedEyebrow } from '@/components/ui/typography';
+import LoopArrow from '@/components/ui/LoopArrow.astro';
 ---
 <section class="relative py-[clamp(3.2rem,6vw,5.5rem)]" id="about-runax">
   <div class="container mx-auto px-4">
@@ -40,10 +42,10 @@ import ChefButton from '@/components/ui/ChefButton.astro';
 
       <!-- Content side -->
       <div data-reveal>
-        <span class="inline-block rounded-full border border-(--line) bg-(--surface) px-4 py-1 text-xs font-semibold text-(--brand-deep)">
+        <p class:list={[markedEyebrow, 'mb-3! text-(--brand-red)']}>
           {aboutSection.eyebrow}
-        </span>
-        <h2 class="mt-4! font-display text-[clamp(1.9rem,1.4rem+1.8vw,3rem)] font-semibold leading-[1.12] tracking-[-.035em] text-(--brand-deep)">
+        </p>
+        <h2 class="font-display text-[clamp(1.9rem,1.4rem+1.8vw,3rem)] font-semibold leading-[1.12] tracking-[-.035em] text-(--brand-deep)">
           {aboutSection.heading}
           <span class="block text-(--body-text)/60">shaping future hospitality leaders</span>
         </h2>
@@ -61,6 +63,7 @@ import ChefButton from '@/components/ui/ChefButton.astro';
             <span>Explore Our Courses</span>
             <ArrowRight size={17} className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
           </a>
+          <LoopArrow class="hidden w-14 -scale-x-100 -rotate-12 text-(--brand-deep)/35 lg:block" />
         </div>
       </div>
     </div>
