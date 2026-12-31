@@ -10,7 +10,7 @@ const Tag = Astro.props.href === undefined ? 'button' : 'a';
 const { class: className, compact = false, ...props } = Astro.props;
 ---
 <Tag {...props} class:list={[
-  'group/btn inline-flex max-w-full items-center justify-center rounded-lg bg-(--brand-red) font-semibold text-white! shadow-xs transition-colors duration-200 hover:bg-(--brand-red-deep)',
+  'group/btn inline-flex max-w-full items-center justify-center rounded-full bg-(--brand-red) font-semibold text-white! shadow-xs transition-colors duration-200 hover:bg-(--brand-red-deep)',
   compact ? 'min-h-9 gap-1.5 px-3.5 text-[.8125rem]' : 'min-h-11 gap-2 px-5 py-2.5 text-[.9375rem]',
   Tag === 'button' && 'cursor-pointer disabled:cursor-default disabled:opacity-60',
   className,

@@ -1,0 +1,88 @@
+---
+import { Image } from 'astro:assets';
+import { ArrowLeft } from 'lucide-react';
+import ArticleBody from '@/components/blog/ArticleBody.astro';
+import RelatedPosts from '@/components/blog/RelatedPosts.astro';
+import CoursePageTemplate from '@/components/programmes/CoursePageTemplate.astro';
+import PageBanner from '@/components/ui/PageBanner.astro';
+import BlogLayout from '@/layouts/BlogLayout.astro';
+import hero from '@/assets/about/overview/banner.webp';
+import { articles, formatDate, type Post } from '@/data/blog';
+import { courseFamilies, type CourseFamily } from '@/data/programmes/courses';
+
+type RouteEntry =
+  | { kind: 'article'; post: Post }
+  | { kind: 'course'; course: CourseFamily };
+
+export function getStaticPaths() {
+  const seen = new Set<string>();
+  const routes: { params: { slug: string }; props: RouteEntry }[] = [];
+
+  for (const post of articles) {
+    if (seen.has(post.slug)) {
+      throw new Error(`Duplicate dynamic route slug detected: "${post.slug}"`);
+    }
+    seen.add(post.slug);
+    routes.push({ params: { slug: post.slug }, props: { kind: 'article', post } });
+  }
+
+  for (const course of courseFamilies) {
+    if (seen.has(course.slug)) {
+      throw new Error(`Duplicate dynamic route slug detected between course and article: "${course.slug}"`);
+    }
+    seen.add(course.slug);
+    routes.push({ params: { slug: course.slug }, props: { kind: 'course', course } });
+  }
+
+  return routes;
+}
+
+type Props = RouteEntry;
+const props = Astro.props;
+---
+{props.kind === 'course' ? (
+  <CoursePageTemplate course={props.course} />
+) : (
+  <BlogLayout post={props.post}>
+    <article class="blog-page wrap-anywhere [--space:clamp(2rem,4vw,4rem)]">
+      <PageBanner
+        article
+        heading={props.post.heading}
+        tagline={props.post.category}
+        image={hero.src}
+        crumbs={[
+          { label: 'Home', url: '/' },
+          { label: 'Blog', url: '/blog/' },
+        ]}
+      >
+        <p class="mt-4! text-white/85">
+          {props.post.author} <span class="mx-2 text-(--brand-red)">·</span>{' '}
+          <time datetime={props.post.published}>{formatDate(props.post.published)}</time>
+        </p>
+      </PageBanner>
+      <div class="container mx-auto px-4">
+        <Image
+          class="relative -mt-16 aspect-[2.2] h-auto w-full rounded-3xl border border-(--line) bg-white object-cover shadow-xl min-[55rem]:aspect-[3.2]"
+          src={props.post.cover}
+          widths={[768, 1280, 1920]}
+          sizes="100vw"
+          loading="eager"
+          fetchpriority="high"
+          alt={props.post.heading}
+        />
+        <div class="grid grid-cols-1 items-start gap-9 py-(--space) lg:grid-cols-[minmax(0,1fr)_32%] lg:gap-[4vw]">
+          <div class="min-w-0">
+            <ArticleBody html={props.post.body} />
+            <a
+              class="mt-8 inline-flex items-center gap-2.5 rounded-full border border-(--line) bg-(--surface) px-6 py-3 font-bold text-(--brand) transition hover:border-(--brand-red) hover:text-(--brand-red)!"
+              href="/blog/"
+            >
+              <ArrowLeft size={18} aria-hidden="true" /> Back to all articles
+            </a>
+          </div>
+          <RelatedPosts post={props.post} />
+        </div>
+      </div>
+    </article>
+  </BlogLayout>
+)}

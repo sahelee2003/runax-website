@@ -7,7 +7,6 @@ export const navigation: NavItem[] = [
   { label: 'About Us', href: '/about-us/' },
   {
     label: 'Courses',
-    href: '/courses/',
     groups: [
       {
         label: 'All Courses',

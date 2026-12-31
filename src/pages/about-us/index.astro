@@ -6,6 +6,7 @@ import Layout from '@/layouts/Layout.astro';
 import PageBanner from '@/components/ui/PageBanner.astro';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
 import Associates from '@/components/home/Associates.astro';
+import AdmissionCTA from '@/components/home/AdmissionCTA.astro';
 import ChefButton from '@/components/ui/ChefButton.astro';
 import PageMotion from '@/components/ui/PageMotion.astro';
 import { markedEyebrow } from '@/components/ui/typography';
@@ -154,6 +155,7 @@ const metadata = metadataFor(Astro.url.pathname);
 
   <!-- Associates -->
   <Associates />
+  <AdmissionCTA />
   <PageMotion />
 </Layout>
 

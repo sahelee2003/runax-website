@@ -5,7 +5,6 @@ import { metadataFor } from '@/data/seo';
 import Layout from '@/layouts/Layout.astro';
 import PageBanner from '@/components/ui/PageBanner.astro';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
-import ContactMapSection from '@/components/forms/ContactMapSection.astro';
 import PageMotion from '@/components/ui/PageMotion.astro';
 
 const metadata = metadataFor(Astro.url.pathname);
@@ -48,7 +47,7 @@ const metadata = metadataFor(Astro.url.pathname);
               </p>
               <a
                 href={course.path}
-                class="mt-5 inline-flex w-fit items-center gap-2 rounded-xl bg-(--brand) px-4 py-2.5 text-sm font-bold text-white! transition-colors hover:bg-(--brand-red)"
+                class="mt-5 inline-flex w-fit items-center gap-2 rounded-full bg-(--brand) px-5 py-2.5 text-sm font-bold text-white! transition-colors hover:bg-(--brand-red)"
               >
                 Read More <ArrowRight size={15} aria-hidden="true" />
               </a>
@@ -59,6 +58,5 @@ const metadata = metadataFor(Astro.url.pathname);
     </div>
   </section>
 
-  <ContactMapSection heading="Write to Us" id="courses-contact" />
   <PageMotion />
 </Layout>

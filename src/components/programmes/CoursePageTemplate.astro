@@ -1,12 +1,11 @@
 ---
-import { CheckCircle2, GraduationCap } from 'lucide-react';
+import { ArrowRight, CheckCircle2, GraduationCap } from 'lucide-react';
 import { markedEyebrow } from '@/components/ui/typography';
 import type { CourseFamily } from '@/data/programmes/courses';
 import { metadataFor } from '@/data/seo';
 import Layout from '@/layouts/Layout.astro';
 import PageBanner from '@/components/ui/PageBanner.astro';
 import ChefButton from '@/components/ui/ChefButton.astro';
-import ContactMapSection from '@/components/forms/ContactMapSection.astro';
 import PageMotion from '@/components/ui/PageMotion.astro';
 
 interface Props {
@@ -83,19 +82,21 @@ const metadata = metadataFor(Astro.url.pathname);
             ]}
           >
             <div class:list={['overflow-hidden rounded-2xl', idx % 2 === 1 && 'lg:order-2']}>
-              <img
-                src={q.image.src}
-                width={q.image.width}
-                height={q.image.height}
-                alt={q.imageAlt}
-                loading="lazy"
-                class="aspect-[4/3] w-full object-cover"
-              />
+              <a href={`/${course.slug}/${q.id}/`} class="block overflow-hidden rounded-2xl">
+                <img
+                  src={q.image.src}
+                  width={q.image.width}
+                  height={q.image.height}
+                  alt={q.imageAlt}
+                  loading="lazy"
+                  class="aspect-[4/3] w-full object-cover transition-transform duration-500 hover:scale-105"
+                />
+              </a>
             </div>
             <div class:list={[idx % 2 === 1 && 'lg:order-1']}>
               <p class="text-xs font-extrabold uppercase tracking-[.12em] text-(--brand-red)">{q.level}</p>
               <h3 class="mt-1! font-display text-[clamp(1.45rem,2.4vw,1.95rem)] font-semibold text-(--brand-deep)">
-                {q.title}
+                <a href={`/${course.slug}/${q.id}/`} class="transition-colors hover:text-(--brand-red)!">{q.title}</a>
               </h3>
               <p class="mt-4! text-[.99rem] leading-[1.78] text-(--body-text)">{q.description}</p>
 
@@ -118,8 +119,15 @@ const metadata = metadataFor(Astro.url.pathname);
                 )}
               </div>
 
-              <div class="mt-6">
+              <div class="mt-6 flex flex-wrap items-center gap-4">
                 <ChefButton href="/admissions/apply-online/">Apply Now</ChefButton>
+                <a
+                  href={`/${course.slug}/${q.id}/`}
+                  class="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-(--line) bg-(--surface) px-5 py-2.5 text-sm font-bold text-(--brand-deep)! transition-colors hover:border-(--brand-red) hover:text-(--brand-red)!"
+                >
+                  View Details
+                  <ArrowRight size={15} aria-hidden="true" />
+                </a>
               </div>
             </div>
           </article>
@@ -128,6 +136,5 @@ const metadata = metadataFor(Astro.url.pathname);
     </div>
   </section>
 
-  <ContactMapSection heading="Write to Us" id={`${course.slug}-contact`} />
   <PageMotion />
 </Layout>

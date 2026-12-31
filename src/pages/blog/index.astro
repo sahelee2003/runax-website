@@ -7,6 +7,8 @@ import PageBanner from '@/components/ui/PageBanner.astro';
 import PageMotion from '@/components/ui/PageMotion.astro';
 
 const metadata = metadataFor(Astro.url.pathname);
+const perPage = 10;
+const totalPages = Math.ceil(articles.length / perPage);
 ---
 <Layout {metadata}>
   <PageBanner
@@ -22,9 +24,11 @@ const metadata = metadataFor(Astro.url.pathname);
 
   <section class="bg-(--surface) py-[clamp(3rem,5.5vw,5rem)]">
     <div class="container mx-auto px-4">
-      <div class="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3" id="blog-grid" data-reveal>
-        {articles.map((post) => (
+      <div class="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3" id="blog-grid" data-per-page={perPage} data-reveal>
+        {articles.map((post, i) => (
           <article
+            data-blog-index={i}
+            hidden={i >= perPage}
             class="group flex flex-col overflow-hidden rounded-3xl border border-(--line) bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-(--brand)/35 hover:shadow-[0_20px_44px_rgba(30,22,102,0.12)]"
           >
             <a href={`/${post.slug}/`} class="block aspect-[16/10] overflow-hidden bg-(--surface-alt)">
@@ -58,8 +62,112 @@ const metadata = metadataFor(Astro.url.pathname);
           </article>
         ))}
       </div>
+
+      {totalPages > 1 && (
+        <nav class="mt-12 flex flex-wrap items-center justify-center gap-2" id="blog-pagination" aria-label="Blog pagination">
+          <button
+            type="button"
+            data-page-prev
+            disabled
+            class="inline-flex min-h-10 items-center justify-center rounded-full border border-(--line) bg-white px-5 text-sm font-bold text-(--brand-deep) transition-colors hover:border-(--brand-red) hover:text-(--brand-red) disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:border-(--line) disabled:hover:text-(--brand-deep)"
+          >
+            Previous
+          </button>
+          {Array.from({ length: totalPages }, (_, p) => (
+            <button
+              type="button"
+              data-page-num={p + 1}
+              aria-current={p === 0 ? 'page' : undefined}
+              class:list={[
+                'grid size-10 place-items-center rounded-full border text-sm font-bold transition-colors',
+                p === 0
+                  ? 'border-(--brand-deep) bg-(--brand-deep) text-white'
+                  : 'border-(--line) bg-white text-(--brand-deep) hover:border-(--brand-red) hover:text-(--brand-red)',
+              ]}
+            >
+              {p + 1}
+            </button>
+          ))}
+          <button
+            type="button"
+            data-page-next
+            class="inline-flex min-h-10 items-center justify-center rounded-full border border-(--line) bg-white px-5 text-sm font-bold text-(--brand-deep) transition-colors hover:border-(--brand-red) hover:text-(--brand-red) disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:border-(--line) disabled:hover:text-(--brand-deep)"
+          >
+            Next
+          </button>
+        </nav>
+      )}
     </div>
   </section>
 
   <PageMotion />
 </Layout>
+
+<script>
+  import { onPage } from '@/scripts/pageLifecycle';
+
+  onPage('#blog-pagination', () => {
+    const grid = document.querySelector<HTMLElement>('#blog-grid');
+    const nav = document.querySelector<HTMLElement>('#blog-pagination');
+    if (!grid || !nav) return;
+
+    const perPage = Number(grid.dataset.perPage ?? '10');
+    const cards = Array.from(grid.querySelectorAll<HTMLElement>('[data-blog-index]'));
+    const totalPages = Math.ceil(cards.length / perPage);
+    if (totalPages <= 1) return;
+
+    const prevBtn = nav.querySelector<HTMLButtonElement>('[data-page-prev]');
+    const nextBtn = nav.querySelector<HTMLButtonElement>('[data-page-next]');
+    const pageBtns = Array.from(nav.querySelectorAll<HTMLButtonElement>('[data-page-num]'));
+
+    const params = new URLSearchParams(window.location.search);
+    const initial = Math.min(Math.max(Number(params.get('page')) || 1, 1), totalPages);
+    let current = initial;
+
+    function render(page: number, scroll: boolean) {
+      current = page;
+      const start = (page - 1) * perPage;
+      const end = start + perPage;
+
+      cards.forEach((card, i) => {
+        card.hidden = i < start || i >= end;
+      });
+
+      pageBtns.forEach((btn) => {
+        const active = Number(btn.dataset.pageNum) === page;
+        if (active) btn.setAttribute('aria-current', 'page');
+        else btn.removeAttribute('aria-current');
+        btn.classList.toggle('border-(--brand-deep)', active);
+        btn.classList.toggle('bg-(--brand-deep)', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-(--line)', !active);
+        btn.classList.toggle('bg-white', !active);
+        btn.classList.toggle('text-(--brand-deep)', !active);
+      });
+
+      if (prevBtn) prevBtn.disabled = page <= 1;
+      if (nextBtn) nextBtn.disabled = page >= totalPages;
+
+      const url = new URL(window.location.href);
+      if (page === 1) url.searchParams.delete('page');
+      else url.searchParams.set('page', String(page));
+      window.history.replaceState({}, '', url);
+
+      if (scroll) {
+        grid!.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    pageBtns.forEach((btn) => {
+      btn.addEventListener('click', () => render(Number(btn.dataset.pageNum), true));
+    });
+    prevBtn?.addEventListener('click', () => {
+      if (current > 1) render(current - 1, true);
+    });
+    nextBtn?.addEventListener('click', () => {
+      if (current < totalPages) render(current + 1, true);
+    });
+
+    render(initial, false);
+  });
+</script>

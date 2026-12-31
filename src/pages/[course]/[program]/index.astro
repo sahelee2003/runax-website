@@ -1,0 +1,295 @@
+---
+import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Clock, GraduationCap, MapPin } from 'lucide-react';
+import { courseFamilies, type CourseFamily, type Qualification } from '@/data/programmes/courses';
+import { metadataFor } from '@/data/seo';
+import { site } from '@/data/site';
+import type { PageMetadata } from '@/types/seo';
+import Layout from '@/layouts/Layout.astro';
+import PageBanner from '@/components/ui/PageBanner.astro';
+import ChefButton from '@/components/ui/ChefButton.astro';
+import PageMotion from '@/components/ui/PageMotion.astro';
+import { markedEyebrow } from '@/components/ui/typography';
+
+export function getStaticPaths() {
+  return courseFamilies.flatMap((course) =>
+    course.qualifications.map((program) => ({
+      params: { course: course.slug, program: program.id },
+      props: { course, program },
+    })),
+  );
+}
+
+interface Props {
+  course: CourseFamily;
+  program: Qualification;
+}
+
+const { course, program } = Astro.props;
+const fullTitle = `${program.level} ${program.title}`.replace(/\s+/g, ' ').trim();
+const canonicalPath = `/${course.slug}/${program.id}/`;
+const parentMeta = metadataFor(course.path);
+
+const metadata: PageMetadata = {
+  type: 'website',
+  title: `${fullTitle} | ${site.name}`,
+  description: program.description.slice(0, 160),
+  canonical: new URL(canonicalPath, site.origin).href,
+  image: parentMeta.type === 'website'
+    ? parentMeta.image
+    : { path: parentMeta.image.path, alt: fullTitle },
+};
+
+// Extract duration only when explicitly stated in the program description (no invented facts)
+const durationMatch = program.description.match(/\b(three-year|3-year|two-year|2-year|four-year|4-year|one-year|1-year|\d+\s*(?:months?|semesters?|years?))\b/i);
+const statedDuration = durationMatch
+  ? durationMatch[1]
+      .replace(/^three-year$/i, '3 Years')
+      .replace(/^3-year$/i, '3 Years')
+      .replace(/^two-year$/i, '2 Years')
+      .replace(/^2-year$/i, '2 Years')
+      .replace(/^four-year$/i, '4 Years')
+      .replace(/^4-year$/i, '4 Years')
+      .replace(/^one-year$/i, '1 Year')
+      .replace(/^1-year$/i, '1 Year')
+  : undefined;
+
+const siblings = course.qualifications.filter((q) => q.id !== program.id);
+const eligibilityList = Array.isArray(program.eligibility) ? program.eligibility : [program.eligibility];
+
+const inputClass =
+  'w-full rounded-xl border border-(--line) bg-(--surface) px-4 py-3 text-[.94rem] text-(--ink) placeholder:text-(--body-text)/70 outline-none transition-colors focus:border-(--brand-deep) focus:bg-white focus:ring-2 focus:ring-(--brand-deep)/10';
+---
+<Layout {metadata}>
+  <PageBanner
+    heading={fullTitle}
+    crumbs={[
+      { label: 'Home', url: '/' },
+      { label: 'Courses', url: '/courses/' },
+      { label: course.cardTitle, url: course.path },
+      { label: fullTitle, url: canonicalPath },
+    ]}
+  />
+
+  <section class="bg-white py-[clamp(3rem,5.5vw,5rem)]">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,1fr)_370px] lg:gap-12">
+        <!-- Left column: Feature image, overview, eligibility, course overview & related programs -->
+        <div class="min-w-0 space-y-10">
+          <div class="overflow-hidden rounded-3xl border border-(--line) bg-(--surface) shadow-[0_18px_46px_rgba(3,19,93,0.09)]" data-reveal>
+            <img
+              src={program.image.src}
+              width={program.image.width}
+              height={program.image.height}
+              alt={program.imageAlt}
+              loading="eager"
+              fetchpriority="high"
+              class="aspect-[16/9.5] w-full object-cover"
+            />
+          </div>
+
+          <!-- Program Overview -->
+          <div data-reveal>
+            <p class:list={[markedEyebrow, 'mb-3! text-(--brand-red)']}>Program Overview</p>
+            <h2 class="font-display text-[clamp(1.9rem,1.4rem+1.8vw,3rem)] font-semibold leading-[1.12] tracking-[-.035em] text-(--brand-deep)">
+              {program.title}
+              <span class="block text-(--body-text)/60">{program.level.toLowerCase()} program details</span>
+            </h2>
+            <p class="mt-5! text-[1.03rem] leading-[1.82] text-(--body-text)">
+              {program.description}
+            </p>
+          </div>
+
+          <!-- Program Quick Facts Card (moved to content side) -->
+          <div class="rounded-3xl border border-(--line) bg-white p-6 shadow-sm sm:p-7" data-reveal>
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-(--line) pb-4">
+              <h3 class="font-display text-[1.25rem] font-semibold text-(--brand-deep)">
+                Program Overview
+              </h3>
+              <ChefButton compact href="/admissions/apply-online/">Apply Online</ChefButton>
+            </div>
+            <dl class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div class="flex items-center gap-3 rounded-xl bg-[#f5f5f5] px-4 py-3">
+                <GraduationCap size={19} className="shrink-0 text-(--brand-red)" aria-hidden="true" />
+                <div class="min-w-0">
+                  <dt class="text-[.72rem] font-bold uppercase tracking-[.08em] text-(--body-text)">Level</dt>
+                  <dd class="font-bold text-(--brand-deep)">{program.level}</dd>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 rounded-xl bg-[#f5f5f5] px-4 py-3">
+                <BookOpen size={19} className="shrink-0 text-(--brand-red)" aria-hidden="true" />
+                <div class="min-w-0">
+                  <dt class="text-[.72rem] font-bold uppercase tracking-[.08em] text-(--body-text)">Course</dt>
+                  <dd class="font-bold text-(--brand-deep)">{course.cardTitle}</dd>
+                </div>
+              </div>
+              {statedDuration && (
+                <div class="flex items-center gap-3 rounded-xl bg-[#f5f5f5] px-4 py-3">
+                  <Clock size={19} className="shrink-0 text-(--brand-red)" aria-hidden="true" />
+                  <div class="min-w-0">
+                    <dt class="text-[.72rem] font-bold uppercase tracking-[.08em] text-(--body-text)">Duration</dt>
+                    <dd class="font-bold text-(--brand-deep)">{statedDuration}</dd>
+                  </div>
+                </div>
+              )}
+              <div class="flex items-center gap-3 rounded-xl bg-[#f5f5f5] px-4 py-3">
+                <MapPin size={19} className="shrink-0 text-(--brand-red)" aria-hidden="true" />
+                <div class="min-w-0">
+                  <dt class="text-[.72rem] font-bold uppercase tracking-[.08em] text-(--body-text)">Campus</dt>
+                  <dd class="font-bold text-(--brand-deep)">Newtown, Kolkata</dd>
+                </div>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Eligibility Card (reference chapter-box style) -->
+          <div class="rounded-3xl border border-(--line) bg-white p-6 shadow-sm sm:p-7" data-reveal>
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-(--line) pb-4">
+              <h3 class="font-display text-[1.25rem] font-semibold text-(--brand-deep)">
+                Eligibility Criteria
+              </h3>
+              <span class="text-xs font-extrabold uppercase tracking-[.1em] text-(--brand-red)">
+                {eligibilityList.length} {eligibilityList.length === 1 ? 'Requirement' : 'Requirements'}
+              </span>
+            </div>
+            <ul class="mt-4 space-y-2.5">
+              {eligibilityList.map((item) => (
+                <li class="flex items-start gap-3 rounded-xl bg-[#f5f5f5] px-4 py-3 text-[.96rem] leading-relaxed text-(--ink)">
+                  <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-(--brand-red)" aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <!-- Course Family Context Card (reference chapter-box style) -->
+          <div class="rounded-3xl border border-(--line) bg-white p-6 shadow-sm sm:p-7" data-reveal>
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-(--line) pb-4">
+              <h3 class="font-display text-[1.25rem] font-semibold text-(--brand-deep)">
+                About {course.cardTitle} at Runax
+              </h3>
+              <a href={course.path} class="text-xs font-bold text-(--brand-red)! hover:text-(--brand-deep)!">
+                View All Options
+              </a>
+            </div>
+            <div class="mt-4 space-y-3 text-[.96rem] leading-[1.78] text-(--body-text)">
+              {course.introParagraphs.map((paragraph) => (
+                <p class="rounded-xl px-4 py-3.5 text-(--ink)/90">{paragraph}</p>
+              ))}
+            </div>
+          </div>
+
+          <!-- Other Programs in this Course Family -->
+          {siblings.length > 0 && (
+            <div data-reveal>
+              <h3 class="mb-4! font-display text-[1.35rem] font-semibold text-(--brand-deep)">
+                Other {course.cardTitle} Programs
+              </h3>
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {siblings.map((item) => (
+                  <a
+                    href={`/${course.slug}/${item.id}/`}
+                    class="group flex items-center gap-4 rounded-2xl border border-[#e8e8e8] bg-[#f5f5f5] p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-(--brand)/30 hover:bg-white hover:shadow-[0_12px_28px_rgba(3,19,93,0.08)]"
+                  >
+                    <img
+                      src={item.image.src}
+                      width={item.image.width}
+                      height={item.image.height}
+                      alt={item.imageAlt}
+                      loading="lazy"
+                      class="size-18 shrink-0 rounded-xl object-cover"
+                    />
+                    <div class="min-w-0 flex-1">
+                      <p class="text-[.68rem] font-extrabold uppercase tracking-[.1em] text-(--brand-red)">{item.level}</p>
+                      <p class="mt-0.5 font-display text-[1rem] font-semibold leading-snug text-(--brand-deep) group-hover:text-(--brand-red)">
+                        {item.title}
+                      </p>
+                    </div>
+                    <ArrowRight size={16} className="shrink-0 text-(--brand-deep)/50 transition-transform group-hover:translate-x-1 group-hover:text-(--brand-red)" aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div>
+            <a
+              href={course.path}
+              class="inline-flex items-center gap-2 rounded-full border border-(--line) bg-(--surface) px-6 py-3 text-sm font-bold text-(--brand-deep)! transition-colors hover:border-(--brand-red) hover:text-(--brand-red)!"
+            >
+              <ArrowLeft size={16} aria-hidden="true" />
+              Back to {course.cardTitle}
+            </a>
+          </div>
+        </div>
+
+        <!-- Right column: Prominent Sticky Enquiry Form -->
+        <aside class="lg:sticky lg:top-24" aria-label="Program enquiry form">
+          <form
+            class="overflow-hidden rounded-3xl border border-(--brand-deep)/15 bg-white shadow-[0_18px_46px_rgba(3,19,93,0.12)]"
+            method="dialog"
+            id="program-enquiry-form"
+            aria-labelledby="program-enquiry-title"
+          >
+            <div class="bg-(--brand-deep) px-6 py-5 text-white">
+              <p class="text-[.72rem] font-bold uppercase tracking-[.12em] text-[#ff8a8f]">Admissions Open</p>
+              <h3 id="program-enquiry-title" class="mt-1! font-display text-[1.28rem] font-semibold text-white">
+                Enquire for This Program
+              </h3>
+              <p class="mt-1! text-[.85rem] text-white/75">{fullTitle}</p>
+            </div>
+
+            <div class="p-6">
+              <div class="space-y-3.5">
+                <input type="hidden" name="program" value={fullTitle} />
+                <label class="block">
+                  <span class="sr-only">Your Name</span>
+                  <input class={inputClass} type="text" name="name" placeholder="Your Name *" required maxlength="200" />
+                </label>
+                <label class="block">
+                  <span class="sr-only">Phone Number</span>
+                  <input class={inputClass} type="tel" name="phone" placeholder="Phone Number *" required maxlength="30" />
+                </label>
+                <label class="block">
+                  <span class="sr-only">Email Address</span>
+                  <input class={inputClass} type="email" name="email" placeholder="Email Address *" required maxlength="200" />
+                </label>
+                <label class="block">
+                  <span class="sr-only">Message</span>
+                  <textarea class={`${inputClass} min-h-[115px] resize-y`} name="message" placeholder="Message *" rows="4" required maxlength="2000"></textarea>
+                </label>
+              </div>
+
+              <div class="mt-5 grid gap-2.5">
+                <ChefButton type="submit" class="w-full" disabled>
+                  Submit Enquiry
+                </ChefButton>
+                <p class="w-full empty:hidden text-xs font-bold text-(--brand)!" role="status"></p>
+                <noscript>Enable JavaScript to check your details.</noscript>
+              </div>
+            </div>
+          </form>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <PageMotion />
+</Layout>
+
+<script>
+  import { onPage } from '@/scripts/pageLifecycle';
+
+  onPage('#program-enquiry-form', () => {
+    const form = document.querySelector<HTMLFormElement>('#program-enquiry-form');
+    if (!form) return;
+    const status = form.querySelector<HTMLElement>('[role=status]');
+    const btn = form.querySelector<HTMLButtonElement>('button[type=submit]');
+    if (btn) btn.disabled = false;
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (form.reportValidity() && status) {
+        status.textContent = 'Thank you! Details checked (preview mode — enquiry not sent).';
+      }
+    });
+  });
+</script>

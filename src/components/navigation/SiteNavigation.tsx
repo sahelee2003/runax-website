@@ -25,12 +25,13 @@ import {
 } from "../ui/accordion";
 
 const navFont = "font-[Poppins,Lato,sans-serif]! font-medium";
-const menuButton = "flex min-h-11 items-center gap-2 rounded-lg border border-white/25 bg-white/10 px-3.5 py-2 text-[.875rem] font-semibold text-white! hover:bg-white/20";
+const menuButton = "flex min-h-11 items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[.875rem] font-semibold text-white! hover:bg-white/20";
 const groupTitle = "mx-2! mb-2! text-[.72rem] font-black uppercase tracking-[.1em] text-(--brand-red)";
 const groupLink = "block! min-h-10 rounded-lg! px-3 py-2 text-[.9rem] leading-[1.45] text-(--ink)! hover:bg-(--brand)! hover:text-white! focus-visible:bg-(--brand)! focus-visible:text-white! transition-colors";
-const desktopItem = `${navFont} relative whitespace-nowrap text-[.85rem] max-xl:text-[.8rem] uppercase tracking-[.03em] text-white/95! hover:text-white! hover:bg-white/10! rounded-lg transition-colors`;
+const navUnderline = "after:absolute after:inset-x-2.5 max-xl:after:inset-x-2 after:bottom-[3px] after:h-[2.5px] after:rounded-full after:bg-(--brand-red) after:origin-left after:scale-x-0 after:transition-transform after:duration-250 after:ease-out hover:after:scale-x-100 focus-visible:after:scale-x-100 data-popup-open:after:scale-x-100 data-open:after:scale-x-100";
+const desktopItem = `${navFont} relative whitespace-nowrap text-[.85rem] max-xl:text-[.8rem] uppercase tracking-[.03em] text-white/95! hover:text-white! bg-transparent! hover:bg-transparent! focus:bg-transparent! data-active:bg-transparent! data-popup-open:bg-transparent! data-open:bg-transparent! rounded-none transition-colors ${navUnderline}`;
 const itemSpacing = "min-h-10 px-2.5 max-xl:px-2";
-const activeItem = "bg-white/12! text-white! after:absolute after:inset-x-2.5 max-xl:after:inset-x-2 after:bottom-[3px] after:h-[2.5px] after:rounded-full after:bg-(--brand-red)";
+const activeItem = "text-white! after:scale-x-100!";
 const dropdown = "nav-dropdown max-h-[75svh] overflow-auto p-4";
 
 function subscribeToRoute(update: () => void) {
@@ -98,7 +99,7 @@ export default function SiteNavigation({
                     active={isActive}
                     className={
                       isCta
-                        ? `${navFont} ml-1.5 min-h-10 whitespace-nowrap rounded-lg bg-(--brand-red)! px-3.5 max-xl:px-3 text-[.82rem] max-xl:text-[.78rem] font-semibold uppercase tracking-[.04em] text-white! hover:bg-(--brand-red-deep)! transition-colors`
+                        ? `${navFont} ml-1.5 min-h-10 whitespace-nowrap rounded-full bg-(--brand-red)! px-4.5 max-xl:px-3.5 text-[.82rem] max-xl:text-[.78rem] font-semibold uppercase tracking-[.04em] text-white! hover:bg-(--brand-red-deep)! transition-colors`
                         : `main-nav-link ${desktopItem} ${itemSpacing} ${isActive ? activeItem : ""}`
                     }
                   >
@@ -112,7 +113,7 @@ export default function SiteNavigation({
                         ref={(el) => {
                           splitRefs.current[item.label] = el;
                         }}
-                        className={`relative inline-flex items-center rounded-lg transition-colors hover:bg-white/10 ${menuValue === item.label ? "bg-white/15" : ""} ${isActive || hasActiveChild ? activeItem : ""}`}
+                        className={`relative inline-flex items-center transition-colors ${navUnderline} ${menuValue === item.label ? "after:scale-x-100!" : ""} ${isActive || hasActiveChild ? activeItem : ""}`}
                         onPointerEnter={(e) => {
                           if (e.pointerType === "mouse") {
                             clearCloseTimer();
@@ -144,7 +145,7 @@ export default function SiteNavigation({
                       </div>
                     ) : (
                       <NavigationMenuTrigger
-                        className={`${desktopItem} ${itemSpacing} ${isActive || hasActiveChild ? activeItem : ""} bg-transparent! data-popup-open:bg-white/15! data-popup-open:text-white!`}
+                        className={`${desktopItem} ${itemSpacing} ${isActive || hasActiveChild ? activeItem : ""} data-popup-open:text-white!`}
                         data-current={(isActive || hasActiveChild) || undefined}
                       >
                         {item.label}
@@ -257,7 +258,7 @@ export default function SiteNavigation({
               <a
                 href="/payment/"
                 onClick={() => setOpen(false)}
-                className="mt-5 flex min-h-12 items-center justify-center rounded-xl bg-(--brand-red) font-bold text-white! hover:bg-(--brand-red-deep) transition-colors"
+                className="mt-5 flex min-h-12 items-center justify-center rounded-full bg-(--brand-red) font-bold text-white! hover:bg-(--brand-red-deep) transition-colors"
               >
                 Quick Pay — Admission Kit
               </a>
