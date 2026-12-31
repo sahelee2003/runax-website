@@ -4,6 +4,7 @@ import Layout from '@/layouts/Layout.astro';
 import Hero from '@/components/home/Hero.astro';
 import Introduction from '@/components/home/Introduction.astro';
 import Institutes from '@/components/home/Institutes.astro';
+import CoursesCarousel from '@/components/home/CoursesCarousel.astro';
 import Infrastructure from '@/components/home/Infrastructure.astro';
 import Highlights from '@/components/home/Highlights.astro';
 import Associates from '@/components/home/Associates.astro';
@@ -19,12 +20,13 @@ const metadata = metadataFor(Astro.url.pathname);
 <Layout {metadata}>
   <Hero />
   <Introduction />
+  <Highlights />
+  <CoursesCarousel />
   <Institutes />
   <Infrastructure />
-  <Highlights />
+  <Associates />
   <Awards />
   <OurMedia/>
-  <Associates />
   <LatestBlogs />
   <AdmissionCTA />
   <MediaViewer label="Runax Institute gallery viewer" />

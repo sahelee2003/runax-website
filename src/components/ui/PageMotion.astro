@@ -3,13 +3,16 @@
   import { gsap } from 'gsap';
   import { initScrollMotion } from '../../scripts/scrollMotion';
   import { initHeadingReveals } from '../../scripts/headingReveal';
+  import { initAutoCarousels } from '../../scripts/autoCarousel';
 
   onPage('main', () => {
     const media = gsap.matchMedia();
     media.add('(prefers-reduced-motion: no-preference)', () => {
       const stopScroll = initScrollMotion('a[href="#top"]', 'main [data-reveal], .article-body > :is(h2,h3), footer [data-footer-reveal]', 16);
       const stopHeadings = initHeadingReveals();
+      const stopCarousels = initAutoCarousels(1500);
       return () => {
+        stopCarousels();
         stopHeadings();
         stopScroll();
       };

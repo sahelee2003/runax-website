@@ -1,6 +1,7 @@
 ---
 import { associates } from '@/data/home';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
+import bgPattern from '@/assets/home/banners/bg-pattern.webp';
 
 const mid = Math.ceil(associates.items.length / 2);
 const rows = [
@@ -8,12 +9,19 @@ const rows = [
   { items: associates.items.slice(mid), reverse: false },
 ];
 ---
-<section class="overflow-x-clip border-t border-(--line) bg-white py-[clamp(3.2rem,5.5vw,5rem)] text-(--ink)" id="our-associate">
-  <div class="container mx-auto px-4">
-    <SectionHeading center eyebrow="Global Network" title={associates.heading} muted="trusted partners worldwide" description={associates.description} />
+<section class="relative isolate overflow-x-clip border-t border-white/10 bg-(--brand-deep) py-[clamp(3.2rem,5.5vw,5rem)] text-white" id="our-associate">
+  <img
+    src={bgPattern.src}
+    alt=""
+    aria-hidden="true"
+    loading="lazy"
+    class="pointer-events-none absolute inset-0 -z-1 h-full w-full object-cover opacity-50 invert mix-blend-screen select-none"
+  />
+  <div class="relative z-10 container mx-auto px-4">
+    <SectionHeading inverse center eyebrow="Global Network" title={associates.heading} muted="trusted partners worldwide" description={associates.description} />
   </div>
 
-  <div class="mt-10 space-y-3 sm:space-y-4 lg:mt-12" data-reveal>
+  <div class="relative z-10 mt-10 space-y-3 sm:space-y-4 lg:mt-12" data-reveal>
     {rows.map(({ items, reverse }) => (
       <div class="group relative overflow-x-clip [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)] motion-reduce:[mask-image:none]">
         <div
@@ -32,8 +40,8 @@ const rows = [
               aria-hidden={copy === 1 ? 'true' : undefined}
             >
               {items.map((item) => (
-                <div class="group/tile flex h-24 w-40 shrink-0 items-center justify-center rounded-xl border border-(--line) bg-(--surface) p-3 transition-all duration-200 hover:border-(--brand)/30 hover:bg-white hover:shadow-md sm:h-28 sm:w-48 sm:p-4">
-                  <span class="flex size-16 items-center justify-center overflow-hidden rounded-full bg-white shadow-[0_4px_14px_rgba(3,19,93,0.08)] transition-transform duration-300 group-hover/tile:scale-105 sm:size-20">
+                <div class="group/tile flex h-24 w-40 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.08] p-3 transition-all duration-200 hover:border-white/25 hover:bg-white/[0.15] sm:h-28 sm:w-48 sm:p-4">
+                  <span class="flex size-16 items-center justify-center overflow-hidden rounded-full bg-white shadow-sm transition-transform duration-300 group-hover/tile:scale-105 sm:size-20">
                     <img
                       src={item.image.src}
                       width={item.image.width}

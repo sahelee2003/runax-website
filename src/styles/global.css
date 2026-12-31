@@ -61,7 +61,8 @@
 @layer base {
   * { @apply border-border outline-ring/50; }
   html { @apply font-sans scroll-smooth scroll-pt-[110px]; }
-  body { @apply bg-background font-sans text-(--ink) text-[16px] leading-[1.65] antialiased; }
+  body { @apply bg-background font-sans text-(--ink) text-[17px] leading-[1.65] antialiased overflow-x-clip; }
+  [hidden]:not([hidden="until-found"]) { display: none !important; }
   img { @apply block h-auto max-w-full; }
   h1, h2, h3, p, blockquote { @apply m-0; }
   h1, h2, h3 { @apply leading-[1.15]; }

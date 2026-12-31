@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, Maximize2 } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { awards } from '@/data/home';
 import { markedEyebrow } from '@/components/ui/typography';
 
@@ -23,11 +23,31 @@ const columns: { cards: typeof items; offset: string; mobileShow?: boolean; tabl
     {columns.map(() => <div class="h-full border-x border-(--line)/35"></div>)}
   </div>
 
-  <div class="relative z-10 container mx-auto px-4" data-reveal>
-    <!-- Staggered Awards Wall -->
+  <div class="relative z-10 container mx-auto flex flex-col px-4" data-reveal>
+    <!-- Mobile horizontal carousel (all 13 real awards) -->
     <div
-      data-album="awards"
-      class="grid grid-cols-3 items-start gap-2.5 sm:gap-3 md:grid-cols-5 lg:grid-cols-9 lg:gap-3"
+      data-auto-carousel
+      class="order-2 -mx-4 flex snap-x snap-mandatory items-center gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:hidden"
+    >
+      {items.map((item) => (
+        <div
+          class="relative block h-52 w-[62%] shrink-0 snap-start overflow-hidden rounded-lg bg-(--surface) shadow-[0_6px_18px_rgba(3,19,93,0.12)] sm:w-[40%]"
+        >
+          <img
+            src={item.image.src}
+            width={item.image.width}
+            height={item.image.height}
+            alt={item.label}
+            loading="lazy"
+            class="h-full w-full object-cover"
+          />
+        </div>
+      ))}
+    </div>
+
+    <!-- Tablet & Desktop Staggered Awards Wall -->
+    <div
+      class="order-2 hidden items-start gap-3 md:grid md:grid-cols-5 lg:order-1 lg:grid-cols-9 lg:gap-3"
     >
       {columns.map((col) => (
         <div
@@ -40,11 +60,8 @@ const columns: { cards: typeof items; offset: string; mobileShow?: boolean; tabl
           ]}
         >
           {col.cards.filter(Boolean).map((item) => (
-            <a
-              href={item.image.src}
-              data-gallery-item
-              data-caption={item.label}
-              class="group relative block overflow-hidden rounded-lg shadow-[0_6px_18px_rgba(3,19,93,0.12)] transition-all duration-300 hover:z-20 hover:-translate-y-1 hover:scale-[1.04] hover:shadow-[0_14px_30px_rgba(3,19,93,0.18)]"
+            <div
+              class="relative block overflow-hidden rounded-lg shadow-[0_6px_18px_rgba(3,19,93,0.12)]"
             >
               <img
                 src={item.image.src}
@@ -52,22 +69,16 @@ const columns: { cards: typeof items; offset: string; mobileShow?: boolean; tabl
                 height={item.image.height}
                 alt={item.label}
                 loading="lazy"
-                class="block h-auto w-full transition-transform duration-300 group-hover:scale-105"
+                class="block h-auto w-full"
               />
-              <span
-                aria-hidden="true"
-                class="absolute right-2 bottom-2 grid size-6 place-items-center rounded-md bg-(--brand-deep) text-white opacity-0 transition-opacity group-hover:opacity-100"
-              >
-                <Maximize2 size={12} />
-              </span>
-            </a>
+            </div>
           ))}
         </div>
       ))}
     </div>
 
-    <!-- Centered Editorial Content nestled under the arch -->
-    <div class="mx-auto mt-8 max-w-md text-center lg:-mt-36 lg:pb-4 xl:-mt-56 xl:max-w-xl">
+    <!-- Editorial Content: top on mobile/tablet, nestled under the arch on desktop -->
+    <div class="order-1 mx-auto mb-8 max-w-md text-center lg:order-2 lg:mb-0 lg:-mt-36 lg:pb-4 xl:-mt-56 xl:max-w-xl">
       <p class:list={[markedEyebrow, 'mb-3! justify-center text-(--brand-red)']}>
         Recognition &amp; Honours
       </p>
@@ -75,7 +86,7 @@ const columns: { cards: typeof items; offset: string; mobileShow?: boolean; tabl
         {awards.heading}
         <span class="block text-(--body-text)/60">across hospitality &amp; education</span>
       </h2>
-      <p class="mx-auto mt-4! max-w-[44ch] text-[.98rem] leading-[1.68] text-(--body-text)">
+      <p class="mx-auto mt-4! max-w-[44ch] text-[17px] leading-[1.68] text-(--body-text)">
         {awards.description}
       </p>
       <a

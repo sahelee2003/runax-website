@@ -2,12 +2,13 @@
 import { Mail } from 'lucide-react';
 import { site } from '@/data/site';
 import { markedEyebrow } from '@/components/ui/typography';
+import LoopArrow from '@/components/ui/LoopArrow.astro';
 import ctaImg from '@/assets/home/banners/cta-img.webp';
 ---
 <section class="bg-white pt-[clamp(4.2rem,7.5vw,7rem)] pb-[clamp(3.2rem,5.5vw,5rem)]" id="admission-cta">
   <div class="container mx-auto px-4">
     <div
-      class="relative grid grid-cols-1 items-end gap-8 rounded-[2rem] bg-(--brand-deep) px-7 pt-11 pb-0 text-white shadow-[0_24px_60px_rgba(3,19,93,0.2)] sm:px-12 sm:pt-13 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-8 lg:px-16 lg:pt-0"
+      class="relative grid grid-cols-1 items-end gap-8 rounded-[2rem] bg-(--brand-deep) px-5 pt-9 pb-0 text-white shadow-[0_24px_60px_rgba(3,19,93,0.2)] sm:px-12 sm:pt-13 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-8 lg:px-16 lg:pt-0"
       data-reveal
     >
       <!-- Left column: Eyebrow, Heading, Copy & Pill Email Form -->
@@ -19,36 +20,39 @@ import ctaImg from '@/assets/home/banners/cta-img.webp';
           Start your journey
           <span class="block text-white/55">with Runax Institute</span>
         </h2>
-        <p class="mt-4! text-[1rem] leading-[1.72] text-white/80">
+        <p class="mt-4! text-[17px] leading-[1.72] text-white/80">
           Get admission updates, course details, and guidance for the upcoming academic session at our Newtown, Kolkata campus.
         </p>
 
-        <form
-          id="home-cta-form"
-          method="dialog"
-          class="mt-8 flex max-w-md flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-2 sm:rounded-full sm:bg-white sm:p-1.5 sm:shadow-lg"
-          aria-label="Request admission updates"
-        >
-          <label class="flex flex-1 items-center gap-2.5 rounded-full bg-white px-4 py-3 text-(--body-text) sm:bg-transparent sm:py-0 sm:pl-4 sm:pr-2">
-            <Mail size={17} className="shrink-0 text-(--brand-deep)/55" aria-hidden="true" />
-            <span class="sr-only">Email address</span>
-            <input
-              type="email"
-              name="email"
-              required
-              placeholder="Enter your email"
-              autocomplete="email"
-              class="w-full min-w-0 bg-transparent text-[.94rem] text-(--ink) placeholder:text-(--body-text)/70 outline-none"
-            />
-          </label>
-          <button
-            type="submit"
-            disabled
-            class="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-(--brand-red) px-6 py-2.5 text-[.9rem] font-bold text-white transition-colors duration-200 hover:bg-(--brand-red-deep) disabled:opacity-70"
+        <div class="mt-8 flex items-center gap-4">
+          <form
+            id="home-cta-form"
+            method="dialog"
+            class="flex w-full max-w-md flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-2 sm:rounded-full sm:bg-white sm:p-1.5 sm:shadow-lg"
+            aria-label="Request admission updates"
           >
-            Subscribe
-          </button>
-        </form>
+            <label class="flex flex-1 items-center gap-2.5 rounded-full bg-white px-4 py-3 text-(--body-text) sm:bg-transparent sm:py-0 sm:pl-4 sm:pr-2">
+              <Mail size={17} className="shrink-0 text-(--brand-deep)/55" aria-hidden="true" />
+              <span class="sr-only">Email address</span>
+              <input
+                type="email"
+                name="email"
+                required
+                placeholder="Enter your email"
+                autocomplete="email"
+                class="w-full min-w-0 bg-transparent text-[.94rem] text-(--ink) placeholder:text-(--body-text)/70 outline-none"
+              />
+            </label>
+            <button
+              type="submit"
+              disabled
+              class="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-(--brand-red) px-6 py-2.5 text-[.9rem] font-bold text-white transition-colors duration-200 hover:bg-(--brand-red-deep) disabled:opacity-70"
+            >
+              Subscribe
+            </button>
+          </form>
+          <LoopArrow class="hidden w-16 -mt-6 -scale-x-100 -rotate-12 text-white/45 lg:block" />
+        </div>
         <p id="home-cta-status" class="mt-3! text-sm font-semibold text-[#ff9ea3] empty:hidden" role="status"></p>
       </div>
 
@@ -64,7 +68,7 @@ import ctaImg from '@/assets/home/banners/cta-img.webp';
           height={ctaImg.height}
           alt="Runax Institute student holding a laptop"
           loading="lazy"
-          class="relative z-10 block h-auto w-full max-w-[300px] object-contain object-bottom sm:max-w-[340px] lg:-mt-20 lg:mr-2 lg:max-w-[360px]"
+          class="relative z-10 block h-auto w-full max-w-[240px] object-contain object-bottom sm:max-w-[340px] lg:-mt-20 lg:mr-2 lg:max-w-[360px]"
         />
       </div>
     </div>

@@ -28,10 +28,13 @@ const tab = 'flex min-h-12 items-center justify-center gap-2 font-bold text-whit
 
   onPage('#apply-dialog', () => {
     const dialog = document.querySelector<HTMLDialogElement>('#apply-dialog')!;
-    document.querySelector('#apply-shortcut')!.addEventListener('click', (event) => {
-      if (!(event instanceof MouseEvent) || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      dialog.showModal();
+    const triggers = document.querySelectorAll<HTMLElement>('#apply-shortcut, [data-apply-popup]');
+    triggers.forEach((trigger) => {
+      trigger.addEventListener('click', (event) => {
+        if (!(event instanceof MouseEvent) || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        dialog.showModal();
+      });
     });
     dialog.querySelector('button')!.addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', (event) => {

@@ -37,14 +37,14 @@ const metadata = metadataFor(Astro.url.pathname);
             {aboutOverview.heading}
             <span class="block text-(--body-text)/60">empowering careers with practical education</span>
           </h2>
-          <div class="mt-5 space-y-4 text-[1.02rem] leading-[1.8] text-(--body-text)">
+          <div class="mt-5 space-y-4 text-[17px] leading-[1.8] text-(--body-text)">
             {aboutOverview.introParagraphs.map((p) => <p>{p}</p>)}
           </div>
           <div class="mt-7">
             <ChefButton href="/admissions/apply-online/">Join Us — Apply Online</ChefButton>
           </div>
         </div>
-        <div class="overflow-hidden rounded-3xl border border-(--line) bg-(--surface) p-2 shadow-[0_24px_56px_rgba(30,22,102,0.12)]" data-reveal>
+        <div class="hidden overflow-hidden rounded-3xl border border-(--line) bg-(--surface) p-2 shadow-[0_24px_56px_rgba(30,22,102,0.12)] lg:block" data-reveal>
           <img
             src={aboutOverview.image.src}
             width={aboutOverview.image.width}
@@ -97,7 +97,7 @@ const metadata = metadataFor(Astro.url.pathname);
       <div class="flex flex-col justify-center rounded-t-3xl bg-(--brand-deep) px-6 py-12 text-white sm:px-12 sm:py-16 lg:rounded-tr-none lg:rounded-l-3xl lg:px-14 lg:py-20 xl:pl-20 xl:pr-28" data-reveal>
         <div class="w-full">
           <SectionHeading inverse eyebrow="Leadership Message" title={aboutOverview.chairman.title} muted="guiding vision for tomorrow" />
-          <div class="mt-6 space-y-4 text-[.98rem] leading-[1.8] text-white/85">
+          <div class="mt-6 space-y-4 text-[17px] leading-[1.8] text-white/85">
             {aboutOverview.chairman.paragraphs.map((p) => <p>{p}</p>)}
           </div>
           <div class="mt-8">
@@ -123,7 +123,7 @@ const metadata = metadataFor(Astro.url.pathname);
             <h2 class="font-display text-[1.45rem] font-semibold text-(--brand-deep) before:mb-3 before:block before:h-[3px] before:w-10 before:rounded-full before:bg-(--brand-red)">
               {pillar.title}
             </h2>
-            <div id={`pillar-body-${i}`} data-pillar-body class="mt-4 space-y-3 text-[.95rem] leading-[1.75] text-(--body-text)">
+            <div id={`pillar-body-${i}`} data-pillar-body class="mt-4 space-y-3 text-[17px] leading-[1.75] text-(--body-text)">
               {pillar.paragraphs.map((p, pi) => (
                 <p
                   data-pillar-first={pi === 0 ? '' : undefined}

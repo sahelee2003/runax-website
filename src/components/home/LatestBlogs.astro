@@ -17,11 +17,12 @@ import SectionHeading from "@/components/ui/SectionHeading.astro";
     </div>
 
     <div
-      class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"
+      data-auto-carousel
+      class="-mx-4 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4"
       data-reveal
     >
       {articles.slice(0, 4).map((post) => (
-        <article class="group flex flex-col overflow-hidden rounded-2xl border border-(--line) bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-(--brand)/30 hover:shadow-[0_18px_40px_rgba(30,22,102,0.1)]">
+        <article class="group flex w-[84%] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-(--line) bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-(--brand)/30 hover:shadow-[0_18px_40px_rgba(30,22,102,0.1)] sm:w-auto">
           <a
             href={`/${post.slug}/`}
             class="block aspect-[16/10] overflow-hidden bg-(--surface-alt)"
@@ -39,11 +40,11 @@ import SectionHeading from "@/components/ui/SectionHeading.astro";
             <h3 class="font-display text-[1.03rem] font-semibold leading-snug text-(--brand-deep)">
               <a href={`/${post.slug}/`}>{post.heading}</a>
             </h3>
-            <p class="mt-2.5! line-clamp-3 text-[.88rem] leading-[1.6] text-(--body-text)">
+            <p class="mt-2.5! line-clamp-3 text-[17px] leading-[1.6] text-(--body-text)">
               {post.excerpt}
             </p>
             <div
-              class="mt-auto flex items-center justify-between gap-2 border-t border-(--line) pt-3.5 text-[.78rem] text-(--body-text)"
+              class="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 border-t border-(--line) pt-3.5 text-[.78rem] text-(--body-text)"
               style="margin-top: 1rem;"
             >
               <span class="inline-flex items-center gap-1">

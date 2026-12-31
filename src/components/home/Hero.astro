@@ -21,13 +21,13 @@ import ChefButton from '@/components/ui/ChefButton.astro';
           alt={slide.alt}
           fetchpriority={i === 0 ? 'high' : 'auto'}
           loading={i === 0 ? 'eager' : 'lazy'}
-          class="absolute inset-0 h-full w-full object-cover object-center"
+          class="absolute inset-0 h-full w-full object-cover object-center motion-safe:animate-hero-zoom"
         />
         <div
           aria-hidden="true"
-          class="absolute inset-0 bg-(--brand-dark)/75"
+          class="absolute inset-0 bg-[linear-gradient(0deg,rgba(2,14,71,1)_0%,rgba(2,14,71,0.90)_45%,rgba(2,14,71,0.35)_100%)] md:bg-[linear-gradient(90deg,rgba(2,14,71,1)_0%,rgba(2,14,71,0.90)_45%,rgba(2,14,71,0.75)_100%)]"
         ></div>
-        <div class="relative z-10 container mx-auto flex h-full items-center px-4 py-16">
+        <div class="relative z-10 container mx-auto flex h-full items-end px-4 pt-24 pb-10 md:items-center md:py-16">
           <div class="max-w-2xl">
             <span class="mb-4 inline-block border-l-[3px] border-(--brand-red) pl-3 text-xs font-bold uppercase tracking-[.12em] text-white">
               Admissions Open 2026–27
@@ -40,11 +40,11 @@ import ChefButton from '@/components/ui/ChefButton.astro';
                 </>
               ))}
             </p>
-            <div class="mt-7 flex flex-wrap items-center gap-4">
+            <div class="mt-7 flex flex-wrap items-center gap-3 sm:gap-4">
               <ChefButton href="/admissions/apply-online/">Apply Online</ChefButton>
               <a
                 href="/courses/"
-                class="inline-flex min-h-13 items-center gap-2 rounded-full border border-white/35 bg-white/10 px-6 py-2.5 text-[.9375rem] font-bold text-white! backdrop-blur-sm transition-all hover:bg-white hover:text-(--brand-deep)!"
+                class="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/35 bg-white/10 px-5 py-2.5 text-[.9rem] font-bold text-white! backdrop-blur-sm transition-all hover:bg-white hover:text-(--brand-deep)! sm:min-h-13 sm:px-6 sm:text-[.9375rem]"
               >
                 Explore Courses <ArrowRight size={18} aria-hidden="true" />
               </a>

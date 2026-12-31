@@ -5,6 +5,8 @@ import { metadataFor } from '@/data/seo';
 import Layout from '@/layouts/Layout.astro';
 import PageBanner from '@/components/ui/PageBanner.astro';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
+import AdmissionCTA from '@/components/home/AdmissionCTA.astro';
+
 import MediaViewer from '@/components/ui/MediaViewer.astro';
 import PageMotion from '@/components/ui/PageMotion.astro';
 
@@ -30,13 +32,13 @@ const metadata = metadataFor(Astro.url.pathname);
       <div class="container mx-auto px-4">
         <SectionHeading eyebrow="Photo Gallery" title={album.title} muted="moments from campus life" />
 
-        <div class="mt-9 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4" data-album={album.id} data-reveal>
+        <div data-auto-carousel class="-mx-4 mt-9 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-4 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4" data-album={album.id} data-reveal>
           {album.photos.map((photo) => (
             <a
               href={photo.image.src}
               data-gallery-item
               data-caption={photo.alt}
-              class="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-(--line) bg-(--surface-alt) shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_rgba(30,22,102,0.14)]"
+              class="group relative aspect-[4/3] w-[76%] shrink-0 snap-start overflow-hidden rounded-2xl border border-(--line) bg-(--surface-alt) shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_rgba(30,22,102,0.14)] sm:w-auto"
             >
               <img
                 src={photo.image.src}
@@ -62,14 +64,14 @@ const metadata = metadataFor(Astro.url.pathname);
     <div class="container mx-auto px-4">
       <SectionHeading inverse center eyebrow="Press & Television" title={galleryData.media.title} muted="featured across news & media" />
 
-      <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3" data-reveal>
+      <div data-auto-carousel class="-mx-4 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3" data-reveal>
         {galleryData.media.videos.map((video) => (
           <a
             href={`https://www.youtube.com/watch?v=${video.id}`}
             data-gallery-item
             data-video={video.id}
             data-caption={video.title}
-            class="group overflow-hidden rounded-2xl border border-white/15 bg-white/8 backdrop-blur-xs transition-all duration-300 hover:-translate-y-1 hover:border-(--brand-red) hover:shadow-2xl"
+            class="group w-[84%] shrink-0 snap-start overflow-hidden rounded-2xl border border-white/15 bg-white/8 backdrop-blur-xs transition-all duration-300 hover:-translate-y-1 hover:border-(--brand-red) hover:shadow-2xl md:w-auto"
           >
             <div class="relative aspect-video overflow-hidden bg-black">
               <img
@@ -92,5 +94,6 @@ const metadata = metadataFor(Astro.url.pathname);
   </section>
 
   <MediaViewer label="Runax Institute gallery viewer" />
+  <AdmissionCTA />
   <PageMotion />
 </Layout>

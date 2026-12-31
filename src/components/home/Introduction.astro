@@ -5,11 +5,11 @@ import ChefButton from '@/components/ui/ChefButton.astro';
 import { markedEyebrow } from '@/components/ui/typography';
 import LoopArrow from '@/components/ui/LoopArrow.astro';
 ---
-<section class="relative py-[clamp(3.2rem,6vw,5.5rem)]" id="about-runax">
+<section class="relative overflow-x-clip py-[clamp(3.2rem,6vw,5.5rem)]" id="about-runax">
   <div class="container mx-auto px-4">
     <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
       <!-- Image side -->
-      <div class="relative isolate mx-auto w-full max-w-[500px] pt-6 pl-8 sm:pt-8 sm:pl-12 lg:max-w-[500px]" data-reveal>
+      <div class="relative isolate mx-auto w-full max-w-[500px] pt-4 pl-5 sm:pt-8 sm:pl-12 lg:max-w-[500px]" data-reveal>
         <!-- Dotted grid accent -->
         <div
           aria-hidden="true"
@@ -34,7 +34,7 @@ import LoopArrow from '@/components/ui/LoopArrow.astro';
           loading="lazy"
           class="relative z-10 h-full w-full rounded-2xl bg-white object-fit shadow-[0_18px_42px_rgba(3,19,93,0.16)]"
         />
-        <div class="absolute right-0 bottom-4 z-20 rounded-2xl bg-(--brand-deep) px-5 py-3.5 text-white shadow-xl sm:-right-2">
+        <div class="absolute right-0 bottom-4 z-20 rounded-2xl bg-(--brand-deep) px-4 py-3 text-white shadow-xl sm:-right-2 sm:px-5 sm:py-3.5">
           <p class="text-[.72rem] font-bold uppercase tracking-[.1em] text-[#ff7c82]">Newtown, Kolkata</p>
           <p class="font-display text-lg font-semibold leading-tight">1 Lac Sq. Ft. Campus</p>
         </div>
@@ -49,7 +49,7 @@ import LoopArrow from '@/components/ui/LoopArrow.astro';
           {aboutSection.heading}
           <span class="block text-(--body-text)/60">shaping future hospitality leaders</span>
         </h2>
-        <div class="mt-5 space-y-4 text-[1rem] leading-[1.78] text-(--body-text)">
+        <div class="mt-5 space-y-4 text-[17px] leading-[1.78] text-(--body-text)">
           {aboutSection.paragraphs.map((p) => <p>{p}</p>)}
         </div>
         <div class="mt-7 flex flex-wrap items-center gap-6">

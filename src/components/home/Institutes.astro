@@ -4,12 +4,20 @@ import { institutes, seoBanner } from '@/data/home';
 import campusImage from '@/assets/home/infrastructure/campus-building.webp';
 import { markedEyebrow } from '@/components/ui/typography';
 import LoopArrow from '@/components/ui/LoopArrow.astro';
+import bgPattern from '@/assets/home/banners/bg-pattern.webp';
 ---
-<section class="relative overflow-clip bg-(--brand-deep) py-[clamp(3.2rem,6vw,5.5rem)] text-white" id="our-institutes">
-  <div class="container mx-auto px-4">
+<section class="relative isolate overflow-clip bg-(--brand-deep) py-[clamp(3.2rem,6vw,5.5rem)] text-white" id="our-institutes">
+  <img
+    src={bgPattern.src}
+    alt=""
+    aria-hidden="true"
+    loading="lazy"
+    class="pointer-events-none absolute inset-0 -z-1 h-full w-full object-cover opacity-50 invert mix-blend-screen select-none"
+  />
+  <div class="relative z-10 container mx-auto px-4">
     <!-- Top row: Heading on left, Description + CTA on right -->
     <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end lg:gap-12" data-reveal>
-      <div class="shrink-0">
+      <div class="lg:shrink-0">
         <p class:list={[markedEyebrow, 'mb-3! text-[#ff8a8f]']}>Runax Education Group</p>
         <h2 class="font-display text-[clamp(1.9rem,1.4rem+1.8vw,3rem)] font-semibold leading-[1.12] tracking-[-.035em] text-white!">
           {institutes.heading}
@@ -18,7 +26,7 @@ import LoopArrow from '@/components/ui/LoopArrow.astro';
       </div>
 
       <div class="flex max-w-[60ch] flex-col items-start lg:flex-1 lg:max-w-[64ch]">
-        <p class="text-[1rem] leading-[1.7] text-white/82">
+        <p class="text-[17px] leading-[1.7] text-white/82">
           {institutes.description}
         </p>
         <div class="mt-5 flex items-center gap-3 lg:self-end">
@@ -37,7 +45,7 @@ import LoopArrow from '@/components/ui/LoopArrow.astro';
     <!-- Bottom row: 1 large image-backed feature card (50%) + 2 glassmorphic institute cards (25% each) -->
     <div class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4 lg:items-stretch" data-reveal>
       <!-- Large Feature Card (SEO H1) -->
-      <div class="relative isolate flex min-h-[300px] flex-col justify-between overflow-hidden rounded-[28px] border border-white/20 bg-[#dfe3f8] p-7 shadow-[0_18px_46px_rgba(12,8,48,0.3)] sm:col-span-2 sm:min-h-[330px] sm:p-8 lg:col-span-2 lg:min-h-[350px] lg:p-9">
+      <div class="relative isolate flex min-h-[260px] flex-col justify-between overflow-hidden rounded-[28px] border border-white/20 bg-[#dfe3f8] p-6 shadow-[0_18px_46px_rgba(12,8,48,0.3)] sm:col-span-2 sm:min-h-[330px] sm:p-8 lg:col-span-2 lg:min-h-[350px] lg:p-9">
         <img
           src={campusImage.src}
           width={campusImage.width}
@@ -54,7 +62,7 @@ import LoopArrow from '@/components/ui/LoopArrow.astro';
         <h1 class="max-w-[30ch] font-display text-[clamp(1.25rem,1.55vw,1.55rem)] font-semibold leading-[1.28] tracking-[-.025em] text-(--brand-deep)">
           {seoBanner.heading}
         </h1>
-        <p class="mt-10! max-w-[58ch] text-[.94rem] leading-[1.68] text-(--ink)/88 sm:mt-auto! sm:pt-12">
+        <p class="mt-10! max-w-[58ch] text-[17px] leading-[1.68] text-(--ink)/88 sm:mt-auto! sm:pt-12">
           {seoBanner.description}
         </p>
       </div>
@@ -82,7 +90,7 @@ import LoopArrow from '@/components/ui/LoopArrow.astro';
           </div>
 
           <div class="mt-10">
-            <p class="text-[.9rem] leading-[1.6] text-white/75">
+            <p class="text-[17px] leading-[1.6] text-white/75">
               {item.subtitle}
             </p>
             <span class="mt-4 inline-flex items-center gap-1.5 text-[.86rem] font-bold text-[#ff8a8f] transition-colors group-hover:text-white">
