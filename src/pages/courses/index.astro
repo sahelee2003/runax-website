@@ -24,7 +24,7 @@ const metadata = metadataFor(Astro.url.pathname);
 
   <section class="bg-(--surface) py-[clamp(3.2rem,6vw,5.25rem)]">
     <div class="container mx-auto px-4">
-      <SectionHeading center eyebrow="Runax Institute Programs" title={coursesOverview.heading} />
+      <SectionHeading center eyebrow="Runax Institute Programs" title={coursesOverview.heading} muted="designed for career readiness" />
 
       <div class="mt-11 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3" data-reveal>
         {courseFamilies.map((course) => (

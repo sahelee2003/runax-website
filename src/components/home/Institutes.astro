@@ -2,29 +2,33 @@
 import { ArrowRight } from 'lucide-react';
 import { institutes, seoBanner } from '@/data/home';
 import campusImage from '@/assets/home/infrastructure/campus-building.webp';
-import { markedEyebrow } from '@/components/ui/typography';
 ---
 <section class="relative overflow-clip bg-(--brand-deep) py-[clamp(3.2rem,6vw,5.5rem)] text-white" id="our-institutes">
   <div class="container mx-auto px-4">
-    <!-- Top row: Heading + CTA on left, Description on right -->
-    <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-start lg:gap-12" data-reveal>
+    <!-- Top row: Heading on left, Description + CTA on right -->
+    <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end lg:gap-12" data-reveal>
       <div class="shrink-0">
-        <p class:list={[markedEyebrow, 'mb-3! text-[#ff8a8f]']}>Runax Education Group</p>
-        <h2 class="font-display text-[clamp(1.9rem,1.45rem+1.6vw,2.75rem)] font-semibold leading-[1.12] tracking-[-.035em] text-white!">
+        <span class="inline-block rounded-full border border-white/20 bg-white/10 px-4 py-1 text-xs font-semibold text-white">
+          Runax Education Group
+        </span>
+        <h2 class="mt-4! font-display text-[clamp(1.9rem,1.4rem+1.8vw,3rem)] font-semibold leading-[1.12] tracking-[-.035em] text-white!">
           {institutes.heading}
+          <span class="block text-white/55">under one academic roof</span>
         </h2>
+      </div>
+
+      <div class="flex max-w-[60ch] flex-col items-start lg:flex-1 lg:max-w-[64ch]">
+        <p class="text-[1rem] leading-[1.7] text-white/82">
+          {institutes.description}
+        </p>
         <a
           href="/courses/"
-          class="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-[.86rem] font-bold text-(--brand-deep)! shadow-sm transition-colors duration-200 hover:bg-(--brand-red) hover:text-white!"
+          class="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-[.86rem] font-bold text-(--brand-deep)! shadow-sm transition-colors duration-200 hover:bg-(--brand-red) hover:text-white! lg:self-end"
         >
           Explore Courses
           <ArrowRight size={15} aria-hidden="true" />
         </a>
       </div>
-
-      <p class="max-w-[60ch] text-[1rem] leading-[1.7] text-white/82 lg:flex-1 lg:max-w-[64ch] lg:pt-6">
-        {institutes.description}
-      </p>
     </div>
 
     <!-- Bottom row: 1 large image-backed feature card (50%) + 2 glassmorphic institute cards (25% each) -->

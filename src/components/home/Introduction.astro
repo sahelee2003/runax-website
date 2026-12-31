@@ -40,11 +40,12 @@ import ChefButton from '@/components/ui/ChefButton.astro';
 
       <!-- Content side -->
       <div data-reveal>
-        <p class="mb-3! border-l-[3px] border-(--brand-red) pl-3 text-xs font-extrabold uppercase tracking-[.12em] text-(--brand-red)">
+        <span class="inline-block rounded-full border border-(--line) bg-(--surface) px-4 py-1 text-xs font-semibold text-(--brand-deep)">
           {aboutSection.eyebrow}
-        </p>
-        <h2 class="font-display text-[clamp(1.9rem,3.1vw,2.75rem)] font-semibold leading-[1.12] tracking-[-.035em] text-(--brand-deep)">
+        </span>
+        <h2 class="mt-4! font-display text-[clamp(1.9rem,1.4rem+1.8vw,3rem)] font-semibold leading-[1.12] tracking-[-.035em] text-(--brand-deep)">
           {aboutSection.heading}
+          <span class="block text-(--body-text)/60">shaping future hospitality leaders</span>
         </h2>
         <div class="mt-5 space-y-4 text-[1rem] leading-[1.78] text-(--body-text)">
           {aboutSection.paragraphs.map((p) => <p>{p}</p>)}

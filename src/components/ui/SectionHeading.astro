@@ -1,22 +1,41 @@
 ---
-import { markedEyebrow } from '@/components/ui/typography';
-interface Props { inverse?: boolean; eyebrow?: string; title: string; description?: string; center?: boolean }
-const { inverse, eyebrow, title, description, center = false } = Astro.props;
+interface Props {
+  inverse?: boolean;
+  eyebrow?: string;
+  title: string;
+  muted?: string;
+  description?: string;
+  center?: boolean;
+}
+const { inverse, eyebrow, title, muted, description, center = false } = Astro.props;
 ---
 <div class:list={['section-heading', center && 'mx-auto max-w-3xl text-center']}>
   {eyebrow && (
-    <p class:list={[
-      markedEyebrow,
-      'mb-3!',
-      center && 'justify-center',
-      inverse ? 'text-[#ff8a8f]' : 'text-(--brand-red)',
-    ]}>{eyebrow}</p>
+    <span class:list={[
+      'inline-block rounded-full border px-4 py-1 text-xs font-semibold',
+      inverse
+        ? 'border-white/20 bg-white/10 text-white'
+        : 'border-(--line) bg-(--surface) text-(--brand-deep)',
+    ]}>{eyebrow}</span>
   )}
-  <h2 class:list={[center ? 'mx-auto max-w-[760px]' : 'max-w-[700px]', inverse && 'text-white!']}>{title}<slot /></h2>
+  <h2 class:list={[
+    'mt-4! font-display text-[clamp(1.9rem,1.4rem+1.8vw,3rem)] font-semibold leading-[1.12] tracking-[-.035em] text-balance',
+    center ? 'mx-auto max-w-[760px]' : 'max-w-[700px]',
+    inverse ? 'text-white!' : 'text-(--brand-deep)',
+  ]}>
+    {title}
+    {muted && (
+      <span class:list={[
+        'block',
+        inverse ? 'text-white/55' : 'text-(--body-text)/60',
+      ]}>{muted}</span>
+    )}
+    <slot />
+  </h2>
   {description && (
     <p class:list={[
-      'mt-4! text-[1.05rem] leading-[1.75]',
-      center && 'mx-auto max-w-[64ch]',
+      'mt-4! text-[.98rem] leading-[1.68]',
+      center && 'mx-auto max-w-[54ch]',
       inverse ? 'text-white/80' : 'text-(--body-text)',
     ]}>{description}</p>
   )}
