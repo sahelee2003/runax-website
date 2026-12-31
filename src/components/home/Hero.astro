@@ -14,32 +14,34 @@ import ChefButton from '@/components/ui/ChefButton.astro';
         ]}
         aria-hidden={i === 0 ? 'false' : 'true'}
       >
-        <img
-          src={slide.image.src}
-          width={slide.image.width}
-          height={slide.image.height}
-          alt={slide.alt}
-          fetchpriority={i === 0 ? 'high' : 'auto'}
-          loading={i === 0 ? 'eager' : 'lazy'}
-          class="absolute inset-0 h-full w-full object-cover object-center motion-safe:animate-hero-zoom"
-        />
-        <div
-          aria-hidden="true"
-          class="absolute inset-0 bg-[linear-gradient(0deg,rgba(2,14,71,1)_0%,rgba(2,14,71,0.90)_45%,rgba(2,14,71,0.35)_100%)] md:bg-[linear-gradient(90deg,rgba(2,14,71,1)_0%,rgba(2,14,71,0.90)_45%,rgba(2,14,71,0.75)_100%)]"
-        ></div>
+        <div class="pointer-events-none absolute inset-y-0 right-0 w-full overflow-hidden md:w-[68%] lg:w-[65%]">
+          <img
+            src={slide.image.src}
+            width={slide.image.width}
+            height={slide.image.height}
+            alt={slide.alt}
+            fetchpriority={i === 0 ? 'high' : 'auto'}
+            loading={i === 0 ? 'eager' : 'lazy'}
+            class="h-full w-full object-cover object-center motion-safe:animate-hero-zoom"
+          />
+          <div
+            aria-hidden="true"
+            class="absolute inset-0 bg-[linear-gradient(0deg,rgba(2,14,71,1)_0%,rgba(2,14,71,0.90)_45%,rgba(2,14,71,0.35)_100%)] md:bg-[linear-gradient(90deg,rgba(2,14,71,1)_0%,rgba(2,14,71,0.82)_22%,rgba(2,14,71,0.45)_58%,rgba(2,14,71,0.30)_100%)]"
+          ></div>
+        </div>
         <div class="relative z-10 container mx-auto flex h-full items-end px-4 pt-24 pb-10 md:items-center md:py-16">
-          <div class="max-w-2xl">
+          <div class="max-w-4xl">
             <span class="mb-4 inline-block border-l-[3px] border-(--brand-red) pl-3 text-xs font-bold uppercase tracking-[.12em] text-white">
               Admissions Open 2026–27
             </span>
-            <p data-hero-headline class="font-display text-[clamp(1.85rem,4.4vw,3.5rem)] font-semibold leading-[1.1] tracking-[-.035em] text-white text-balance">
-              {slide.shortLines.map((line, li) => (
-                <>
-                  {line}
-                  {li < slide.shortLines.length - 1 && <br />}
-                </>
+            <p data-hero-headline class="font-display text-[clamp(2rem,4.6vw,3.85rem)] font-semibold leading-[1.08] tracking-[-.035em] text-white">
+              {slide.shortLines.map((line) => (
+                <span class="block lg:whitespace-nowrap">{line}</span>
               ))}
             </p>
+            {/* <p class="mt-5! max-w-[54ch] text-[17px] leading-[1.7] text-white/82">
+              {slide.description}
+            </p> */}
             <div class="mt-7 flex flex-wrap items-center gap-3 sm:gap-4">
               <ChefButton href="/admissions/apply-online/">Apply Online</ChefButton>
               <a

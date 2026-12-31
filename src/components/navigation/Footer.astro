@@ -25,8 +25,8 @@ const navLink = 'block py-1.5 text-white/80 hover:text-white! transition-colors'
     </div>
 
     <!-- Main grid -->
-    <div class="grid grid-cols-1 gap-10 py-[clamp(2.5rem,4vw,4rem)] sm:grid-cols-2 lg:grid-cols-[1.25fr_.75fr_1fr_1.2fr] lg:gap-10">
-      <div data-footer-reveal>
+    <div class="grid grid-cols-2 gap-x-6 gap-y-10 py-[clamp(2.5rem,4vw,4rem)] lg:grid-cols-[1.25fr_.75fr_1fr_1.2fr] lg:gap-10">
+      <div class="col-span-2 sm:col-span-1" data-footer-reveal>
         <h2 class={heading}>About Runax</h2>
         <p class="text-[17px] leading-[1.7] text-white/75">
           Runax Institute of Hotel Management is a global provider of world-class education, training and assessment services. We prepare you for professional life with our professional preparation program.
@@ -50,7 +50,7 @@ const navLink = 'block py-1.5 text-white/80 hover:text-white! transition-colors'
         {courseLinks.map(([label, path]) => <a class={navLink} href={pageUrl(path)}>{label}</a>)}
       </nav>
 
-      <div data-footer-reveal>
+      <div class="col-span-2 sm:col-span-1" data-footer-reveal>
         <h2 class={heading}>Subscribe to our Newsletter</h2>
         <p class="mb-3! text-[17px] text-white/70">Get the latest admission notices and industry insights from Runax Institute.</p>
         <form id="footer-newsletter" method="dialog" class="flex flex-col gap-2.5">
