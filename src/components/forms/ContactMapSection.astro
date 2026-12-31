@@ -1,8 +1,8 @@
 ---
-import { UserRound, Mail, Phone, Tag, MessageSquare, MapPin } from 'lucide-react';
+import { UserRound, Mail, Phone, Tag, MessageSquare } from 'lucide-react';
 import { site } from '@/data/site';
 import { control, fields, formCard, icon } from './styles';
-import FormActions from './FormActions.astro';
+import ChefButton from '../ui/ChefButton.astro';
 
 interface Props {
   heading?: string;
@@ -15,19 +15,6 @@ const { heading = 'Write to Us', id = 'write-to-us' } = Astro.props;
     <div class="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-2">
       <!-- Google Map -->
       <div class="flex flex-col overflow-hidden rounded-3xl border border-(--line) bg-(--surface) shadow-[0_18px_50px_rgba(30,22,102,0.08)]" data-reveal>
-        <div class="flex items-center justify-between gap-3 border-b border-(--line) bg-(--brand-deep) px-5 py-4 text-white">
-          <div class="flex items-center gap-2.5">
-            <MapPin size={19} className="text-(--brand-red)" aria-hidden="true" />
-            <div>
-              <p class="font-display text-sm font-semibold leading-tight">{site.campusName}</p>
-              <p class="text-xs text-white/75">{site.address}</p>
-            </div>
-          </div>
-          <a href={site.mapLink} target="_blank" rel="noopener noreferrer"
-            class="shrink-0 rounded-lg bg-white/15 px-3 py-1.5 text-xs font-bold text-white! hover:bg-(--brand-red) transition-colors">
-            Open Map
-          </a>
-        </div>
         <iframe
           src={site.mapEmbed}
           title="Runax Institute Location Map"
@@ -42,7 +29,6 @@ const { heading = 'Write to Us', id = 'write-to-us' } = Astro.props;
       <form class={formCard} method="dialog" id={`${id}-form`} data-write-form aria-labelledby={`${id}-title`}>
         <header class="-mx-5 -mt-5 border-b border-(--line) bg-(--surface) p-5 rounded-t-3xl sm:-mx-8 sm:-mt-8 sm:px-8 sm:py-6">
           <h3 id={`${id}-title`} class="font-display text-[1.6rem] font-semibold text-(--brand-deep) before:mb-3 before:block before:h-[3px] before:w-12 before:rounded-full before:bg-(--brand-red)">{heading}</h3>
-          <p class="mt-1! text-sm text-(--body-text)">Fields marked <span class="font-bold text-(--brand-red)">*</span> are required.</p>
         </header>
 
         <div class={`${fields} sm:grid-cols-2`}>
@@ -68,7 +54,11 @@ const { heading = 'Write to Us', id = 'write-to-us' } = Astro.props;
           </label>
         </div>
 
-        <FormActions noteId={`${id}-note`} />
+        <div class="mt-5 grid gap-3 border-t border-(--line) pt-5" data-reveal>
+          <ChefButton type="submit" class="w-full bg-(--brand-deep)! hover:bg-(--brand-dark)!" disabled>Submit</ChefButton>
+          <p class="w-full empty:hidden text-sm! font-bold text-(--brand)!" role="status"></p>
+          <noscript>Enable JavaScript to check your details.</noscript>
+        </div>
       </form>
     </div>
   </div>
