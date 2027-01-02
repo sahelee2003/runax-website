@@ -70,7 +70,7 @@ const tabs = [
       <div
         role="tablist"
         aria-label="Gallery categories"
-        class="mx-auto flex w-fit max-w-full flex-wrap items-center justify-center gap-2 rounded-full bg-white/85 p-1.5 shadow-[0_12px_32px_rgba(3,19,93,0.08)] backdrop-blur-md"
+        class="mx-auto grid w-full max-w-3xl grid-cols-1 gap-2 rounded-3xl bg-white p-2 shadow-[0_16px_40px_rgba(3,19,93,0.14)] ring-1 ring-(--brand-deep)/12 sm:grid-cols-3 sm:rounded-full"
       >
         {tabs.map(({ id, label, count, icon: Icon }, i) => (
           <button
@@ -82,15 +82,15 @@ const tabs = [
             aria-controls={id}
             tabindex={i === 0 ? 0 : -1}
             class:list={[
-              "inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold transition-all duration-200 sm:px-6",
+              "inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-full px-6 py-3.5 text-[.95rem] font-bold transition-colors duration-150",
               i === 0
-                ? "bg-(--brand-deep) text-white shadow-[0_8px_20px_rgba(3,19,93,0.22)]"
-                : "text-(--brand-deep) hover:bg-(--brand-red)/8 hover:text-(--brand-red)",
+                ? "bg-(--brand-deep) text-white shadow-[0_10px_24px_rgba(3,19,93,0.28)]"
+                : "text-(--brand-deep)",
             ]}
           >
-            <Icon size={16} aria-hidden="true" />
+            <Icon size={17} aria-hidden="true" />
             <span>{label}</span>
-            <span class:list={["text-xs font-semibold opacity-75"]}>
+            <span class="text-xs font-semibold opacity-80">
               ({count})
             </span>
           </button>
@@ -258,13 +258,9 @@ const tabs = [
   const activeClasses = [
     "bg-(--brand-deep)",
     "text-white",
-    "shadow-[0_8px_20px_rgba(3,19,93,0.22)]",
+    "shadow-[0_10px_24px_rgba(3,19,93,0.28)]",
   ];
-  const inactiveClasses = [
-    "text-(--brand-deep)",
-    "hover:bg-(--brand-red)/8",
-    "hover:text-(--brand-red)",
-  ];
+  const inactiveClasses = ["text-(--brand-deep)"];
 
   onPage("#gallery-tabs-section", () => {
     const tabButtons = Array.from(

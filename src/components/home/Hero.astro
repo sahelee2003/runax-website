@@ -92,15 +92,15 @@ const heroFacts = [
             </div>
 
             {/* Verified quick facts strip */}
-            <div class="mt-9 grid grid-cols-3 gap-x-3 border-t border-white/15 pt-6 sm:mt-10 sm:inline-flex sm:items-center sm:gap-0 sm:divide-x sm:divide-white/20 sm:border-t-0 sm:pt-0">
+            <div class="mt-9 grid grid-cols-3 gap-x-2 border-t border-white/15 pt-6 sm:mt-10 sm:inline-flex sm:items-center sm:gap-0 sm:divide-x sm:divide-white/20 sm:border-t-0 sm:pt-0">
               {heroFacts.map(({ icon: Icon, value, label }, fi) => (
                 <div class:list={['flex items-center gap-2 sm:gap-3', fi > 0 && 'sm:pl-6', fi < heroFacts.length - 1 && 'sm:pr-6']}>
                   <span class="hidden size-10 shrink-0 place-items-center rounded-xl bg-white/10 text-[#ff6b72] sm:grid">
                     <Icon size={20} strokeWidth={1.9} aria-hidden="true" />
                   </span>
                   <div class="min-w-0">
-                    <p class="font-display text-[.95rem] font-semibold leading-tight text-white sm:text-[1.08rem]">{value}</p>
-                    <p class="mt-0.5 text-[.72rem] leading-snug text-white/75 sm:text-[.8rem]">{label}</p>
+                    <p class="font-display text-[.88rem] font-semibold leading-tight text-white sm:text-[1.08rem]">{value}</p>
+                    <p class="mt-0.5 text-[.7rem] leading-snug text-white/75 sm:text-[.8rem]">{label}</p>
                   </div>
                 </div>
               ))}

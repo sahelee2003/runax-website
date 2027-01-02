@@ -8,7 +8,6 @@ import Layout from '@/layouts/Layout.astro';
 import PageBanner from '@/components/ui/PageBanner.astro';
 import ChefButton from '@/components/ui/ChefButton.astro';
 import PageMotion from '@/components/ui/PageMotion.astro';
-import GeometricBgShape from '@/components/ui/GeometricBgShape.astro';
 
 export function getStaticPaths() {
   return courseFamilies.flatMap((course) =>
@@ -145,7 +144,6 @@ const inputClass =
   />
 
   <section class="relative isolate overflow-clip bg-[linear-gradient(135deg,rgba(3,19,93,0.07)_0%,rgba(255,255,255,0.95)_52%,rgba(199,0,10,0.07)_100%)] py-[clamp(3rem,5.5vw,5rem)]">
-    <GeometricBgShape side="left" />
     <div class="relative z-10 container mx-auto px-4">
       <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,1fr)_370px] lg:gap-12">
         <!-- Left column: Starts directly at Program Overview -->

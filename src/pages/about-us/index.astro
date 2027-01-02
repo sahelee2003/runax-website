@@ -86,26 +86,24 @@ const metadata = metadataFor(Astro.url.pathname);
             {aboutOverview.chairman.paragraphs.map((p, pi) => (
               <p
                 data-chairman-extra={pi >= 4 ? '' : undefined}
-                class:list={[pi >= 4 && 'hidden']}
+                data-chairman-collapsed-end={pi === 3 ? '' : undefined}
+                class:list={[pi >= 4 && 'max-lg:hidden']}
               >
                 {p}
+                {aboutOverview.chairman.paragraphs.length > 4 && pi === 3 && (
+                  <button
+                    type="button"
+                    id="chairman-toggle"
+                    aria-expanded="false"
+                    aria-controls="chairman-body"
+                    class="group/more ml-1.5 inline-flex items-center gap-1 whitespace-nowrap align-baseline text-sm font-bold text-(--brand-red) transition-colors hover:text-(--brand-deep) lg:hidden"
+                  >
+                    <span data-chairman-label>Read More</span>
+                    <ArrowRight size={14} aria-hidden="true" className="transition-transform duration-200 group-hover/more:translate-x-0.5" />
+                  </button>
+                )}
               </p>
             ))}
-          </div>
-          {aboutOverview.chairman.paragraphs.length > 4 && (
-            <button
-              type="button"
-              id="chairman-toggle"
-              aria-expanded="false"
-              aria-controls="chairman-body"
-              class="group/more mt-5 inline-flex w-fit items-center gap-1.5 text-sm font-bold text-(--brand-red) transition-colors hover:text-(--brand-deep)"
-            >
-              <span data-chairman-label>Read More</span>
-              <ArrowRight size={15} aria-hidden="true" className="transition-transform duration-200 group-hover/more:translate-x-1" />
-            </button>
-          )}
-          <div class="mt-8">
-            <ChefButton href="/admissions/apply-online/">Apply Online</ChefButton>
           </div>
         </div>
       </div>
@@ -169,15 +167,23 @@ const metadata = metadataFor(Astro.url.pathname);
   onPage('#chairman-toggle', () => {
     const btn = document.querySelector<HTMLButtonElement>('#chairman-toggle');
     const label = btn?.querySelector<HTMLElement>('[data-chairman-label]');
+    const collapsedEnd = document.querySelector<HTMLElement>('[data-chairman-collapsed-end]');
     const extras = document.querySelectorAll<HTMLElement>('[data-chairman-extra]');
     if (!btn || !label || extras.length === 0) return;
+
+    const lastExtra = extras[extras.length - 1];
 
     btn.addEventListener('click', () => {
       const expanded = btn.getAttribute('aria-expanded') === 'true';
       const next = !expanded;
       btn.setAttribute('aria-expanded', String(next));
       label.textContent = next ? 'Read Less' : 'Read More';
-      extras.forEach((el) => el.classList.toggle('hidden', !next));
+      extras.forEach((el) => el.classList.toggle('max-lg:hidden', !next));
+      if (next) {
+        lastExtra.appendChild(btn);
+      } else if (collapsedEnd) {
+        collapsedEnd.appendChild(btn);
+      }
     });
   });
 

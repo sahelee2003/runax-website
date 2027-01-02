@@ -5,14 +5,26 @@
  * GSAP ScrollTrigger driven, reduced-motion safe.
  */
 ---
+
 <div
   id="golden-glow-layer"
   aria-hidden="true"
   class="pointer-events-none absolute inset-0 z-[20] hidden overflow-hidden lg:block"
 >
-  <svg id="golden-glow-svg" class="block h-full w-full overflow-visible" fill="none">
+  <svg
+    id="golden-glow-svg"
+    class="block h-full w-full overflow-visible"
+    fill="none"
+  >
     <defs>
-      <linearGradient id="ggl-grad" x1="0" y1="0" x2="0" y2="1000" gradientUnits="userSpaceOnUse">
+      <linearGradient
+        id="ggl-grad"
+        x1="0"
+        y1="0"
+        x2="0"
+        y2="1000"
+        gradientUnits="userSpaceOnUse"
+      >
         <stop offset="0%" stop-color="#C99220" stop-opacity="0.72" />
         <stop offset="28%" stop-color="#F2C85B" stop-opacity="0.98" />
         <stop offset="68%" stop-color="#D4A237" stop-opacity="0.95" />
@@ -60,9 +72,9 @@
 </div>
 
 <script>
-  import { gsap } from 'gsap';
-  import { ScrollTrigger } from 'gsap/ScrollTrigger';
-  import { onPage } from '@/scripts/pageLifecycle';
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+  import { onPage } from "@/scripts/pageLifecycle";
 
   gsap.registerPlugin(ScrollTrigger);
 
@@ -70,7 +82,7 @@
 
   // Centripetal Catmull-Rom (alpha = 0.5) -> cubic Bézier segments (smooth, no cusps)
   function smoothPath(points: Pt[]): string {
-    if (points.length < 2) return '';
+    if (points.length < 2) return "";
     const alpha = 0.5;
     const eps = 1e-4;
     const ext: Pt[] = [
@@ -82,7 +94,8 @@
       },
     ];
 
-    const dp = (a: Pt, b: Pt) => Math.max(eps, Math.pow(Math.hypot(b.x - a.x, b.y - a.y), alpha));
+    const dp = (a: Pt, b: Pt) =>
+      Math.max(eps, Math.pow(Math.hypot(b.x - a.x, b.y - a.y), alpha));
 
     let d = `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
     for (let i = 1; i < ext.length - 2; i++) {
@@ -98,32 +111,61 @@
       const d2Sq = d2 * d2;
       const d3Sq = d3 * d3;
 
-      const c1x = (d1Sq * p2.x - d2Sq * p0.x + (2 * d1Sq + 3 * d1 * d2 + d2Sq) * p1.x) / (3 * d1 * (d1 + d2));
-      const c1y = (d1Sq * p2.y - d2Sq * p0.y + (2 * d1Sq + 3 * d1 * d2 + d2Sq) * p1.y) / (3 * d1 * (d1 + d2));
-      const c2x = (d3Sq * p1.x - d2Sq * p3.x + (2 * d3Sq + 3 * d3 * d2 + d2Sq) * p2.x) / (3 * d3 * (d3 + d2));
-      const c2y = (d3Sq * p1.y - d2Sq * p3.y + (2 * d3Sq + 3 * d3 * d2 + d2Sq) * p2.y) / (3 * d3 * (d3 + d2));
+      const c1x =
+        (d1Sq * p2.x - d2Sq * p0.x + (2 * d1Sq + 3 * d1 * d2 + d2Sq) * p1.x) /
+        (3 * d1 * (d1 + d2));
+      const c1y =
+        (d1Sq * p2.y - d2Sq * p0.y + (2 * d1Sq + 3 * d1 * d2 + d2Sq) * p1.y) /
+        (3 * d1 * (d1 + d2));
+      const c2x =
+        (d3Sq * p1.x - d2Sq * p3.x + (2 * d3Sq + 3 * d3 * d2 + d2Sq) * p2.x) /
+        (3 * d3 * (d3 + d2));
+      const c2y =
+        (d3Sq * p1.y - d2Sq * p3.y + (2 * d3Sq + 3 * d3 * d2 + d2Sq) * p2.y) /
+        (3 * d3 * (d3 + d2));
 
       d += ` C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
     }
     return d;
   }
 
-  onPage('#golden-glow-layer', () => {
-    const svg = document.getElementById('golden-glow-svg') as SVGSVGElement | null;
-    const grad = document.getElementById('ggl-grad') as SVGLinearGradientElement | null;
-    const main = document.getElementById('main-content');
-    const haloOuter = document.getElementById('ggl-halo-outer') as SVGPathElement | null;
-    const haloMid = document.getElementById('ggl-halo-mid') as SVGPathElement | null;
-    const core = document.getElementById('ggl-core') as SVGPathElement | null;
-    const spark = document.getElementById('ggl-spark') as SVGGElement | null;
+  onPage("#golden-glow-layer", () => {
+    const svg = document.getElementById(
+      "golden-glow-svg",
+    ) as SVGSVGElement | null;
+    const grad = document.getElementById(
+      "ggl-grad",
+    ) as SVGLinearGradientElement | null;
+    const main = document.getElementById("main-content");
+    const haloOuter = document.getElementById(
+      "ggl-halo-outer",
+    ) as SVGPathElement | null;
+    const haloMid = document.getElementById(
+      "ggl-halo-mid",
+    ) as SVGPathElement | null;
+    const core = document.getElementById("ggl-core") as SVGPathElement | null;
+    const spark = document.getElementById("ggl-spark") as SVGGElement | null;
 
-    const institutesEl = document.getElementById('our-institutes');
-    const associatesEl = document.getElementById('our-associate');
+    const institutesEl = document.getElementById("our-institutes");
+    const associatesEl = document.getElementById("our-associate");
 
-    if (!svg || !grad || !main || !haloOuter || !haloMid || !core || !spark || !institutesEl || !associatesEl) return;
+    if (
+      !svg ||
+      !grad ||
+      !main ||
+      !haloOuter ||
+      !haloMid ||
+      !core ||
+      !spark ||
+      !institutesEl ||
+      !associatesEl
+    )
+      return;
 
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const desktopMq = window.matchMedia('(min-width: 1024px)');
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    const desktopMq = window.matchMedia("(min-width: 1024px)");
     const strokes = [haloOuter, haloMid, core];
 
     let totalLen = 0;
@@ -143,10 +185,13 @@
 
       if (drawn > 6 && p < 0.998 && !reducedMotion) {
         const pt = core!.getPointAtLength(drawn);
-        spark!.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`);
-        spark!.setAttribute('opacity', '1');
+        spark!.setAttribute(
+          "transform",
+          `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`,
+        );
+        spark!.setAttribute("opacity", "1");
       } else {
-        spark!.setAttribute('opacity', '0');
+        spark!.setAttribute("opacity", "0");
       }
     }
 
@@ -160,41 +205,45 @@
       lastW = W;
       lastH = H;
 
-      svg!.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      svg!.setAttribute("viewBox", `0 0 ${W} ${H}`);
 
       const box = (el: Element) => {
         const r = el.getBoundingClientRect();
-        return { top: r.top - mainRect.top, bottom: r.bottom - mainRect.top, h: r.height };
+        return {
+          top: r.top - mainRect.top,
+          bottom: r.bottom - mainRect.top,
+          h: r.height,
+        };
       };
 
       const inst = box(institutesEl);
       const assoc = box(associatesEl);
 
-      grad!.setAttribute('y1', String(inst.top));
-      grad!.setAttribute('y2', String(assoc.bottom));
+      grad!.setAttribute("y1", String(inst.top));
+      grad!.setAttribute("y2", String(assoc.bottom));
 
       // Exact sketch composition:
       // 1. Starts top-center-left of Institutes, curves left around Card 1,
       // 2. Sweeps diagonally down-right across the border seam into Global Associates,
       // 3. Forms one graceful bottom-right cursive loop and exits to the right edge.
       const pts: Pt[] = [
-        { x: W * 0.460, y: inst.top },
+        { x: W * 0.46, y: inst.top },
         { x: W * 0.415, y: inst.top + inst.h * 0.25 },
-        { x: W * 0.390, y: inst.top + inst.h * 0.50 },
-        { x: W * 0.440, y: inst.top + inst.h * 0.74 },
+        { x: W * 0.39, y: inst.top + inst.h * 0.5 },
+        { x: W * 0.44, y: inst.top + inst.h * 0.74 },
         { x: W * 0.585, y: inst.bottom },
-        { x: W * 0.770, y: assoc.top + assoc.h * 0.22 },
-        { x: W * 0.895, y: assoc.top + assoc.h * 0.50 },
+        { x: W * 0.77, y: assoc.top + assoc.h * 0.22 },
+        { x: W * 0.895, y: assoc.top + assoc.h * 0.5 },
         { x: W * 0.904, y: assoc.top + assoc.h * 0.72 },
         { x: W * 0.876, y: assoc.bottom - assoc.h * 0.04 },
-        { x: W * 0.848, y: assoc.bottom - assoc.h * 0.10 },
+        { x: W * 0.848, y: assoc.bottom - assoc.h * 0.1 },
         { x: W * 0.858, y: assoc.bottom - assoc.h * 0.25 },
-        { x: W * 0.920, y: assoc.bottom - assoc.h * 0.27 },
+        { x: W * 0.92, y: assoc.bottom - assoc.h * 0.27 },
         { x: W * 0.985, y: assoc.bottom - assoc.h * 0.16 },
       ];
 
       const d = smoothPath(pts);
-      strokes.forEach((el) => el.setAttribute('d', d));
+      strokes.forEach((el) => el.setAttribute("d", d));
 
       totalLen = core!.getTotalLength();
       if (!totalLen) return;
@@ -210,9 +259,9 @@
 
       trigger = ScrollTrigger.create({
         trigger: institutesEl,
-        start: 'top 78%',
+        start: "top 78%",
         endTrigger: associatesEl,
-        end: 'bottom 72%',
+        end: "bottom 72%",
         scrub: true,
         onUpdate: (self) => apply(self.progress),
       });
@@ -233,8 +282,8 @@
     const onResize = () => scheduleBuild(false);
 
     build(true);
-    window.addEventListener('load', onLoad);
-    window.addEventListener('resize', onResize, { passive: true });
+    window.addEventListener("load", onLoad);
+    window.addEventListener("resize", onResize, { passive: true });
 
     const ro = new ResizeObserver(() => scheduleBuild(false));
     ro.observe(main);
@@ -245,10 +294,9 @@
         trigger.kill();
         trigger = null;
       }
-      window.removeEventListener('load', onLoad);
-      window.removeEventListener('resize', onResize);
+      window.removeEventListener("load", onLoad);
+      window.removeEventListener("resize", onResize);
       ro.disconnect();
     };
   });
 </script>
-

@@ -4,8 +4,6 @@ import { SplitText } from 'gsap/SplitText';
 gsap.registerPlugin(SplitText);
 
 const HEADING_SELECTOR = '[data-hero-headline], main h1, main h2:not(article h2)';
-const BODY_TEXT_SELECTOR =
-  'main :is(h3, h4, p, li, blockquote):not([data-hero-headline]):not(dialog *):not(nav *):not(button *):not([data-pillar-extra]):not(.hidden)';
 
 export function initHeadingReveals() {
   const splits = new Set<SplitText>();
@@ -13,18 +11,6 @@ export function initHeadingReveals() {
   const ctx = gsap.context(() => {});
   const animated = new WeakSet<Element>();
   let disposed = false;
-
-  function isHiddenContext(el: Element) {
-    if (!el.isConnected) return true;
-    if (el.closest('[hidden], dialog, .hidden')) return true;
-    const details = el.closest('details');
-    if (details && !details.open && !el.closest('summary')) return true;
-    const slide = el.closest('[data-hero-slide]');
-    if (slide && slide.getAttribute('aria-hidden') === 'true') return true;
-    // Skip elements inside invisible/zero-height ancestors
-    const rect = el.getBoundingClientRect();
-    return rect.width === 0 && rect.height === 0;
-  }
 
   function revealHeading(el: Element) {
     if (disposed || animated.has(el) || !el.isConnected) return;
@@ -104,34 +90,6 @@ export function initHeadingReveals() {
     { threshold: 0.1, rootMargin: '0px 0px -6% 0px' },
   );
 
-  const bodyObserver = new IntersectionObserver(
-    (entries) => {
-      const batch: Element[] = [];
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        const el = entry.target;
-        bodyObserver.unobserve(el);
-        if (animated.has(el) || isHiddenContext(el)) continue;
-        if (!el.textContent?.trim()) continue;
-        animated.add(el);
-        batch.push(el);
-      }
-
-      if (!batch.length || disposed) return;
-      ctx.add(() => {
-        gsap.from(batch, {
-          y: 18,
-          opacity: 0,
-          duration: 0.56,
-          ease: 'power2.out',
-          stagger: { each: Math.min(0.05, 0.28 / batch.length) },
-          clearProps: 'transform,opacity',
-        });
-      });
-    },
-    { threshold: 0.08, rootMargin: '0px 0px -6% 0px' },
-  );
-
   document.querySelectorAll(HEADING_SELECTOR).forEach((el) => {
     const slide = el.closest('[data-hero-slide]');
     if (slide) {
@@ -141,14 +99,6 @@ export function initHeadingReveals() {
     } else {
       headingObserver.observe(el);
     }
-  });
-
-  document.querySelectorAll(BODY_TEXT_SELECTOR).forEach((el) => {
-    if (el.closest('a[data-gallery-item], a[href^="https://www.youtube.com"]')) return;
-    const slide = el.closest('[data-hero-slide]');
-    if (slide && slide.getAttribute('aria-hidden') === 'true') return;
-    if (el.closest('[hidden], dialog, details:not([open]), .hidden')) return;
-    bodyObserver.observe(el);
   });
 
   // Replay line-by-line reveal when the hero carousel switches slides
@@ -173,7 +123,6 @@ export function initHeadingReveals() {
   return () => {
     disposed = true;
     headingObserver.disconnect();
-    bodyObserver.disconnect();
     slideObserver.disconnect();
     ctx.revert();
     splits.forEach((split) => split.revert());

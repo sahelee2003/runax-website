@@ -62,7 +62,7 @@ const defaultLocations = "India  ·  Dubai  ·  Kuwait  ·  Maldives  ·  USA";
     <div class="relative">
       {/* Centered heading nested cleanly inside the upper-center bubble valley */}
       <div
-        class="mx-auto text-center lg:absolute lg:top-10 lg:left-1/2 lg:z-20 lg:w-max lg:-translate-x-1/2 xl:top-12 [&_h2]:max-w-none! sm:[&_h2]:whitespace-nowrap"
+        class="mx-auto text-center lg:absolute lg:top-10 lg:left-1/2 lg:z-20 lg:w-max lg:-translate-x-1/2 xl:top-12 [&_h2]:max-w-none! md:[&_h2]:whitespace-nowrap"
         data-reveal
       >
         <SectionHeading
@@ -83,13 +83,14 @@ const defaultLocations = "India  ·  Dubai  ·  Kuwait  ·  Maldives  ·  USA";
       {/* Mobile / Tablet compact circular bubble grid */}
       <div
         class="mt-8 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 lg:hidden"
-        data-reveal
+        data-assoc-mobile
       >
         {slots.map(({ index }) => {
           const item = items[index];
           if (!item) return null;
           return (
             <div
+              data-assoc-step-m
               class="flex size-[68px] shrink-0 items-center justify-center overflow-hidden rounded-full bg-white p-2 shadow-[0_10px_24px_-6px_rgba(3,19,93,0.16),0_3px_8px_-2px_rgba(3,19,93,0.08)] sm:size-[82px]"
               title={`${item.name} — ${item.location}`}
             >
@@ -109,7 +110,7 @@ const defaultLocations = "India  ·  Dubai  ·  Kuwait  ·  Maldives  ·  USA";
       {/* Desktop symmetric U-shaped cradling bubble constellation */}
       <div
         class="group/cloud relative hidden w-full lg:block lg:aspect-[1200/456]"
-        data-reveal
+        data-assoc-desktop
       >
         {slots.map(({ index, x, y, floatDur, floatDelay }) => {
           const item = items[index];
@@ -123,17 +124,21 @@ const defaultLocations = "India  ·  Dubai  ·  Kuwait  ·  Maldives  ·  USA";
               style={`left:${leftPct}%;top:${topPct}%;width:${widthPct}%;--float-dur:${floatDur}s;--float-delay:${floatDelay}s;`}
               data-partner-name={item.name}
               data-partner-location={item.location}
+              data-assoc-x={x}
+              data-assoc-y={y}
               title={`${item.name} — ${item.location}`}
             >
-              <div class="assoc-float flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-white p-2.5 shadow-[0_10px_26px_-6px_rgba(3,19,93,0.16),0_3px_8px_-2px_rgba(3,19,93,0.08)] transition-shadow duration-300 hover:shadow-[0_18px_38px_-8px_rgba(3,19,93,0.24),0_6px_14px_-2px_rgba(3,19,93,0.12)]">
-                <img
-                  src={item.image.src}
-                  width={item.image.width}
-                  height={item.image.height}
-                  alt={item.name}
-                  loading="lazy"
-                  class="h-full w-full object-contain mix-blend-multiply"
-                />
+              <div data-assoc-step class="h-full w-full will-change-transform">
+                <div class="assoc-float flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-white p-2.5 shadow-[0_10px_26px_-6px_rgba(3,19,93,0.16),0_3px_8px_-2px_rgba(3,19,93,0.08)] transition-shadow duration-300 hover:shadow-[0_18px_38px_-8px_rgba(3,19,93,0.24),0_6px_14px_-2px_rgba(3,19,93,0.12)]">
+                  <img
+                    src={item.image.src}
+                    width={item.image.width}
+                    height={item.image.height}
+                    alt={item.name}
+                    loading="lazy"
+                    class="h-full w-full object-contain mix-blend-multiply"
+                  />
+                </div>
               </div>
             </div>
           );
@@ -172,20 +177,99 @@ const defaultLocations = "India  ·  Dubai  ·  Kuwait  ·  Maldives  ·  USA";
 </style>
 
 <script>
-  const caption = document.getElementById("associate-caption");
-  const defaultText = caption?.getAttribute("data-default") ?? "";
-  const bubbles = document.querySelectorAll<HTMLElement>(".assoc-bubble");
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+  import { onPage } from "@/scripts/pageLifecycle";
 
-  if (caption && bubbles.length) {
-    bubbles.forEach((el) => {
-      el.addEventListener("mouseenter", () => {
-        const name = el.getAttribute("data-partner-name") ?? "";
-        const loc = el.getAttribute("data-partner-location") ?? "";
-        caption.textContent = loc ? `${name}  —  ${loc}` : name;
+  gsap.registerPlugin(ScrollTrigger);
+
+  onPage("#our-associate", () => {
+    const section = document.getElementById("our-associate");
+    const caption = document.getElementById("associate-caption");
+    const defaultText = caption?.getAttribute("data-default") ?? "";
+    const bubbles = document.querySelectorAll<HTMLElement>("#our-associate .assoc-bubble");
+
+    if (!section) return;
+
+    const cleanups: (() => void)[] = [];
+
+    if (caption && bubbles.length) {
+      bubbles.forEach((el) => {
+        const onEnter = () => {
+          const name = el.getAttribute("data-partner-name") ?? "";
+          const loc = el.getAttribute("data-partner-location") ?? "";
+          caption.textContent = loc ? `${name}  —  ${loc}` : name;
+        };
+        const onLeave = () => {
+          caption.textContent = defaultText;
+        };
+        el.addEventListener("mouseenter", onEnter);
+        el.addEventListener("mouseleave", onLeave);
+        cleanups.push(() => {
+          el.removeEventListener("mouseenter", onEnter);
+          el.removeEventListener("mouseleave", onLeave);
+        });
       });
-      el.addEventListener("mouseleave", () => {
-        caption.textContent = defaultText;
+    }
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return () => cleanups.forEach((fn) => fn());
+    }
+
+    const mm = gsap.matchMedia();
+
+    mm.add("(min-width: 1024px)", () => {
+      // Sort bubbles left-to-right (then top-to-bottom) so logos slide up sequentially 1 after another
+      const steps = Array.from(bubbles)
+        .sort((a, b) => {
+          const dx = Number(a.dataset.assocX ?? 0) - Number(b.dataset.assocX ?? 0);
+          if (Math.abs(dx) > 4) return dx;
+          return Number(a.dataset.assocY ?? 0) - Number(b.dataset.assocY ?? 0);
+        })
+        .map((b) => b.querySelector<HTMLElement>("[data-assoc-step]"))
+        .filter((el): el is HTMLElement => Boolean(el));
+
+      if (!steps.length) return;
+
+      gsap.from(steps, {
+        y: 56,
+        opacity: 0,
+        scale: 0.9,
+        duration: 0.55,
+        ease: "power2.out",
+        stagger: 0.08,
+        scrollTrigger: {
+          trigger: section,
+          start: "top 86%",
+          end: "center 50%",
+          scrub: true,
+        },
       });
     });
-  }
+
+    mm.add("(max-width: 1023px)", () => {
+      const mobileSteps = section.querySelectorAll<HTMLElement>("[data-assoc-step-m]");
+      if (!mobileSteps.length) return;
+
+      gsap.from(mobileSteps, {
+        y: 34,
+        opacity: 0,
+        scale: 0.92,
+        duration: 0.45,
+        ease: "power2.out",
+        stagger: 0.06,
+        scrollTrigger: {
+          trigger: section,
+          start: "top 88%",
+          end: "center 46%",
+          scrub: true,
+        },
+      });
+    });
+
+    return () => {
+      mm.revert();
+      cleanups.forEach((fn) => fn());
+    };
+  });
 </script>

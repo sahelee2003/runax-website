@@ -9,16 +9,16 @@ const { items } = Astro.props;
     <details name="ihm-faq" id={item.id} open={index === 0}
       class="group before:absolute before:inset-0 before:-z-1 before:rounded-[inherit] before:bg-(--brand-deep) before:opacity-0 open:before:opacity-100
         motion-safe:[transition:color_220ms,box-shadow_280ms] motion-safe:before:[transition:opacity_220ms] relative isolate scroll-mt-28 rounded-2xl bg-white/95 px-4 shadow-[0_6px_20px_#17387308] open:text-white open:shadow-[0_9px_20px_#0a28541c] sm:px-6">
-      <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-[18px] font-display text-[20px] font-semibold leading-snug [&::-webkit-details-marker]:hidden">
+      <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-[15px] font-display text-[16px] font-semibold leading-snug sm:text-[17px] [&::-webkit-details-marker]:hidden">
         {item.question}
-        <span aria-hidden="true" class="motion-safe:[transition:background-color_220ms,color_220ms] grid size-8 shrink-0 place-items-center rounded-full bg-[#edf4ff] text-[#09376b] group-open:bg-white/15 group-open:text-white">
+        <span aria-hidden="true" class="motion-safe:[transition:background-color_220ms,color_220ms] grid size-7.5 shrink-0 place-items-center rounded-full bg-[#edf4ff] text-[#09376b] group-open:bg-white/15 group-open:text-white">
           <span class="col-start-1 row-start-1 h-0.5 w-3 bg-current"></span>
           <span class="col-start-1 row-start-1 h-3 w-0.5 bg-current group-open:scale-y-0 motion-safe:transition-transform"></span>
         </span>
       </summary>
       <div class="overflow-hidden">
         {[item.answer].flat().map(line => (
-          <p class="pb-3 last:pb-6 text-[16px] leading-normal group-open:text-[#e1ecff] sm:max-w-[94%]">{line}</p>
+          <p class="pb-3 last:pb-5 text-[14.5px] leading-relaxed group-open:text-[#e1ecff] sm:max-w-[94%] sm:text-[15px]">{line}</p>
         ))}
       </div>
     </details>
