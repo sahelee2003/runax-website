@@ -1,58 +1,58 @@
 ---
 import { ArrowUpRight, Play } from 'lucide-react';
 import { featuredMedia } from '@/data/home';
-import { galleryData } from '@/data/gallery/media';
 import { markedEyebrow } from '@/components/ui/typography';
 import GoldUnderline from '@/components/ui/GoldUnderline.astro';
-
-const listIds = ['Yh_sDwnvGUk', 'hpBHBWaUd-Y', '7ss6--VlZ1E', 'hyW-zKJzCuk'];
-const pressList = listIds
-  .map((id) => galleryData.media.videos.find((v) => v.id === id))
-  .filter((v): v is (typeof galleryData.media.videos)[number] => Boolean(v));
 ---
-<section
-  class="relative isolate overflow-clip border-t border-(--line)/60 bg-[linear-gradient(180deg,#f7f8fc_0%,#ffffff_100%)] py-[clamp(3.6rem,6.5vw,5.75rem)]"
-  id="our-media"
->
+<section class="bg-white py-[clamp(3.2rem,5.5vw,5rem)]" id="our-media">
   <div class="relative z-10 container mx-auto px-4">
-    {/* Header row */}
-    <div class="flex flex-wrap items-end justify-between gap-4" data-reveal>
-      <div>
-        <p class:list={[markedEyebrow, 'mb-3! text-[#b9831a]']}>
-          Press &amp; Television
-        </p>
-        <h2 class="font-display text-[clamp(1.9rem,1.4rem+1.8vw,3rem)] font-semibold leading-[1.12] tracking-[-.035em] text-(--brand-deep)">
-          Featured Campus <GoldUnderline class="text-[#C99220]">Media</GoldUnderline>
-        </h2>
-      </div>
-
-      <a
-        href={featuredMedia.cta.href}
-        class="group inline-flex items-center gap-2 rounded-full border border-(--brand)/20 bg-white px-5 py-2.5 text-sm font-bold text-(--brand-deep)! shadow-xs transition-colors hover:border-[#C99220] hover:text-[#b9831a]!"
-      >
-        <span>{featuredMedia.cta.label}</span>
-        <ArrowUpRight
-          size={16}
-          className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-          aria-hidden="true"
-        />
-      </a>
-    </div>
-
-    {/* Split magazine layout: featured video left, numbered vertical press list right */}
+    {/* Split white media card: pure white panel left, full-bleed featured video right */}
     <div
-      class="mt-10 grid grid-cols-1 items-start gap-10 lg:grid-cols-[1.28fr_0.72fr] lg:gap-12"
+      class="relative isolate grid grid-cols-1 overflow-hidden rounded-[22px] bg-white shadow-[0_24px_60px_rgba(3,19,93,0.12),0_4px_14px_rgba(3,19,93,0.05)] lg:grid-cols-[1.06fr_0.94fr]"
+      data-media-player
       data-reveal
     >
-      {/* Left: Large featured broadcast video + editorial caption */}
-      <a
-        href={`https://www.youtube.com/watch?v=${featuredMedia.videoId}`}
-        data-gallery-item
-        data-video={featuredMedia.videoId}
-        data-caption={featuredMedia.title}
-        class="group block"
+      {/* Left: Pure white content panel */}
+      <div class="relative flex flex-col items-start justify-center bg-white p-8 text-left sm:p-11 lg:px-14 lg:py-14">
+        <div class="relative z-10 flex flex-col items-start">
+          <p class:list={[markedEyebrow, 'mb-3! text-[#b9831a]']}>
+            Press &amp; Television
+          </p>
+
+          <h2 class="font-display text-[clamp(1.9rem,1.4rem+1.8vw,3rem)] font-semibold leading-[1.12] tracking-[-.035em] text-(--brand-deep)">
+            Featured Campus <GoldUnderline class="text-[#C99220]">Media</GoldUnderline>
+          </h2>
+
+          <p class="mt-4! max-w-[44ch] text-[16px] leading-normal text-(--body-text)">
+            {featuredMedia.description}
+          </p>
+
+          <a
+            href={featuredMedia.cta.href}
+            class="group mt-7 inline-flex min-h-12 items-center gap-2.5 rounded-full bg-(--brand-red) px-7 py-3 text-[.95rem] font-bold text-white! shadow-xs transition-colors duration-200 hover:bg-(--brand-red-deep)"
+          >
+            <span>{featuredMedia.cta.label}</span>
+            <ArrowUpRight
+              size={18}
+              className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              aria-hidden="true"
+            />
+          </a>
+        </div>
+      </div>
+
+      {/* Right: Full-bleed featured video */}
+      <div
+        id="media-stage"
+        class="relative aspect-[4/3] w-full overflow-hidden bg-black sm:aspect-[16/10] lg:aspect-auto lg:min-h-[430px]"
       >
-        <div class="relative aspect-video w-full overflow-hidden rounded-[22px] bg-black shadow-[0_22px_52px_rgba(3,19,93,0.14)]">
+        <button
+          type="button"
+          id="media-play-trigger"
+          aria-label={`Play video: ${featuredMedia.title}`}
+          data-video-id={featuredMedia.videoId}
+          class="group relative block h-full w-full cursor-pointer"
+        >
           <img
             src={`https://i.ytimg.com/vi/${featuredMedia.videoId}/hqdefault.jpg`}
             alt={featuredMedia.title}
@@ -61,60 +61,50 @@ const pressList = listIds
           />
           <div
             aria-hidden="true"
-            class="absolute inset-0 bg-black/18 transition-colors duration-200 group-hover:bg-black/8"
+            class="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,#ffffff_0%,rgba(255,255,255,0)_28%)] lg:bg-[linear-gradient(90deg,#ffffff_0%,rgba(255,255,255,0.72)_18%,rgba(255,255,255,0)_46%)]"
           ></div>
-          <span class="absolute top-1/2 left-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-(--brand-red) text-white ring-[4px] ring-white/95 shadow-[0_0_0_10px_rgba(255,255,255,0.16),0_14px_34px_rgba(0,0,0,0.4)] transition-transform duration-200 group-hover:scale-110 sm:size-18">
-            <Play size={26} fill="currentColor" className="ml-0.5" aria-hidden="true" />
+          <span class="absolute top-1/2 left-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-(--brand-red) text-white ring-[4px] ring-white/95 shadow-[0_0_0_12px_rgba(255,255,255,0.18),0_14px_36px_rgba(0,0,0,0.42)] transition-transform duration-200 group-hover:scale-110 sm:size-20 lg:left-[54%]">
+            <Play size={28} fill="currentColor" className="ml-0.5" aria-hidden="true" />
           </span>
-        </div>
+        </button>
 
-        <div class="mt-5">
-          <p class="text-[.72rem] font-extrabold uppercase tracking-[.14em] text-[#b9831a]">
-            Television Feature
-          </p>
-          <h3 class="mt-1.5 font-display text-[22px] font-semibold leading-snug text-(--brand-deep) transition-colors group-hover:text-(--brand-red)">
-            {featuredMedia.title}
-          </h3>
-          <p class="mt-2! max-w-[60ch] text-[16px] leading-normal text-(--body-text)">
-            {featuredMedia.description}
-          </p>
-        </div>
-      </a>
-
-      {/* Right: Numbered vertical press & TV headline list */}
-      <div>
-        <p class="border-b-2 border-(--brand-deep)/12 pb-3 text-[.76rem] font-extrabold uppercase tracking-[.14em] text-(--brand-deep)">
-          More Press Highlights
-        </p>
-
-        <ol>
-          {pressList.map((video, idx) => (
-            <li class="border-b border-(--line)">
-              <a
-                href={`https://www.youtube.com/watch?v=${video.id}`}
-                data-gallery-item
-                data-video={video.id}
-                data-caption={video.title}
-                class="group flex items-start gap-4 py-5 transition-colors"
-              >
-                <span class="mt-0.5 w-8 shrink-0 font-display text-[1.25rem] font-semibold leading-none text-[#C99220]/70 tabular-nums transition-colors group-hover:text-[#b9831a]">
-                  {String(idx + 1).padStart(2, '0')}
-                </span>
-
-                <div class="min-w-0 flex-1">
-                  <h3 class="font-display text-[22px] font-semibold leading-snug text-(--brand-deep) transition-colors group-hover:text-(--brand-red)">
-                    {video.title}
-                  </h3>
-                  <span class="mt-2 inline-flex items-center gap-1.5 text-[.78rem] font-bold uppercase tracking-[.08em] text-[#b9831a]">
-                    <Play size={12} fill="currentColor" aria-hidden="true" />
-                    <span>Watch Video</span>
-                  </span>
-                </div>
-              </a>
-            </li>
-          ))}
-        </ol>
+        <div id="media-embed-slot" class="absolute inset-0 hidden bg-black"></div>
       </div>
     </div>
   </div>
 </section>
+
+<script>
+  import { onPage } from '@/scripts/pageLifecycle';
+
+  onPage('[data-media-player]', () => {
+    const playTrigger = document.getElementById('media-play-trigger') as HTMLButtonElement | null;
+    const embedSlot = document.getElementById('media-embed-slot');
+    if (!playTrigger || !embedSlot) return;
+
+    const reset = () => {
+      embedSlot.replaceChildren();
+      embedSlot.classList.add('hidden');
+      playTrigger.classList.remove('hidden');
+    };
+
+    playTrigger.addEventListener('click', () => {
+      const videoId = playTrigger.dataset.videoId ?? '';
+      const title = playTrigger.getAttribute('aria-label')?.replace(/^Play video:\s*/, '') ?? 'Featured Campus Media';
+      if (!videoId) return;
+
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0&modestbranding=1`;
+      iframe.title = title;
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      iframe.allowFullscreen = true;
+      iframe.className = 'h-full w-full border-0';
+
+      embedSlot.replaceChildren(iframe);
+      embedSlot.classList.remove('hidden');
+      playTrigger.classList.add('hidden');
+    });
+
+    return reset;
+  });
+</script>

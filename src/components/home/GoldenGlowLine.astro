@@ -1,0 +1,254 @@
+---
+/* Thin glowing golden line sweeping from the top-center of Institutes
+ * across Card 1 into Global Associates, finishing with a delicate bottom-right loop.
+ * Matches the user's exact sketch composition. Desktop-only (lg+), pointer-events-none,
+ * GSAP ScrollTrigger driven, reduced-motion safe.
+ */
+---
+<div
+  id="golden-glow-layer"
+  aria-hidden="true"
+  class="pointer-events-none absolute inset-0 z-[20] hidden overflow-hidden lg:block"
+>
+  <svg id="golden-glow-svg" class="block h-full w-full overflow-visible" fill="none">
+    <defs>
+      <linearGradient id="ggl-grad" x1="0" y1="0" x2="0" y2="1000" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#C99220" stop-opacity="0.72" />
+        <stop offset="28%" stop-color="#F2C85B" stop-opacity="0.98" />
+        <stop offset="68%" stop-color="#D4A237" stop-opacity="0.95" />
+        <stop offset="100%" stop-color="#E8BA4E" stop-opacity="0.92" />
+      </linearGradient>
+    </defs>
+
+    {/* Subtle warm golden halo (GPU-fast, no blur filter lag) */}
+    <path
+      id="ggl-halo-outer"
+      stroke="#F0C65B"
+      stroke-opacity="0.10"
+      stroke-width="11"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      fill="none"
+    />
+    <path
+      id="ggl-halo-mid"
+      stroke="#F0C65B"
+      stroke-opacity="0.22"
+      stroke-width="4.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      fill="none"
+    />
+
+    {/* Thin crisp golden core line */}
+    <path
+      id="ggl-core"
+      stroke="url(#ggl-grad)"
+      stroke-width="1.65"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      fill="none"
+    />
+
+    {/* Subtle glowing tip dot while drawing */}
+    <g id="ggl-spark" transform="translate(-100 -100)" opacity="0">
+      <circle r="8.5" fill="#F0C65B" fill-opacity="0.24" />
+      <circle r="4.5" fill="#F5CF6B" fill-opacity="0.48" />
+      <circle r="2.3" fill="#FFF7DC" />
+    </g>
+  </svg>
+</div>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { onPage } from '@/scripts/pageLifecycle';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  type Pt = { x: number; y: number };
+
+  // Centripetal Catmull-Rom (alpha = 0.5) -> cubic Bézier segments (smooth, no cusps)
+  function smoothPath(points: Pt[]): string {
+    if (points.length < 2) return '';
+    const alpha = 0.5;
+    const eps = 1e-4;
+    const ext: Pt[] = [
+      { x: 2 * points[0].x - points[1].x, y: 2 * points[0].y - points[1].y },
+      ...points,
+      {
+        x: 2 * points[points.length - 1].x - points[points.length - 2].x,
+        y: 2 * points[points.length - 1].y - points[points.length - 2].y,
+      },
+    ];
+
+    const dp = (a: Pt, b: Pt) => Math.max(eps, Math.pow(Math.hypot(b.x - a.x, b.y - a.y), alpha));
+
+    let d = `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
+    for (let i = 1; i < ext.length - 2; i++) {
+      const p0 = ext[i - 1];
+      const p1 = ext[i];
+      const p2 = ext[i + 1];
+      const p3 = ext[i + 2];
+
+      const d1 = dp(p0, p1);
+      const d2 = dp(p1, p2);
+      const d3 = dp(p2, p3);
+      const d1Sq = d1 * d1;
+      const d2Sq = d2 * d2;
+      const d3Sq = d3 * d3;
+
+      const c1x = (d1Sq * p2.x - d2Sq * p0.x + (2 * d1Sq + 3 * d1 * d2 + d2Sq) * p1.x) / (3 * d1 * (d1 + d2));
+      const c1y = (d1Sq * p2.y - d2Sq * p0.y + (2 * d1Sq + 3 * d1 * d2 + d2Sq) * p1.y) / (3 * d1 * (d1 + d2));
+      const c2x = (d3Sq * p1.x - d2Sq * p3.x + (2 * d3Sq + 3 * d3 * d2 + d2Sq) * p2.x) / (3 * d3 * (d3 + d2));
+      const c2y = (d3Sq * p1.y - d2Sq * p3.y + (2 * d3Sq + 3 * d3 * d2 + d2Sq) * p2.y) / (3 * d3 * (d3 + d2));
+
+      d += ` C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+    }
+    return d;
+  }
+
+  onPage('#golden-glow-layer', () => {
+    const svg = document.getElementById('golden-glow-svg') as SVGSVGElement | null;
+    const grad = document.getElementById('ggl-grad') as SVGLinearGradientElement | null;
+    const main = document.getElementById('main-content');
+    const haloOuter = document.getElementById('ggl-halo-outer') as SVGPathElement | null;
+    const haloMid = document.getElementById('ggl-halo-mid') as SVGPathElement | null;
+    const core = document.getElementById('ggl-core') as SVGPathElement | null;
+    const spark = document.getElementById('ggl-spark') as SVGGElement | null;
+
+    const institutesEl = document.getElementById('our-institutes');
+    const associatesEl = document.getElementById('our-associate');
+
+    if (!svg || !grad || !main || !haloOuter || !haloMid || !core || !spark || !institutesEl || !associatesEl) return;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const desktopMq = window.matchMedia('(min-width: 1024px)');
+    const strokes = [haloOuter, haloMid, core];
+
+    let totalLen = 0;
+    let lastW = 0;
+    let lastH = 0;
+    let rafId = 0;
+    let trigger: ScrollTrigger | null = null;
+
+    function apply(progress: number) {
+      if (!totalLen) return;
+      const p = reducedMotion ? 1 : Math.max(0, Math.min(1, progress));
+      const drawn = p * totalLen;
+      const offset = (totalLen - drawn).toFixed(2);
+      strokes.forEach((el) => {
+        el.style.strokeDashoffset = offset;
+      });
+
+      if (drawn > 6 && p < 0.998 && !reducedMotion) {
+        const pt = core!.getPointAtLength(drawn);
+        spark!.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`);
+        spark!.setAttribute('opacity', '1');
+      } else {
+        spark!.setAttribute('opacity', '0');
+      }
+    }
+
+    function build(force = false) {
+      if (!desktopMq.matches) return;
+      const mainRect = main!.getBoundingClientRect();
+      const W = mainRect.width;
+      const H = main!.scrollHeight;
+      if (W < 960 || H < 400) return;
+      if (!force && Math.abs(W - lastW) < 2 && Math.abs(H - lastH) < 10) return;
+      lastW = W;
+      lastH = H;
+
+      svg!.setAttribute('viewBox', `0 0 ${W} ${H}`);
+
+      const box = (el: Element) => {
+        const r = el.getBoundingClientRect();
+        return { top: r.top - mainRect.top, bottom: r.bottom - mainRect.top, h: r.height };
+      };
+
+      const inst = box(institutesEl);
+      const assoc = box(associatesEl);
+
+      grad!.setAttribute('y1', String(inst.top));
+      grad!.setAttribute('y2', String(assoc.bottom));
+
+      // Exact sketch composition:
+      // 1. Starts top-center-left of Institutes, curves left around Card 1,
+      // 2. Sweeps diagonally down-right across the border seam into Global Associates,
+      // 3. Forms one graceful bottom-right cursive loop and exits to the right edge.
+      const pts: Pt[] = [
+        { x: W * 0.460, y: inst.top },
+        { x: W * 0.415, y: inst.top + inst.h * 0.25 },
+        { x: W * 0.390, y: inst.top + inst.h * 0.50 },
+        { x: W * 0.440, y: inst.top + inst.h * 0.74 },
+        { x: W * 0.585, y: inst.bottom },
+        { x: W * 0.770, y: assoc.top + assoc.h * 0.22 },
+        { x: W * 0.895, y: assoc.top + assoc.h * 0.50 },
+        { x: W * 0.904, y: assoc.top + assoc.h * 0.72 },
+        { x: W * 0.876, y: assoc.bottom - assoc.h * 0.04 },
+        { x: W * 0.848, y: assoc.bottom - assoc.h * 0.10 },
+        { x: W * 0.858, y: assoc.bottom - assoc.h * 0.25 },
+        { x: W * 0.920, y: assoc.bottom - assoc.h * 0.27 },
+        { x: W * 0.985, y: assoc.bottom - assoc.h * 0.16 },
+      ];
+
+      const d = smoothPath(pts);
+      strokes.forEach((el) => el.setAttribute('d', d));
+
+      totalLen = core!.getTotalLength();
+      if (!totalLen) return;
+      strokes.forEach((el) => {
+        el.style.strokeDasharray = `${totalLen.toFixed(2)}`;
+      });
+
+      if (trigger) trigger.kill();
+      if (reducedMotion) {
+        apply(1);
+        return;
+      }
+
+      trigger = ScrollTrigger.create({
+        trigger: institutesEl,
+        start: 'top 78%',
+        endTrigger: associatesEl,
+        end: 'bottom 72%',
+        scrub: true,
+        onUpdate: (self) => apply(self.progress),
+      });
+
+      apply(trigger.progress);
+    }
+
+    function scheduleBuild(force = false) {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        build(force);
+        ScrollTrigger.refresh();
+      });
+    }
+
+    const onLoad = () => scheduleBuild(true);
+    const onResize = () => scheduleBuild(false);
+
+    build(true);
+    window.addEventListener('load', onLoad);
+    window.addEventListener('resize', onResize, { passive: true });
+
+    const ro = new ResizeObserver(() => scheduleBuild(false));
+    ro.observe(main);
+
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      if (trigger) {
+        trigger.kill();
+        trigger = null;
+      }
+      window.removeEventListener('load', onLoad);
+      window.removeEventListener('resize', onResize);
+      ro.disconnect();
+    };
+  });
+</script>
+

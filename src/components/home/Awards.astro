@@ -1,25 +1,62 @@
 ---
-import { ArrowRight } from 'lucide-react';
-import awardPhoto from '@/assets/gallery/awards-accolades/accolade-1.jpeg';
-import { awards } from '@/data/home';
-import GoldUnderline from '@/components/ui/GoldUnderline.astro';
+import { ArrowUpRight } from "lucide-react";
+import awardPhoto from "@/assets/gallery/awards-accolades/accolade-1.jpeg";
+import { awards } from "@/data/home";
+import GoldUnderline from "@/components/ui/GoldUnderline.astro";
 ---
-<section class="bg-white py-[clamp(3.2rem,5.5vw,5rem)]" id="our-awards">
-  <div class="container mx-auto px-4">
-    {/* Split honour card: navy panel left, full-bleed award photo right */}
-    <div
-      class="relative isolate grid grid-cols-1 overflow-hidden rounded-[22px] bg-[#03135D] shadow-[0_24px_60px_rgba(3,19,93,0.18)] lg:grid-cols-[1.06fr_0.94fr]"
-      data-reveal
-    >
-      {/* Left: Deep navy content panel */}
-      <div class="relative flex flex-col items-start justify-center bg-[linear-gradient(135deg,#041a5c_0%,#03135D_62%,#0a236e_100%)] p-8 text-left text-white sm:p-11 lg:px-14 lg:py-14">
-        <div class="relative z-10 flex flex-col items-start">
+
+<section class="relative overflow-x-clip bg-white py-[clamp(3.2rem,5.5vw,5rem)]" id="our-awards">
+  <div class="relative z-10 container mx-auto px-4">
+    <div class="relative">
+      {/* Golden orbital double circle + scroll-moving ball behind top-left of card */}
+      <svg
+        id="awards-orbit"
+        aria-hidden="true"
+        viewBox="0 0 200 200"
+        fill="none"
+        class="pointer-events-none absolute -top-[38px] -left-[98px] z-0 hidden size-[190px] sm:block lg:-top-[58px] lg:-left-[138px] lg:size-[248px]"
+      >
+        {/* Outer solid thin golden circle */}
+        <circle
+          cx="100"
+          cy="100"
+          r="88"
+          stroke="#C99220"
+          stroke-opacity="0.72"
+          stroke-width="1.35"
+        />
+        {/* Inner dashed thin golden circle */}
+        <circle
+          cx="100"
+          cy="100"
+          r="73"
+          stroke="#D4A237"
+          stroke-opacity="0.52"
+          stroke-width="1.15"
+          stroke-dasharray="4 5"
+        />
+        {/* Scroll-linked orbiting golden ball traveling top -> down along left arc */}
+        <g id="awards-orbit-ball" transform="rotate(272 100 100)">
+          <circle cx="188" cy="100" r="13" fill="#F0C65B" fill-opacity="0.26" />
+          <circle cx="188" cy="100" r="6" fill="#C99220" />
+        </g>
+      </svg>
+
+      {/* Split honour card: navy panel left, full-bleed award photo right */}
+      <div
+        class="relative z-10 isolate grid grid-cols-1 overflow-hidden rounded-[22px] bg-[#03135D] shadow-[0_24px_60px_rgba(3,19,93,0.18)] lg:grid-cols-[1.06fr_0.94fr]"
+        data-reveal
+      >
+        {/* Left: Deep navy content panel */}
+        <div class="relative flex flex-col items-start justify-center overflow-hidden bg-[linear-gradient(135deg,#041a5c_0%,#03135D_62%,#0a236e_100%)] p-8 text-left text-white sm:p-11 lg:px-14 lg:py-14">
+          <div class="relative z-10 flex flex-col items-start">
           <p class="eyebrow mb-3! inline-flex items-center border-l-[3px] border-[#F0C65B] py-0.5 pl-3 text-xs leading-[1.3] font-extrabold tracking-[.12em] text-[#F0C65B] uppercase">
             Recognition &amp; Honours
           </p>
 
           <h2 class="font-display text-[clamp(1.9rem,1.4rem+1.8vw,3rem)] font-semibold leading-[1.12] tracking-[-.035em] text-white!">
-            Our Prestigious <GoldUnderline class="text-[#F0C65B]">Awards</GoldUnderline>
+            Our Prestigious{" "}
+            <GoldUnderline class="text-[#F0C65B]">Awards</GoldUnderline>
           </h2>
 
           <p class="mt-4! max-w-[44ch] text-[16px] leading-normal text-white/85">
@@ -28,10 +65,14 @@ import GoldUnderline from '@/components/ui/GoldUnderline.astro';
 
           <a
             href="/gallery/#awards-accolades"
-            class="mt-7 inline-flex min-h-12 items-center gap-2.5 rounded-full bg-[#D4A237] px-7 py-3.5 text-[.92rem] font-bold text-[#020d42]! shadow-[0_12px_28px_rgba(212,162,55,0.3)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#F0C65B]"
+            class="group mt-7 inline-flex min-h-12 items-center gap-2.5 rounded-full bg-(--brand-red) px-7 py-3 text-[.95rem] font-bold text-white! shadow-xs transition-colors duration-200 hover:bg-(--brand-red-deep)"
           >
             <span>View All Awards</span>
-            <ArrowRight size={17} aria-hidden="true" />
+            <ArrowUpRight
+              size={18}
+              className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              aria-hidden="true"
+            />
           </a>
         </div>
       </div>
@@ -48,5 +89,38 @@ import GoldUnderline from '@/components/ui/GoldUnderline.astro';
         />
       </div>
     </div>
+    </div>
   </div>
 </section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { onPage } from '@/scripts/pageLifecycle';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  onPage('#awards-orbit', () => {
+    const ball = document.getElementById('awards-orbit-ball');
+    const section = document.getElementById('our-awards');
+    if (!ball || !section) return;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const trigger = ScrollTrigger.create({
+      trigger: section,
+      start: 'top 90%',
+      end: 'bottom 20%',
+      scrub: true,
+      onUpdate: (self) => {
+        // Orbit smoothly top -> down along the visible left arc (272° -> 100°)
+        const angle = 272 - self.progress * 172;
+        ball.setAttribute('transform', `rotate(${angle.toFixed(2)} 100 100)`);
+      },
+    });
+
+    ball.setAttribute('transform', `rotate(${(272 - trigger.progress * 172).toFixed(2)} 100 100)`);
+
+    return () => trigger.kill();
+  });
+</script>

@@ -8,6 +8,7 @@ import Layout from '@/layouts/Layout.astro';
 import PageBanner from '@/components/ui/PageBanner.astro';
 import ChefButton from '@/components/ui/ChefButton.astro';
 import PageMotion from '@/components/ui/PageMotion.astro';
+import GeometricBgShape from '@/components/ui/GeometricBgShape.astro';
 
 export function getStaticPaths() {
   return courseFamilies.flatMap((course) =>
@@ -143,8 +144,9 @@ const inputClass =
     ]}
   />
 
-  <section class="bg-[linear-gradient(180deg,var(--surface)_0%,var(--surface)_34%,#ffffff_100%)] py-[clamp(3rem,5.5vw,5rem)]">
-    <div class="container mx-auto px-4">
+  <section class="relative isolate overflow-clip bg-[linear-gradient(135deg,rgba(3,19,93,0.07)_0%,rgba(255,255,255,0.95)_52%,rgba(199,0,10,0.07)_100%)] py-[clamp(3rem,5.5vw,5rem)]">
+    <GeometricBgShape side="left" />
+    <div class="relative z-10 container mx-auto px-4">
       <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,1fr)_370px] lg:gap-12">
         <!-- Left column: Starts directly at Program Overview -->
         <div class="min-w-0 space-y-10">
@@ -286,10 +288,10 @@ const inputClass =
           <div>
             <a
               href={course.path}
-              class="inline-flex items-center gap-2 rounded-full border border-(--line) bg-white px-6 py-3 text-sm font-bold text-(--brand-deep)! transition-colors hover:border-(--brand-red) hover:text-(--brand-red)!"
+              class="inline-flex min-h-12 items-center gap-2.5 rounded-full bg-(--brand-red) px-7 py-3 text-[.95rem] font-bold text-white! shadow-xs transition-colors duration-200 hover:bg-(--brand-red-deep)"
             >
-              <ArrowLeft size={16} aria-hidden="true" />
-              Back to {course.cardTitle}
+              <ArrowLeft size={18} aria-hidden="true" />
+              <span>Back to {course.cardTitle}</span>
             </a>
           </div>
         </div>

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { ArrowRight, Menu } from "lucide-react";
+import { ArrowUpRight, Menu } from "lucide-react";
 import type { NavItem } from "../../data/navigation";
 import {
   NavigationMenu,
@@ -104,7 +104,7 @@ export default function SiteNavigation({
                     }
                   >
                     <span>{item.label}</span>
-                    {isCta && <ArrowRight size={15} aria-hidden="true" />}
+                    {isCta && <ArrowUpRight size={15} className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />}
                   </NavigationMenuLink>
                 )}
                 {item.groups && (

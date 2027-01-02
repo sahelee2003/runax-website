@@ -1,11 +1,11 @@
 ---
-import { ArrowRight, Calendar, User } from "lucide-react";
+import { ArrowUpRight, Calendar, User } from "lucide-react";
 import { articles, formatDate } from "@/data/blog";
 import SectionHeading from "@/components/ui/SectionHeading.astro";
 ---
 
 <section
-  class="relative isolate overflow-clip border-t border-(--line)/60 bg-white py-[clamp(3.2rem,6vw,5.5rem)]"
+  class="relative overflow-clip border-t border-(--line)/60 bg-white py-[clamp(3.2rem,6vw,5.5rem)]"
   id="latest-blogs"
 >
   <div class="relative z-10 container mx-auto px-4">
@@ -13,9 +13,14 @@ import SectionHeading from "@/components/ui/SectionHeading.astro";
       <SectionHeading eyebrow="Insights & Updates" title="Our Latest" highlight="Blogs" />
       <a
         href="/blog/"
-        class="inline-flex items-center gap-2 rounded-full border border-(--brand)/20 bg-white px-5 py-2.5 text-sm font-bold text-(--brand) shadow-xs transition hover:border-(--brand-red) hover:text-(--brand-red)!"
+        class="group inline-flex min-h-12 items-center gap-2.5 rounded-full bg-(--brand-red) px-7 py-3 text-[.95rem] font-bold text-white! shadow-xs transition-colors duration-200 hover:bg-(--brand-red-deep)"
       >
-        View All Posts <ArrowRight size={16} aria-hidden="true" />
+        <span>View All Posts</span>
+        <ArrowUpRight
+          size={18}
+          className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          aria-hidden="true"
+        />
       </a>
     </div>
 

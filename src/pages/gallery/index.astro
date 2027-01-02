@@ -1,17 +1,45 @@
 ---
-import { Maximize2, Play } from 'lucide-react';
-import { galleryData } from '@/data/gallery/media';
-import { metadataFor } from '@/data/seo';
-import Layout from '@/layouts/Layout.astro';
-import PageBanner from '@/components/ui/PageBanner.astro';
-import SectionHeading from '@/components/ui/SectionHeading.astro';
-import AdmissionCTA from '@/components/home/AdmissionCTA.astro';
-
-import MediaViewer from '@/components/ui/MediaViewer.astro';
-import PageMotion from '@/components/ui/PageMotion.astro';
+import { Award, Images, Maximize2, Play, Tv } from "lucide-react";
+import { galleryData } from "@/data/gallery/media";
+import { metadataFor } from "@/data/seo";
+import Layout from "@/layouts/Layout.astro";
+import PageBanner from "@/components/ui/PageBanner.astro";
+import SectionHeading from "@/components/ui/SectionHeading.astro";
+import AdmissionCTA from "@/components/home/AdmissionCTA.astro";
+import MediaViewer from "@/components/ui/MediaViewer.astro";
+import PageMotion from "@/components/ui/PageMotion.astro";
 
 const metadata = metadataFor(Astro.url.pathname);
+
+const educationFair = galleryData.albums.find(
+  (a) => a.id === "education-fair",
+)!;
+const awardsAlbum = galleryData.albums.find(
+  (a) => a.id === "awards-accolades",
+)!;
+
+const tabs = [
+  {
+    id: "education-fair",
+    label: "Education Fair",
+    count: educationFair.photos.length,
+    icon: Images,
+  },
+  {
+    id: "awards-accolades",
+    label: "Awards",
+    count: awardsAlbum.photos.length,
+    icon: Award,
+  },
+  {
+    id: "our-media",
+    label: "Campus Media",
+    count: galleryData.media.videos.length,
+    icon: Tv,
+  },
+];
 ---
+
 <Layout {metadata}>
   <PageBanner
     heading={galleryData.heading}
@@ -19,26 +47,81 @@ const metadata = metadataFor(Astro.url.pathname);
     subtagline={galleryData.subtagline}
     image={galleryData.banner.src}
     crumbs={[
-      { label: 'Home', url: '/' },
-      { label: 'Gallery', url: '/gallery/' },
+      { label: "Home", url: "/" },
+      { label: "Gallery", url: "/gallery/" },
     ]}
   />
 
-  {galleryData.albums.map((album, idx) => (
-    <section
-      id={album.id}
-      class:list={['py-[clamp(3rem,5.5vw,5rem)]', idx % 2 === 0 ? 'bg-white' : 'bg-(--surface) border-y border-(--line)']}
-    >
-      <div class="container mx-auto px-4">
-        <SectionHeading eyebrow="Photo Gallery" title={album.id === 'education-fair' ? 'Milan Education' : 'Awards And'} highlight={album.id === 'education-fair' ? 'Fair' : 'Accolades'} />
+  <section
+    class="relative isolate overflow-clip bg-[linear-gradient(135deg,rgba(3,19,93,0.06)_0%,rgba(255,255,255,0.96)_48%,rgba(199,0,10,0.055)_100%)] py-[clamp(3rem,5.5vw,5rem)]"
+    id="gallery-tabs-section"
+  >
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute -top-28 -left-28 -z-1 h-[460px] w-[460px] rounded-full bg-[radial-gradient(circle,rgba(3,19,93,0.08)_0%,rgba(3,19,93,0)_70%)]"
+    ></div>
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute -right-28 -bottom-28 -z-1 h-[460px] w-[460px] rounded-full bg-[radial-gradient(circle,rgba(201,146,32,0.09)_0%,rgba(201,146,32,0)_70%)]"
+    ></div>
 
-        <div data-auto-carousel class="-mx-4 mt-9 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-4 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4" data-album={album.id} data-reveal>
-          {album.photos.map((photo) => (
+    <div class="relative z-10 container mx-auto px-4">
+      {/* Gallery Tabs */}
+      <div
+        role="tablist"
+        aria-label="Gallery categories"
+        class="mx-auto flex w-fit max-w-full flex-wrap items-center justify-center gap-2 rounded-full bg-white/85 p-1.5 shadow-[0_12px_32px_rgba(3,19,93,0.08)] backdrop-blur-md"
+      >
+        {tabs.map(({ id, label, count, icon: Icon }, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`tab-${id}`}
+            data-gallery-tab={id}
+            aria-selected={i === 0 ? "true" : "false"}
+            aria-controls={id}
+            tabindex={i === 0 ? 0 : -1}
+            class:list={[
+              "inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold transition-all duration-200 sm:px-6",
+              i === 0
+                ? "bg-(--brand-deep) text-white shadow-[0_8px_20px_rgba(3,19,93,0.22)]"
+                : "text-(--brand-deep) hover:bg-(--brand-red)/8 hover:text-(--brand-red)",
+            ]}
+          >
+            <Icon size={16} aria-hidden="true" />
+            <span>{label}</span>
+            <span class:list={["text-xs font-semibold opacity-75"]}>
+              ({count})
+            </span>
+          </button>
+        ))}
+      </div>
+
+      {/* Panel 1: Education Fair */}
+      <div
+        id="education-fair"
+        role="tabpanel"
+        aria-labelledby="tab-education-fair"
+        data-gallery-panel="education-fair"
+        class="mt-12 scroll-mt-28"
+      >
+        <SectionHeading
+          center
+          eyebrow="Photo Gallery"
+          title="Milan Education"
+          highlight="Fair"
+        />
+
+        <div
+          class="mt-9 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3"
+          data-album="education-fair"
+        >
+          {educationFair.photos.map((photo) => (
             <a
               href={photo.image.src}
               data-gallery-item
               data-caption={photo.alt}
-              class="group relative aspect-[4/3] w-[76%] shrink-0 snap-start overflow-hidden rounded-2xl bg-(--surface-alt) shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_rgba(30,22,102,0.14)] sm:w-auto"
+              class="group relative aspect-[4/3] overflow-hidden rounded-2xl bg-(--surface-alt) shadow-[0_12px_28px_rgba(3,19,93,0.08)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_rgba(30,22,102,0.14)]"
             >
               <img
                 src={photo.image.src}
@@ -48,55 +131,118 @@ const metadata = metadataFor(Astro.url.pathname);
                 loading="lazy"
                 class="h-full w-full object-cover"
               />
-              <div aria-hidden="true" class="absolute inset-0 bg-(--brand-dark)/0 transition-colors group-hover:bg-(--brand-dark)/35"></div>
-              <span aria-hidden="true" class="absolute right-3 bottom-3 grid size-9 place-items-center rounded-xl bg-(--brand-red) text-white opacity-0 shadow-md transition-opacity group-hover:opacity-100">
+              <div
+                aria-hidden="true"
+                class="absolute inset-0 bg-(--brand-dark)/0 transition-colors group-hover:bg-(--brand-dark)/35"
+              ></div>
+              <span
+                aria-hidden="true"
+                class="absolute right-3 bottom-3 grid size-9 place-items-center rounded-xl bg-(--brand-red) text-white opacity-0 shadow-md transition-opacity group-hover:opacity-100"
+              >
                 <Maximize2 size={16} />
               </span>
             </a>
           ))}
         </div>
       </div>
-    </section>
-  ))}
 
-  <!-- Our Media Videos -->
-  <section class="relative isolate overflow-clip border-t border-(--line) bg-[linear-gradient(135deg,#f4f6fc_0%,#ffffff_55%,#fcf2f3_100%)] py-[clamp(3.2rem,6vw,5.5rem)]" id="our-media">
-    <div
-      aria-hidden="true"
-      class="pointer-events-none absolute -top-28 -left-28 -z-1 h-[480px] w-[480px] rounded-full bg-[radial-gradient(circle,rgba(3,19,93,0.09)_0%,rgba(3,19,93,0)_70%)]"
-    ></div>
-    <div
-      aria-hidden="true"
-      class="pointer-events-none absolute -right-28 -bottom-28 -z-1 h-[480px] w-[480px] rounded-full bg-[radial-gradient(circle,rgba(199,0,10,0.08)_0%,rgba(199,0,10,0)_70%)]"
-    ></div>
-    <div class="relative z-10 container mx-auto px-4">
-      <SectionHeading center eyebrow="Press & Television" title="Featured Campus" highlight="Media" />
+      {/* Panel 2: Awards */}
+      <div
+        id="awards-accolades"
+        role="tabpanel"
+        aria-labelledby="tab-awards-accolades"
+        data-gallery-panel="awards-accolades"
+        hidden
+        class="mt-12 scroll-mt-28"
+      >
+        <SectionHeading
+          center
+          eyebrow="Photo Gallery"
+          title="Awards And"
+          highlight="Accolades"
+        />
 
-      <div data-auto-carousel class="-mx-4 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3" data-reveal>
-        {galleryData.media.videos.map((video) => (
-          <a
-            href={`https://www.youtube.com/watch?v=${video.id}`}
-            data-gallery-item
-            data-video={video.id}
-            data-caption={video.title}
-            class="group w-[84%] shrink-0 snap-start overflow-hidden rounded-2xl bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(3,19,93,0.12)] md:w-auto"
-          >
-            <div class="relative aspect-video overflow-hidden bg-black">
+        <div
+          class="mt-9 grid grid-cols-2 gap-3.5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4"
+          data-album="awards-accolades"
+        >
+          {awardsAlbum.photos.map((photo) => (
+            <a
+              href={photo.image.src}
+              data-gallery-item
+              data-caption={photo.alt}
+              class="group relative aspect-[4/3] overflow-hidden rounded-2xl bg-(--surface-alt) shadow-[0_12px_28px_rgba(3,19,93,0.08)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_rgba(30,22,102,0.14)]"
+            >
               <img
-                src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
-                alt={video.title}
+                src={photo.image.src}
+                width={photo.image.width}
+                height={photo.image.height}
+                alt={photo.alt}
                 loading="lazy"
-                class="h-full w-full object-cover opacity-95 transition-opacity duration-300 group-hover:opacity-100"
+                class="h-full w-full object-cover"
               />
-              <span class="absolute left-1/2 top-1/2 grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-(--brand-red) text-white shadow-xl transition-transform group-hover:scale-110">
-                <Play size={22} fill="currentColor" className="ml-0.5" aria-hidden="true" />
+              <div
+                aria-hidden="true"
+                class="absolute inset-0 bg-(--brand-dark)/0 transition-colors group-hover:bg-(--brand-dark)/35"
+              ></div>
+              <span
+                aria-hidden="true"
+                class="absolute right-3 bottom-3 grid size-9 place-items-center rounded-xl bg-(--brand-red) text-white opacity-0 shadow-md transition-opacity group-hover:opacity-100"
+              >
+                <Maximize2 size={16} />
               </span>
-            </div>
-            <p class="p-4 font-display text-[22px] font-semibold leading-snug text-(--brand-deep) transition-colors group-hover:text-(--brand-red)">
-              {video.title}
-            </p>
-          </a>
-        ))}
+            </a>
+          ))}
+        </div>
+      </div>
+
+      {/* Panel 3: Campus Media */}
+      <div
+        id="our-media"
+        role="tabpanel"
+        aria-labelledby="tab-our-media"
+        data-gallery-panel="our-media"
+        hidden
+        class="mt-12 scroll-mt-28"
+      >
+        <SectionHeading
+          center
+          eyebrow="Press & Television"
+          title="Featured Campus"
+          highlight="Media"
+        />
+
+        <div class="mt-9 grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
+          {galleryData.media.videos.map((video) => (
+            <a
+              href={`https://www.youtube.com/watch?v=${video.id}`}
+              data-gallery-item
+              data-video={video.id}
+              data-caption={video.title}
+              class="group overflow-hidden rounded-2xl bg-white shadow-[0_14px_34px_rgba(3,19,93,0.09)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_42px_rgba(3,19,93,0.14)]"
+            >
+              <div class="relative aspect-video overflow-hidden bg-black">
+                <img
+                  src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
+                  alt={video.title}
+                  loading="lazy"
+                  class="h-full w-full scale-[1.34] object-cover object-center opacity-95 transition-opacity duration-300 group-hover:opacity-100"
+                />
+                <span class="absolute top-1/2 left-1/2 grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-(--brand-red) text-white shadow-xl transition-transform group-hover:scale-110">
+                  <Play
+                    size={22}
+                    fill="currentColor"
+                    className="ml-0.5"
+                    aria-hidden="true"
+                  />
+                </span>
+              </div>
+              <p class="p-4 font-display text-[22px] font-semibold leading-snug text-(--brand-deep) transition-colors group-hover:text-(--brand-red)">
+                {video.title}
+              </p>
+            </a>
+          ))}
+        </div>
       </div>
     </div>
   </section>
@@ -105,3 +251,80 @@ const metadata = metadataFor(Astro.url.pathname);
   <AdmissionCTA />
   <PageMotion />
 </Layout>
+
+<script>
+  import { onPage } from "@/scripts/pageLifecycle";
+
+  const activeClasses = [
+    "bg-(--brand-deep)",
+    "text-white",
+    "shadow-[0_8px_20px_rgba(3,19,93,0.22)]",
+  ];
+  const inactiveClasses = [
+    "text-(--brand-deep)",
+    "hover:bg-(--brand-red)/8",
+    "hover:text-(--brand-red)",
+  ];
+
+  onPage("#gallery-tabs-section", () => {
+    const tabButtons = Array.from(
+      document.querySelectorAll<HTMLButtonElement>("[data-gallery-tab]"),
+    );
+    const panels = Array.from(
+      document.querySelectorAll<HTMLElement>("[data-gallery-panel]"),
+    );
+    if (!tabButtons.length || !panels.length) return;
+
+    const validIds = new Set(tabButtons.map((b) => b.dataset.galleryTab!));
+
+    function selectTab(id: string, updateHash = false) {
+      if (!validIds.has(id)) return;
+      tabButtons.forEach((btn) => {
+        const isSelected = btn.dataset.galleryTab === id;
+        btn.setAttribute("aria-selected", String(isSelected));
+        btn.tabIndex = isSelected ? 0 : -1;
+        btn.classList.remove(...activeClasses, ...inactiveClasses);
+        btn.classList.add(...(isSelected ? activeClasses : inactiveClasses));
+      });
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.galleryPanel !== id;
+      });
+      if (updateHash) {
+        history.replaceState(null, "", `#${id}`);
+      }
+    }
+
+    const fromHash = () => window.location.hash.replace(/^#/, "");
+    const initial = fromHash();
+    if (initial && validIds.has(initial)) {
+      selectTab(initial, false);
+    }
+
+    tabButtons.forEach((btn, idx) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.galleryTab!;
+        selectTab(id, true);
+      });
+      btn.addEventListener("keydown", (e) => {
+        let targetIdx = idx;
+        if (e.key === "ArrowRight") targetIdx = (idx + 1) % tabButtons.length;
+        else if (e.key === "ArrowLeft")
+          targetIdx = (idx - 1 + tabButtons.length) % tabButtons.length;
+        else if (e.key === "Home") targetIdx = 0;
+        else if (e.key === "End") targetIdx = tabButtons.length - 1;
+        else return;
+        e.preventDefault();
+        const nextBtn = tabButtons[targetIdx];
+        nextBtn.focus();
+        selectTab(nextBtn.dataset.galleryTab!, true);
+      });
+    });
+
+    const onHashChange = () => {
+      const id = fromHash();
+      if (id && validIds.has(id)) selectTab(id, false);
+    };
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  });
+</script>

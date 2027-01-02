@@ -4,115 +4,93 @@ import SectionHeading from "@/components/ui/SectionHeading.astro";
 
 const items = associates.items;
 
-// Verified tight circle-packed constellation scaled uniformly (~17% smaller)
-// Anchored to the bottom-right corner inside a 1200 × 374 logical canvas
+// Symmetric U-shaped bubble cradle (13 mirrored pairs + 1 center = 27 exact circles)
+// Logical canvas 1200 × 456, uniform circle diameter d = 98 (min gap 10px, zero overlaps)
+// Upper-center valley (x: 317..883, y: 0..220) stays cleanly open for the centered heading
 const W = 1200;
-const H = 374;
-const SCALE = 0.83;
+const H = 456;
+const D = 98;
 
-const rawBubbles: {
+const slots: {
   index: number;
   x: number;
   y: number;
-  d: number;
   floatDur: number;
   floatDelay: number;
 }[] = [
-  { index: 1, x: 1140, y: 64, d: 120, floatDur: 6.2, floatDelay: 0.0 },
-  { index: 0, x: 1018, y: 62, d: 98, floatDur: 7.4, floatDelay: 0.8 },
-  { index: 15, x: 908, y: 54, d: 98, floatDur: 6.8, floatDelay: 1.5 },
-  { index: 16, x: 730, y: 106, d: 76, floatDur: 5.9, floatDelay: 0.4 },
-  { index: 6, x: 1162, y: 170, d: 76, floatDur: 7.1, floatDelay: 1.1 },
-  { index: 5, x: 1066, y: 191, d: 98, floatDur: 6.4, floatDelay: 2.0 },
-  { index: 4, x: 948, y: 164, d: 120, floatDur: 8.1, floatDelay: 0.3 },
-  { index: 3, x: 828, y: 137, d: 98, floatDur: 6.9, floatDelay: 1.7 },
-  { index: 2, x: 746, y: 207, d: 98, floatDur: 7.6, floatDelay: 0.6 },
-  { index: 17, x: 652, y: 185, d: 76, floatDur: 5.8, floatDelay: 1.3 },
-  { index: 14, x: 1151, y: 266, d: 98, floatDur: 7.3, floatDelay: 0.2 },
-  { index: 13, x: 1048, y: 306, d: 98, floatDur: 6.6, floatDelay: 1.9 },
-  { index: 12, x: 956, y: 272, d: 76, floatDur: 6.1, floatDelay: 0.9 },
-  { index: 11, x: 846, y: 274, d: 120, floatDur: 8.3, floatDelay: 1.4 },
-  { index: 10, x: 712, y: 309, d: 98, floatDur: 6.7, floatDelay: 0.5 },
-  { index: 9, x: 594, y: 277, d: 120, floatDur: 7.9, floatDelay: 1.2 },
-  { index: 8, x: 516, y: 354, d: 76, floatDur: 5.7, floatDelay: 2.1 },
-  { index: 7, x: 426, y: 296, d: 120, floatDur: 7.5, floatDelay: 0.7 },
-  { index: 26, x: 1140, y: 384, d: 120, floatDur: 8.0, floatDelay: 1.6 },
-  { index: 25, x: 1032, y: 406, d: 76, floatDur: 6.0, floatDelay: 0.1 },
-  { index: 24, x: 926, y: 378, d: 120, floatDur: 7.7, floatDelay: 1.0 },
-  { index: 23, x: 796, y: 395, d: 98, floatDur: 6.5, floatDelay: 2.3 },
-  { index: 22, x: 699, y: 408, d: 76, floatDur: 5.8, floatDelay: 0.8 },
-  { index: 21, x: 602, y: 395, d: 98, floatDur: 7.2, floatDelay: 1.5 },
-  { index: 20, x: 446, y: 408, d: 76, floatDur: 6.3, floatDelay: 0.4 },
-  { index: 19, x: 326, y: 384, d: 120, floatDur: 8.2, floatDelay: 1.8 },
-  { index: 18, x: 218, y: 406, d: 76, floatDur: 6.1, floatDelay: 1.1 },
+  // Row 1 — top outer shoulders (2)
+  { index: 15, x: 52, y: 62, floatDur: 6.4, floatDelay: 0.2 },
+  { index: 0, x: 1148, y: 62, floatDur: 6.8, floatDelay: 1.1 },
+  // Row 2 — rising wings (6)
+  { index: 6, x: 52, y: 170, floatDur: 7.2, floatDelay: 0.7 },
+  { index: 5, x: 160, y: 102, floatDur: 6.1, floatDelay: 1.5 },
+  { index: 17, x: 268, y: 140, floatDur: 7.6, floatDelay: 0.4 },
+  { index: 3, x: 932, y: 140, floatDur: 6.5, floatDelay: 1.8 },
+  { index: 4, x: 1040, y: 102, floatDur: 7.0, floatDelay: 0.9 },
+  { index: 1, x: 1148, y: 170, floatDur: 6.3, floatDelay: 1.3 },
+  // Row 3 — sweeping cradle beneath heading (11)
+  { index: 18, x: 52, y: 278, floatDur: 7.4, floatDelay: 0.5 },
+  { index: 7, x: 160, y: 210, floatDur: 6.6, floatDelay: 1.2 },
+  { index: 2, x: 268, y: 248, floatDur: 7.1, floatDelay: 0.0 },
+  { index: 8, x: 378, y: 274, floatDur: 6.0, floatDelay: 1.6 },
+  { index: 9, x: 488, y: 290, floatDur: 7.5, floatDelay: 0.3 },
+  { index: 13, x: 600, y: 296, floatDur: 6.9, floatDelay: 1.0 },
+  { index: 12, x: 712, y: 290, floatDur: 7.3, floatDelay: 1.7 },
+  { index: 11, x: 822, y: 274, floatDur: 6.2, floatDelay: 0.6 },
+  { index: 10, x: 932, y: 248, floatDur: 7.7, floatDelay: 1.4 },
+  { index: 14, x: 1040, y: 210, floatDur: 6.7, floatDelay: 0.8 },
+  { index: 16, x: 1148, y: 278, floatDur: 7.1, floatDelay: 1.9 },
+  // Row 4 — rounded base arc (8)
+  { index: 19, x: 160, y: 318, floatDur: 6.4, floatDelay: 1.1 },
+  { index: 20, x: 268, y: 356, floatDur: 7.2, floatDelay: 0.2 },
+  { index: 21, x: 378, y: 382, floatDur: 6.8, floatDelay: 1.5 },
+  { index: 22, x: 488, y: 398, floatDur: 7.6, floatDelay: 0.7 },
+  { index: 23, x: 712, y: 398, floatDur: 6.5, floatDelay: 1.3 },
+  { index: 24, x: 822, y: 382, floatDur: 7.0, floatDelay: 0.4 },
+  { index: 25, x: 932, y: 356, floatDur: 6.1, floatDelay: 1.8 },
+  { index: 26, x: 1040, y: 318, floatDur: 7.4, floatDelay: 0.9 },
 ];
-
-const bubbles = rawBubbles.map((b) => ({
-  ...b,
-  x: W - (1200 - b.x) * SCALE,
-  y: H - (450 - b.y) * SCALE,
-  d: b.d * SCALE,
-}));
-
-// Mobile/Tablet 3-tier sizing keeping clear visual contrast
-const mobileSize = (d: number) => {
-  if (d >= 95) return "size-[84px] sm:size-[100px]";
-  if (d >= 75) return "size-[68px] sm:size-[82px]";
-  return "size-[54px] sm:size-[66px]";
-};
 
 const defaultLocations = "India  ·  Dubai  ·  Kuwait  ·  Maldives  ·  USA";
 ---
 
 <section
-  class="relative isolate overflow-x-clip border-t border-(--line) bg-white py-[clamp(2.6rem,4.4vw,3.9rem)]"
+  class="relative overflow-x-clip border-t border-(--line)/60 bg-white py-[clamp(3.2rem,5.5vw,5rem)]"
   id="our-associate"
 >
-  {/* Subtle architectural hairline grid background (matches About Us) */}
-  <div
-    aria-hidden="true"
-    class="pointer-events-none absolute inset-0 -z-1 bg-[linear-gradient(to_right,rgba(3,19,93,0.045)_1px,transparent_1px),linear-gradient(to_bottom,rgba(3,19,93,0.045)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:linear-gradient(180deg,transparent,black_12%,black_88%,transparent)]"
-  ></div>
-
   <div class="relative z-10 container mx-auto px-4">
-    <div class="relative flex flex-col gap-10 lg:block">
-      {/* Left text nested cleanly in the upper-left space above the bubble slope */}
-      <div class="lg:absolute lg:top-0 lg:left-0 lg:z-20 xl:top-3" data-reveal>
+    <div class="relative">
+      {/* Centered heading nested cleanly inside the upper-center bubble valley */}
+      <div
+        class="mx-auto text-center lg:absolute lg:top-10 lg:left-1/2 lg:z-20 lg:w-max lg:-translate-x-1/2 xl:top-12 [&_h2]:max-w-none! sm:[&_h2]:whitespace-nowrap"
+        data-reveal
+      >
         <SectionHeading
+          center
           eyebrow="Global Network"
           title="Our Global"
           highlight="Associates"
         />
-        <p class="mt-4! max-w-[44ch] text-[16px] leading-normal text-(--body-text) lg:max-w-[370px] xl:max-w-[410px]">
-          {associates.description}
+        <p
+          id="associate-caption"
+          data-default={defaultLocations}
+          class="mt-3! text-[16px] font-medium leading-normal tracking-[0.015em] text-(--body-text) transition-opacity duration-200"
+        >
+          {defaultLocations}
         </p>
-
-        {/* Quiet plain-text location line that updates with hovered partner (no pills) */}
-        <div class="mt-4 border-t border-(--line) pt-3 lg:max-w-[330px] xl:max-w-[390px] 2xl:max-w-[440px]">
-          <p
-            id="associate-caption"
-            data-default={defaultLocations}
-            class="text-[14px] font-medium tracking-[0.02em] text-(--brand-deep)/75 transition-opacity duration-200"
-          >
-            {defaultLocations}
-          </p>
-        </div>
       </div>
 
-      {/* Mobile / Tablet organic varied bubble cluster */}
+      {/* Mobile / Tablet compact circular bubble grid */}
       <div
-        class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 lg:hidden"
+        class="mt-8 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 lg:hidden"
         data-reveal
       >
-        {bubbles.map(({ index, d }) => {
+        {slots.map(({ index }) => {
           const item = items[index];
           if (!item) return null;
           return (
             <div
-              class:list={[
-                "flex shrink-0 items-center justify-center overflow-hidden rounded-full shadow-[0_6px_18px_-4px_rgba(3,19,93,0.14),0_2px_6px_-2px_rgba(3,19,93,0.08)] transition-transform duration-300 hover:scale-108",
-                mobileSize(d),
-              ]}
+              class="flex size-[68px] shrink-0 items-center justify-center overflow-hidden rounded-full bg-white p-2 shadow-[0_10px_24px_-6px_rgba(3,19,93,0.16),0_3px_8px_-2px_rgba(3,19,93,0.08)] sm:size-[82px]"
               title={`${item.name} — ${item.location}`}
             >
               <img
@@ -121,69 +99,40 @@ const defaultLocations = "India  ·  Dubai  ·  Kuwait  ·  Maldives  ·  USA";
                 height={item.image.height}
                 alt={item.name}
                 loading="lazy"
-                class="h-full w-full scale-[1.05] object-contain mix-blend-multiply"
+                class="h-full w-full object-contain mix-blend-multiply"
               />
             </div>
           );
         })}
       </div>
 
-      {/* Desktop precision-packed right-triangle bubble constellation (flush right with section container) */}
+      {/* Desktop symmetric U-shaped cradling bubble constellation */}
       <div
-        class="group/cloud relative hidden w-full lg:mt-6 lg:block lg:aspect-[1200/374] xl:mt-0"
+        class="group/cloud relative hidden w-full lg:block lg:aspect-[1200/456]"
         data-reveal
       >
-        {/* Subtle architectural arc & guide curves tying the ascending constellation together */}
-        <svg
-          aria-hidden="true"
-          viewBox={`0 0 ${W} ${H}`}
-          fill="none"
-          class="pointer-events-none absolute inset-0 h-full w-full"
-        >
-          <path
-            d="M 358 359 Q 752 232 1171 17"
-            stroke="rgba(3,19,93,0.075)"
-            stroke-width="1.2"
-            stroke-dasharray="5 7"
-          />
-          <circle
-            cx="1167"
-            cy="357"
-            r="324"
-            stroke="rgba(3,19,93,0.04)"
-            stroke-width="1"
-          />
-          <circle
-            cx="1167"
-            cy="357"
-            r="465"
-            stroke="rgba(199,0,10,0.035)"
-            stroke-width="1"
-          />
-        </svg>
-
-        {bubbles.map(({ index, x, y, d, floatDur, floatDelay }) => {
+        {slots.map(({ index, x, y, floatDur, floatDelay }) => {
           const item = items[index];
           if (!item) return null;
-          const leftPct = (((x - d / 2) / W) * 100).toFixed(3);
-          const topPct = (((y - d / 2) / H) * 100).toFixed(3);
-          const widthPct = ((d / W) * 100).toFixed(3);
+          const leftPct = (((x - D / 2) / W) * 100).toFixed(3);
+          const topPct = (((y - D / 2) / H) * 100).toFixed(3);
+          const widthPct = ((D / W) * 100).toFixed(3);
           return (
             <div
-              class="assoc-bubble absolute aspect-square transition-[transform,opacity] duration-300 group-hover/cloud:opacity-65 hover:!z-30 hover:!scale-112 hover:!opacity-100"
+              class="assoc-bubble absolute aspect-square transition-[transform,opacity] duration-300 group-hover/cloud:opacity-60 hover:!z-30 hover:!scale-112 hover:!opacity-100"
               style={`left:${leftPct}%;top:${topPct}%;width:${widthPct}%;--float-dur:${floatDur}s;--float-delay:${floatDelay}s;`}
               data-partner-name={item.name}
               data-partner-location={item.location}
               title={`${item.name} — ${item.location}`}
             >
-              <div class="assoc-float flex h-full w-full items-center justify-center overflow-hidden rounded-full shadow-[0_8px_22px_-6px_rgba(3,19,93,0.16),0_2px_6px_-2px_rgba(3,19,93,0.08)] transition-shadow duration-300 hover:shadow-[0_16px_34px_-8px_rgba(3,19,93,0.26),0_4px_12px_-2px_rgba(3,19,93,0.12)]">
+              <div class="assoc-float flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-white p-2.5 shadow-[0_10px_26px_-6px_rgba(3,19,93,0.16),0_3px_8px_-2px_rgba(3,19,93,0.08)] transition-shadow duration-300 hover:shadow-[0_18px_38px_-8px_rgba(3,19,93,0.24),0_6px_14px_-2px_rgba(3,19,93,0.12)]">
                 <img
                   src={item.image.src}
                   width={item.image.width}
                   height={item.image.height}
                   alt={item.name}
                   loading="lazy"
-                  class="h-full w-full scale-[1.05] object-contain mix-blend-multiply"
+                  class="h-full w-full object-contain mix-blend-multiply"
                 />
               </div>
             </div>

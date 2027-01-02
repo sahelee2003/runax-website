@@ -1,8 +1,8 @@
 ---
-import { ArrowRight, Stethoscope } from "lucide-react";
+import { ArrowUpRight, Stethoscope } from "lucide-react";
 import { institutes, seoBanner } from "@/data/home";
 import campusImage from "@/assets/home/infrastructure/campus-building.webp";
-import bgTexture from "@/assets/home/banners/courses-wave-texture.jpg";
+import bgImage from "@/assets/home/infrastructure/front-office.webp";
 import paramedicalImage from "@/assets/programmes/hospital-intro.webp";
 import { markedEyebrow } from "@/components/ui/typography";
 import GoldUnderline from "@/components/ui/GoldUnderline.astro";
@@ -18,34 +18,61 @@ const paramedicalPrograms = ["BMLT", "BCCT", "BOTT", "BHA", "MHA"];
 ---
 
 <section
-  class="relative isolate overflow-clip bg-[linear-gradient(135deg,#e2e8f8_0%,#f1f4fc_48%,#f9f9fc_72%,#fbf6e8_100%)] py-[clamp(3.2rem,6vw,5.5rem)]"
+  class="relative overflow-clip bg-[#03135D] py-[clamp(3.2rem,6vw,5.5rem)]"
   id="our-institutes"
 >
-  {/* Low-opacity flowing wave texture blended beneath the soft blue & light-yellow gradient */}
+  {/* Full-bleed background image + theme-blue frosted blur overlay */}
   <img
-    src={bgTexture.src}
-    width={bgTexture.width}
-    height={bgTexture.height}
+    src={bgImage.src}
+    width={bgImage.width}
+    height={bgImage.height}
     alt=""
     aria-hidden="true"
     loading="lazy"
-    class="pointer-events-none absolute inset-0 -z-2 h-full w-full object-cover object-center opacity-55 mix-blend-multiply"
+    class="pointer-events-none absolute inset-0 z-0 h-full w-full scale-105 object-cover object-center grayscale-[45%]"
   />
   <div
     aria-hidden="true"
-    class="pointer-events-none absolute inset-0 -z-1 bg-[linear-gradient(135deg,rgba(226,232,248,0.82)_0%,rgba(241,244,252,0.72)_50%,rgba(255,255,255,0.68)_74%,rgba(250,242,218,0.44)_100%)]"
+    class="pointer-events-none absolute inset-0 z-0 bg-[linear-gradient(125deg,rgba(2,13,66,0.88)_0%,rgba(3,19,93,0.82)_55%,rgba(6,24,104,0.88)_100%)] backdrop-blur-[6px]"
   ></div>
+
+  {/* Wide golden dome arch behind the two glassmorphic cards — small glowing ball sweeps left -> right on scroll */}
+  <svg
+    id="institutes-arch"
+    aria-hidden="true"
+    viewBox="0 0 1440 680"
+    fill="none"
+    preserveAspectRatio="none"
+    class="pointer-events-none absolute inset-0 z-[2] h-full w-full"
+  >
+    {/* Subtle base golden hairline arch */}
+    <path
+      d="M 60 690 Q 720 -110 1380 690"
+      stroke="#F0C65B"
+      stroke-opacity="0.36"
+      stroke-width="1.5"
+      vector-effect="non-scaling-stroke"
+      fill="none"
+    />
+  </svg>
+  {/* Perfectly round small glowing golden ball riding the arch behind the cards */}
+  <span
+    id="inst-arch-ball"
+    aria-hidden="true"
+    class="pointer-events-none absolute z-[2] size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FFF4C8] shadow-[0_0_14px_4px_rgba(240,198,91,0.88),0_0_30px_10px_rgba(240,198,91,0.40)]"
+    style="left: 4.17%; top: 101.47%;"
+  ></span>
 
   <h1 class="sr-only">{seoBanner.heading}</h1>
 
   <div class="relative z-10 container mx-auto px-4">
     {/* Centered eyebrow and heading */}
     <div class="mx-auto max-w-3xl text-center" data-reveal>
-      <p class:list={[markedEyebrow, "mb-3! text-[#b9831a]"]}>
+      <p class:list={[markedEyebrow, "mb-3! border-[#F0C65B] text-[#F0C65B]"]}>
         Runax Education Group
       </p>
-      <h2 class="font-display text-[clamp(1.9rem,1.4rem+1.8vw,3rem)] font-semibold leading-[1.12] tracking-[-.035em] text-(--brand-deep)">
-        Our Premier <GoldUnderline class="text-[#C99220]">Institutes</GoldUnderline>
+      <h2 class="font-display text-[clamp(1.9rem,1.4rem+1.8vw,3rem)] font-semibold leading-[1.12] tracking-[-.035em] text-white!">
+        Our Premier <GoldUnderline class="text-[#F0C65B]">Institutes</GoldUnderline>
       </h2>
     </div>
 
@@ -54,13 +81,13 @@ const paramedicalPrograms = ["BMLT", "BCCT", "BOTT", "BHA", "MHA"];
       aria-hidden="true"
       class="mt-10 hidden items-center lg:flex lg:px-[16%]"
     >
-      <span class="h-3 w-px bg-(--brand-deep)/18"></span>
-      <span class="h-px flex-1 bg-(--brand-deep)/15"></span>
-      <span class="px-4 font-display text-[.74rem] font-semibold uppercase tracking-[.14em] text-(--brand-deep)/70">
+      <span class="h-3 w-px bg-white/25"></span>
+      <span class="h-px flex-1 bg-white/20"></span>
+      <span class="px-4 font-display text-[.74rem] font-semibold uppercase tracking-[.14em] text-white/80">
         One Academic Roof
       </span>
-      <span class="h-px flex-1 bg-(--brand-deep)/15"></span>
-      <span class="h-3 w-px bg-(--brand-deep)/18"></span>
+      <span class="h-px flex-1 bg-white/20"></span>
+      <span class="h-3 w-px bg-white/25"></span>
     </div>
 
     {/* Two Equal Side-by-Side Split Institute Cards */}
@@ -69,8 +96,8 @@ const paramedicalPrograms = ["BMLT", "BCCT", "BOTT", "BHA", "MHA"];
       data-reveal
     >
       {/* Card 1: Runax Institute of Hotel Management */}
-      <article class="group grid grid-cols-1 overflow-hidden rounded-[26px] bg-[#f5f5f5] shadow-[0_18px_46px_rgba(3,19,93,0.12),0_4px_14px_rgba(3,19,93,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_56px_rgba(3,19,93,0.18),0_8px_20px_rgba(3,19,93,0.08)] sm:grid-cols-[0.9fr_1.1fr]">
-        <div class="relative h-[240px] overflow-hidden bg-(--surface-alt) sm:h-full sm:min-h-[360px]">
+      <article class="group grid grid-cols-1 overflow-hidden rounded-[26px] bg-white/[0.08] shadow-[0_20px_54px_rgba(0,6,30,0.34),inset_0_1px_0_rgba(255,255,255,0.24)] backdrop-blur-[5px] transition-all duration-300 hover:-translate-y-1 hover:bg-white/[0.12] hover:shadow-[0_28px_64px_rgba(0,6,30,0.44),inset_0_1px_0_rgba(255,255,255,0.3)] sm:grid-cols-[0.9fr_1.1fr]">
+        <div class="relative h-[240px] overflow-hidden bg-[#020d42]/40 sm:h-full sm:min-h-[360px]">
           <img
             src={campusImage.src}
             width={campusImage.width}
@@ -82,7 +109,7 @@ const paramedicalPrograms = ["BMLT", "BCCT", "BOTT", "BHA", "MHA"];
         </div>
 
         <div class="flex flex-col p-6 sm:p-7 xl:p-8">
-          <span class="mb-4 grid size-13 shrink-0 place-items-center rounded-full bg-[#edf1fb] p-2.5">
+          <span class="mb-4 grid size-13 shrink-0 place-items-center rounded-full bg-white/95 p-2.5 shadow-sm">
             <img
               src={institutes.items[0].icon.src}
               width={institutes.items[0].icon.width}
@@ -93,21 +120,21 @@ const paramedicalPrograms = ["BMLT", "BCCT", "BOTT", "BHA", "MHA"];
             />
           </span>
 
-          <h3 class="font-display text-[26px] font-semibold leading-[1.2] tracking-[-.02em] text-(--brand-deep)">
+          <h3 class="font-display text-[26px] font-semibold leading-[1.2] tracking-[-.02em] text-white">
             {institutes.items[0].title}
           </h3>
 
-          <p class="mt-3! line-clamp-3 text-[16px] leading-normal text-(--body-text)">
+          <p class="mt-3! line-clamp-3 text-[16px] leading-normal text-white/82">
             World-class education, practical training, and placement support to
             shape skilled hospitality professionals.
           </p>
 
-          <ul class="mt-4 grid grid-cols-2 gap-x-3 gap-y-1.5 border-t border-(--line)/70 pt-3.5 text-[.86rem] font-medium text-(--brand-deep)">
+          <ul class="mt-4 grid grid-cols-2 gap-x-3 gap-y-1.5 border-t border-white/18 pt-3.5 text-[.86rem] font-medium text-white/92">
             {hotelPrograms.map((prog) => (
               <li class="flex items-center gap-1.5">
                 <span
                   aria-hidden="true"
-                  class="size-1.5 shrink-0 rounded-full bg-(--brand-red)"
+                  class="size-1.5 shrink-0 rounded-full bg-[#ff525a]"
                 ></span>
                 <span>{prog}</span>
               </li>
@@ -117,18 +144,22 @@ const paramedicalPrograms = ["BMLT", "BCCT", "BOTT", "BHA", "MHA"];
           <div class="mt-auto pt-5">
             <a
               href={institutes.items[0].href}
-              class="inline-flex min-h-11 items-center gap-2 rounded-full bg-(--brand-red) px-6 py-2.5 text-[.88rem] font-bold text-white! shadow-sm transition-colors duration-200 hover:bg-(--brand-red-deep)"
+              class="group/btn inline-flex min-h-12 items-center gap-2.5 rounded-full bg-(--brand-red) px-7 py-3 text-[.95rem] font-bold text-white! shadow-xs transition-colors duration-200 hover:bg-(--brand-red-deep)"
             >
               <span>Explore Programs</span>
-              <ArrowRight size={16} aria-hidden="true" />
+              <ArrowUpRight
+                size={18}
+                className="transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+                aria-hidden="true"
+              />
             </a>
           </div>
         </div>
       </article>
 
       {/* Card 2: Runax Institute of Paramedical Science */}
-      <article class="group grid grid-cols-1 overflow-hidden rounded-[26px] bg-[#f5f5f5] shadow-[0_18px_46px_rgba(3,19,93,0.12),0_4px_14px_rgba(3,19,93,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_56px_rgba(3,19,93,0.18),0_8px_20px_rgba(3,19,93,0.08)] sm:grid-cols-[0.9fr_1.1fr]">
-        <div class="relative h-[240px] overflow-hidden bg-(--surface-alt) sm:h-full sm:min-h-[360px]">
+      <article class="group grid grid-cols-1 overflow-hidden rounded-[26px] bg-white/[0.08] shadow-[0_20px_54px_rgba(0,6,30,0.34),inset_0_1px_0_rgba(255,255,255,0.24)] backdrop-blur-[5px] transition-all duration-300 hover:-translate-y-1 hover:bg-white/[0.12] hover:shadow-[0_28px_64px_rgba(0,6,30,0.44),inset_0_1px_0_rgba(255,255,255,0.3)] sm:grid-cols-[0.9fr_1.1fr]">
+        <div class="relative h-[240px] overflow-hidden bg-[#020d42]/40 sm:h-full sm:min-h-[360px]">
           <img
             src={paramedicalImage.src}
             width={paramedicalImage.width}
@@ -140,25 +171,25 @@ const paramedicalPrograms = ["BMLT", "BCCT", "BOTT", "BHA", "MHA"];
         </div>
 
         <div class="flex flex-col p-6 sm:p-7 xl:p-8">
-          <span class="mb-4 grid size-13 shrink-0 place-items-center rounded-full bg-(--brand-red-soft) text-(--brand-red)">
+          <span class="mb-4 grid size-13 shrink-0 place-items-center rounded-full bg-white/95 text-(--brand-red) shadow-sm">
             <Stethoscope size={24} strokeWidth={1.9} aria-hidden="true" />
           </span>
 
-          <h3 class="font-display text-[26px] font-semibold leading-[1.2] tracking-[-.02em] text-(--brand-deep)">
+          <h3 class="font-display text-[26px] font-semibold leading-[1.2] tracking-[-.02em] text-white">
             {institutes.items[1].title}
           </h3>
 
-          <p class="mt-3! line-clamp-3 text-[16px] leading-normal text-(--body-text)">
+          <p class="mt-3! line-clamp-3 text-[16px] leading-normal text-white/82">
             Career-focused paramedical and healthcare administration programs
             with hands-on practical training.
           </p>
 
-          <ul class="mt-4 grid grid-cols-2 gap-x-3 gap-y-1.5 border-t border-(--line)/70 pt-3.5 text-[.86rem] font-medium text-(--brand-deep)">
+          <ul class="mt-4 grid grid-cols-2 gap-x-3 gap-y-1.5 border-t border-white/18 pt-3.5 text-[.86rem] font-medium text-white/92">
             {paramedicalPrograms.map((prog) => (
               <li class="flex items-center gap-1.5">
                 <span
                   aria-hidden="true"
-                  class="size-1.5 shrink-0 rounded-full bg-(--brand-red)"
+                  class="size-1.5 shrink-0 rounded-full bg-[#ff525a]"
                 ></span>
                 <span>{prog}</span>
               </li>
@@ -168,10 +199,14 @@ const paramedicalPrograms = ["BMLT", "BCCT", "BOTT", "BHA", "MHA"];
           <div class="mt-auto pt-5">
             <a
               href={institutes.items[1].href}
-              class="inline-flex min-h-11 items-center gap-2 rounded-full bg-(--brand-red) px-6 py-2.5 text-[.88rem] font-bold text-white! shadow-sm transition-colors duration-200 hover:bg-(--brand-red-deep)"
+              class="group/btn inline-flex min-h-12 items-center gap-2.5 rounded-full bg-(--brand-red) px-7 py-3 text-[.95rem] font-bold text-white! shadow-xs transition-colors duration-200 hover:bg-(--brand-red-deep)"
             >
               <span>Apply Online</span>
-              <ArrowRight size={16} aria-hidden="true" />
+              <ArrowUpRight
+                size={18}
+                className="transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+                aria-hidden="true"
+              />
             </a>
           </div>
         </div>
@@ -179,3 +214,43 @@ const paramedicalPrograms = ["BMLT", "BCCT", "BOTT", "BHA", "MHA"];
     </div>
   </div>
 </section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { onPage } from '@/scripts/pageLifecycle';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  onPage('#institutes-arch', () => {
+    const section = document.getElementById('our-institutes');
+    const ball = document.getElementById('inst-arch-ball');
+    if (!section || !ball) return;
+
+    // Exact point on quadratic Bézier M 60 690 Q 720 -110 1380 690 in viewBox 1440 x 680
+    const placeBall = (progress: number) => {
+      const t = Math.max(0, Math.min(1, progress));
+      const x = 60 + 1320 * t;
+      const y = 690 - 1600 * t + 1600 * t * t;
+      ball.style.left = `${((x / 1440) * 100).toFixed(3)}%`;
+      ball.style.top = `${((y / 680) * 100).toFixed(3)}%`;
+    };
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      placeBall(0.5);
+      return;
+    }
+
+    const trigger = ScrollTrigger.create({
+      trigger: section,
+      start: 'top 72%',
+      end: 'bottom 42%',
+      scrub: true,
+      onUpdate: (self) => placeBall(self.progress),
+    });
+
+    placeBall(trigger.progress);
+
+    return () => trigger.kill();
+  });
+</script>

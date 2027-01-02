@@ -1,5 +1,5 @@
 ---
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { courseFamilies } from '@/data/programmes/courses';
 import { markedEyebrow } from '@/components/ui/typography';
 import GoldUnderline from '@/components/ui/GoldUnderline.astro';
@@ -38,14 +38,14 @@ function programLabel(q: { id: string; level: string; title: string }) {
   return shortProgramLabels[q.id] ?? q.level.replace(/\s+in$/i, '').trim();
 }
 ---
-<section class="relative isolate overflow-x-clip bg-[#f7f8fc] py-[clamp(3.2rem,6vw,5.5rem)]" id="courses-carousel">
+<section class="relative overflow-x-clip bg-[#f7f8fc] py-[clamp(3.2rem,6vw,5.5rem)]" id="courses-carousel">
   {/* Vertical mid-century architectural geometric texture (theme blue & red, low opacity) */}
   <svg
     aria-hidden="true"
     viewBox="0 0 1440 900"
     fill="none"
     preserveAspectRatio="xMidYMid slice"
-    class="pointer-events-none absolute inset-0 -z-2 h-full w-full"
+    class="pointer-events-none absolute inset-0 z-0 h-full w-full"
   >
     {/* Tall vertical top-right hanging arch */}
     <rect x="1150" y="-80" width="210" height="440" rx="105" fill="#03135D" fill-opacity="0.05" />
@@ -56,7 +56,7 @@ function programLabel(q: { id: string; level: string; title: string }) {
     <circle cx="1305" cy="430" r="48" fill="#C7000A" fill-opacity="0.055" />
   </svg>
 
-  <div class="container mx-auto px-4">
+  <div class="relative z-10 container mx-auto px-4">
     {/* Header row */}
     <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end" data-reveal>
       <div>
@@ -67,12 +67,10 @@ function programLabel(q: { id: string; level: string; title: string }) {
       </div>
       <a
         href="/courses/"
-        class="group/all inline-flex w-fit items-center gap-2 border-b-2 border-(--brand-red)/35 pb-1 text-sm font-bold text-(--brand) transition-colors hover:text-(--brand-red)!
-          after:absolute after:-bottom-[2px] after:left-0 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:bg-(--brand-red)
-          after:transition-transform after:duration-300 after:ease-out hover:after:scale-x-100 relative"
+        class="group/all inline-flex min-h-12 w-fit items-center gap-2.5 rounded-full bg-(--brand-red) px-7 py-3 text-[.95rem] font-bold text-white! shadow-xs transition-colors duration-200 hover:bg-(--brand-red-deep)"
       >
         <span>View All Courses</span>
-        <ArrowRight size={16} className="transition-transform duration-300 group-hover/all:translate-x-1" aria-hidden="true" />
+        <ArrowUpRight size={18} className="transition-transform duration-200 group-hover/all:translate-x-0.5 group-hover/all:-translate-y-0.5" aria-hidden="true" />
       </a>
     </div>
 
@@ -159,7 +157,7 @@ function programLabel(q: { id: string; level: string; title: string }) {
                       after:transition-transform after:duration-300 after:ease-out hover:after:scale-x-100 focus-visible:after:scale-x-100"
                   >
                     <span>Know More</span>
-                    <ArrowRight size={18} className="transition-transform duration-300 group-hover/link:translate-x-1" aria-hidden="true" />
+                    <ArrowUpRight size={18} className="transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" aria-hidden="true" />
                   </a>
                 </div>
               </div>

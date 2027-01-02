@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, Building2, GraduationCap, Handshake } from 'lucide-react';
+import { ArrowUpRight, Building2, GraduationCap, Handshake } from 'lucide-react';
 import { heroSlides } from '@/data/home';
 import ChefButton from '@/components/ui/ChefButton.astro';
 
@@ -84,9 +84,10 @@ const heroFacts = [
               <ChefButton href="/admissions/apply-online/">Apply Online</ChefButton>
               <a
                 href="/courses/"
-                class="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/45 bg-transparent px-5 py-2.5 text-[.9rem] font-bold text-white! transition-colors hover:border-white hover:bg-white hover:text-(--brand-deep)! sm:min-h-13 sm:px-6 sm:text-[.9375rem]"
+                class="group inline-flex min-h-12 items-center gap-2.5 rounded-full border border-white/45 bg-transparent px-7 py-3 text-[.95rem] font-bold text-white! transition-colors hover:border-white hover:bg-white hover:text-(--brand-deep)!"
               >
-                Explore Courses <ArrowRight size={18} aria-hidden="true" />
+                <span>Explore Courses</span>
+                <ArrowUpRight size={18} className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
               </a>
             </div>
 

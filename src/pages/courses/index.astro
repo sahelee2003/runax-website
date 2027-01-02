@@ -1,11 +1,12 @@
 ---
-import { ArrowRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { courseFamilies, coursesOverview } from '@/data/programmes/courses';
 import { metadataFor } from '@/data/seo';
 import Layout from '@/layouts/Layout.astro';
 import PageBanner from '@/components/ui/PageBanner.astro';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
 import PageMotion from '@/components/ui/PageMotion.astro';
+import GeometricBgShape from '@/components/ui/GeometricBgShape.astro';
 
 const metadata = metadataFor(Astro.url.pathname);
 ---
@@ -21,8 +22,9 @@ const metadata = metadataFor(Astro.url.pathname);
     ]}
   />
 
-  <section class="bg-(--surface) py-[clamp(3.2rem,6vw,5.25rem)]">
-    <div class="container mx-auto px-4">
+  <section class="relative isolate overflow-clip bg-[linear-gradient(135deg,rgba(3,19,93,0.07)_0%,rgba(255,255,255,0.95)_50%,rgba(199,0,10,0.07)_100%)] py-[clamp(3.2rem,6vw,5.25rem)]">
+    <GeometricBgShape side="left" />
+    <div class="relative z-10 container mx-auto px-4">
       <SectionHeading center eyebrow="Runax Institute Programs" title="Courses We" highlight="Offer" />
 
       <div data-auto-carousel class="-mx-4 mt-11 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-7 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3" data-reveal>
@@ -47,9 +49,12 @@ const metadata = metadataFor(Astro.url.pathname);
               </p>
               <a
                 href={course.path}
-                class="mt-5 inline-flex w-fit items-center gap-2 rounded-full bg-(--brand) px-5 py-2.5 text-sm font-bold text-white! transition-colors hover:bg-(--brand-red)"
+                class="group/link relative mt-5 inline-flex w-fit items-center gap-2 border-b-2 border-(--brand-red)/35 pb-1 text-[1rem] font-bold text-(--brand-deep) transition-colors hover:text-(--brand-red)!
+                  after:absolute after:-bottom-[2px] after:left-0 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:bg-(--brand-red)
+                  after:transition-transform after:duration-300 after:ease-out hover:after:scale-x-100 focus-visible:after:scale-x-100"
               >
-                Read More <ArrowRight size={15} aria-hidden="true" />
+                <span>Read More</span>
+                <ArrowUpRight size={18} className="transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" aria-hidden="true" />
               </a>
             </div>
           </article>

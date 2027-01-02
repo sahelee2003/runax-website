@@ -26,7 +26,7 @@ const years = Array.from({ length: application.lastYear - application.firstYear 
     ]}
   />
 
-  <section class="bg-(--surface) py-[clamp(3rem,5.5vw,5rem)]">
+  <section class="relative isolate overflow-clip bg-[linear-gradient(135deg,rgba(3,19,93,0.06)_0%,rgba(255,255,255,0.96)_52%,rgba(199,0,10,0.055)_100%)] py-[clamp(3rem,5.5vw,5rem)]">
     <div class="container mx-auto max-w-4xl px-4">
       <form class={formCard} method="dialog" id="admission-online-form" aria-labelledby="admission-form-title">
         <FormHeader title={application.formTitle} titleId="admission-form-title" noticeId="admission-notice" />

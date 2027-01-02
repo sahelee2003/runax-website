@@ -1,24 +1,23 @@
 ---
-import { ArrowRight, MapPin } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, MapPin } from 'lucide-react';
 import { aboutSection } from '@/data/home';
 import infraFoodProd from '@/assets/home/infrastructure/food-production.webp';
 import infraFrontOffice from '@/assets/home/infrastructure/front-office.webp';
 import ChefButton from '@/components/ui/ChefButton.astro';
 import { markedEyebrow } from '@/components/ui/typography';
-import LoopArrow from '@/components/ui/LoopArrow.astro';
 import GoldUnderline from '@/components/ui/GoldUnderline.astro';
 ---
 <section
-  class="relative isolate overflow-x-clip bg-white py-[clamp(3.2rem,6vw,5.5rem)]"
+  class="relative overflow-x-clip bg-white py-[clamp(3.2rem,6vw,5.5rem)]"
   id="about-runax"
 >
   {/* Subtle architectural hairline grid background */}
   <div
     aria-hidden="true"
-    class="pointer-events-none absolute inset-0 -z-1 bg-[linear-gradient(to_right,rgba(3,19,93,0.045)_1px,transparent_1px),linear-gradient(to_bottom,rgba(3,19,93,0.045)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:linear-gradient(180deg,transparent,black_12%,black_88%,transparent)]"
+    class="pointer-events-none absolute inset-0 z-0 bg-[linear-gradient(to_right,rgba(3,19,93,0.045)_1px,transparent_1px),linear-gradient(to_bottom,rgba(3,19,93,0.045)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:linear-gradient(180deg,transparent,black_12%,black_88%,transparent)]"
   ></div>
 
-  <div class="container mx-auto px-4">
+  <div class="relative z-10 container mx-auto px-4">
     <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-[0.94fr_1.06fr] lg:gap-14">
       {/* Left: Editorial Multi-Photo Collage */}
       <div class="relative isolate mx-auto w-full max-w-[560px] sm:pt-10 sm:pr-8 sm:pb-10 lg:mx-0" data-reveal>
@@ -88,14 +87,46 @@ import GoldUnderline from '@/components/ui/GoldUnderline.astro';
           </div>
         </div>
 
-        {/* Floating circular verified emblem (tablet/desktop) */}
-        <div
+        {/* Floating scroll-rotating circular placement stamp (tablet/desktop) */}
+        <a
+          id="placement-stamp"
+          href="#courses-carousel"
           aria-label="100% placement support"
-          class="hidden size-22 flex-col items-center justify-center rounded-full border-2 border-(--brand-red)/25 bg-white text-center shadow-[0_14px_32px_rgba(3,19,93,0.14)] ring-4 ring-white/70 sm:absolute sm:top-[58%] sm:right-6 sm:z-30 sm:flex"
+          class="group hidden size-28 items-center justify-center rounded-full bg-white/95 text-(--brand-deep)! shadow-[0_14px_34px_rgba(3,19,93,0.16)] backdrop-blur-sm transition-shadow duration-300 hover:shadow-[0_18px_40px_rgba(3,19,93,0.22)] sm:absolute sm:top-[56%] sm:right-4 sm:z-30 sm:flex lg:size-[122px]"
         >
-          <span class="font-display text-[1.12rem] font-bold leading-none text-(--brand-deep)">100%</span>
-          <span class="mt-1 text-[.6rem] font-extrabold uppercase tracking-[.08em] text-(--brand-red)">Placement</span>
-        </div>
+          <svg
+            viewBox="0 0 120 120"
+            class="placement-stamp-ring absolute inset-0 h-full w-full will-change-transform"
+            aria-hidden="true"
+          >
+            <defs>
+              <path
+                id="placement-ring-path"
+                d="M 60,60 m -43,0 a 43,43 0 1,1 86,0 a 43,43 0 1,1 -86,0"
+              />
+            </defs>
+            <text
+              fill="#03135D"
+              class="font-display text-[10.4px] font-bold uppercase tracking-[0.06em]"
+            >
+              <textPath
+                href="#placement-ring-path"
+                startOffset="0%"
+                textLength="258"
+                lengthAdjust="spacing"
+              >
+                100% PLACEMENT SUPPORT &#x2022;
+              </textPath>
+            </text>
+          </svg>
+
+          <span
+            aria-hidden="true"
+            class="grid size-13 place-items-center rounded-full border border-[#C6A15B]/45 text-(--brand-deep) transition-transform duration-300 group-hover:translate-y-0.5 lg:size-14"
+          >
+            <ArrowDown size={17} strokeWidth={1.8} />
+          </span>
+        </a>
       </div>
 
       {/* Right: Content side (unchanged) */}
@@ -118,11 +149,42 @@ import GoldUnderline from '@/components/ui/GoldUnderline.astro';
               after:transition-transform after:duration-300 after:ease-out hover:after:scale-x-100 focus-visible:after:scale-x-100"
           >
             <span>Explore Our Courses</span>
-            <ArrowRight size={17} className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+            <ArrowUpRight size={16} className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
           </a>
-          <LoopArrow class="hidden w-14 -scale-x-100 -rotate-12 text-(--brand-deep)/35 lg:block" />
         </div>
       </div>
     </div>
   </div>
 </section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { onPage } from '@/scripts/pageLifecycle';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  onPage('#placement-stamp', () => {
+    const ring = document.querySelector<SVGElement>('#placement-stamp .placement-stamp-ring');
+    const section = document.getElementById('about-runax');
+    if (!ring || !section) return;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const ctx = gsap.context(() => {
+      gsap.to(ring, {
+        rotation: 360,
+        transformOrigin: '50% 50%',
+        ease: 'none',
+        scrollTrigger: {
+          trigger: section,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: true,
+        },
+      });
+    });
+
+    return () => ctx.revert();
+  });
+</script>

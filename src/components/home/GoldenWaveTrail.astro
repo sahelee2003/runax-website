@@ -1,0 +1,345 @@
+---
+/* Clean architectural golden journey line drawn on scroll behind page content.
+ * Route:
+ *   1. Starts on the right side of Introduction (#about-runax)
+ *   2. Crosses diagonally behind Highlights stats strip
+ *   3. Travels cleanly down the left side of Courses (#courses-carousel)
+ *   4. Sweeps above Institutions (#our-institutes) blue background, behind its 2 cards
+ *   5. Passes monotonically behind Infrastructure & Global Associates (never loops back)
+ * Desktop-only (lg+), z-[1] behind z-10 content, pointer-events-none, reduced-motion safe.
+ */
+---
+
+<div
+  id="golden-wave-layer"
+  aria-hidden="true"
+  class="pointer-events-none absolute inset-0 z-[1] hidden overflow-hidden lg:block"
+>
+  <svg id="golden-wave-svg" class="h-full w-full overflow-visible" fill="none">
+    <defs>
+      <linearGradient
+        id="gw-grad"
+        x1="0"
+        y1="0"
+        x2="0"
+        y2="1000"
+        gradientUnits="userSpaceOnUse"
+      >
+        <stop offset="0%" stop-color="#D4A237" stop-opacity="0.35" />
+        <stop offset="12%" stop-color="#C99220" stop-opacity="0.9" />
+        <stop offset="50%" stop-color="#F0C65B" stop-opacity="0.95" />
+        <stop offset="88%" stop-color="#C99220" stop-opacity="0.9" />
+        <stop offset="100%" stop-color="#F0C65B" stop-opacity="0.55" />
+      </linearGradient>
+    </defs>
+
+    {/* Subtle dotted guide trace */}
+    <path
+      id="gw-guide"
+      stroke="rgba(212,162,55,0.2)"
+      stroke-width="1"
+      stroke-dasharray="4 9"
+      stroke-linecap="round"
+      fill="none"
+    />
+
+    {/* Soft gold halo behind active stroke */}
+    <path
+      id="gw-glow"
+      stroke="#F0C65B"
+      stroke-opacity="0.22"
+      stroke-width="6"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      fill="none"
+    />
+
+    {/* Clean thin golden journey line */}
+    <path
+      id="gw-line"
+      stroke="url(#gw-grad)"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      fill="none"
+    />
+
+    {/* Subtle glowing traveling tip */}
+    <g id="gw-tip" transform="translate(-100 -100)" opacity="0">
+      <circle r="10" fill="#F0C65B" fill-opacity="0.2" class="gw-tip-halo" />
+      <rect
+        x="-4"
+        y="-4"
+        width="8"
+        height="8"
+        rx="1"
+        transform="rotate(45)"
+        fill="#F0C65B"
+        stroke="#b9831a"
+        stroke-width="0.7"
+      />
+    </g>
+  </svg>
+</div>
+
+<style is:global>
+  @keyframes gw-tip-breathe {
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 0.24;
+    }
+    50% {
+      transform: scale(1.6);
+      opacity: 0.08;
+    }
+  }
+
+  #golden-wave-svg .gw-tip-halo {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: gw-tip-breathe 2.1s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #golden-wave-svg .gw-tip-halo {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  import { onPage } from "@/scripts/pageLifecycle";
+
+  onPage("#golden-wave-layer", () => {
+    const svg = document.querySelector<SVGSVGElement>("#golden-wave-svg");
+    const main = document.querySelector<HTMLElement>("#main-content");
+    const guide = document.querySelector<SVGPathElement>("#gw-guide");
+    const glow = document.querySelector<SVGPathElement>("#gw-glow");
+    const line = document.querySelector<SVGPathElement>("#gw-line");
+    const tip = document.querySelector<SVGGElement>("#gw-tip");
+    const grad = document.querySelector<SVGLinearGradientElement>("#gw-grad");
+
+    if (!svg || !main || !guide || !glow || !line || !tip || !grad) return;
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    const desktopMq = window.matchMedia("(min-width: 1024px)");
+
+    let totalLen = 0;
+    let currentLen = 0;
+    let targetLen = 0;
+    let startY = 0;
+    let endY = 1;
+    let rafId = 0;
+    let resizeRaf = 0;
+
+    // Gentle, restrained Catmull-Rom spline (low tension = sleek clean curves, not wavy loops)
+    function gentleCurve(
+      points: { x: number; y: number }[],
+      tension = 0.28,
+    ): string {
+      if (points.length < 2) return "";
+      let d = `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
+      for (let i = 0; i < points.length - 1; i++) {
+        const p0 = points[Math.max(0, i - 1)];
+        const p1 = points[i];
+        const p2 = points[i + 1];
+        const p3 = points[Math.min(points.length - 1, i + 2)];
+
+        const cp1x = p1.x + (p2.x - p0.x) * tension * 0.5;
+        const cp1y = p1.y + (p2.y - p0.y) * tension * 0.5;
+        const cp2x = p2.x - (p3.x - p1.x) * tension * 0.5;
+        const cp2y = p2.y - (p3.y - p1.y) * tension * 0.5;
+
+        d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+      }
+      return d;
+    }
+
+    function buildPath() {
+      if (!desktopMq.matches) return;
+
+      const mainRect = main!.getBoundingClientRect();
+      const W = mainRect.width;
+      const H = main!.scrollHeight;
+      if (W < 900 || H < 600) return;
+
+      svg!.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      grad!.setAttribute("y2", String(H));
+
+      const container = main!.querySelector<HTMLElement>(".container");
+      const cRect = container?.getBoundingClientRect();
+      const leftX = cRect ? Math.max(22, cRect.left - mainRect.left - 18) : 30;
+      const rightX = cRect
+        ? Math.min(W - 22, cRect.right - mainRect.left + 18)
+        : W - 30;
+
+      const box = (el: Element | null) => {
+        if (!el) return null;
+        const r = el.getBoundingClientRect();
+        return {
+          top: r.top - mainRect.top,
+          bottom: r.bottom - mainRect.top,
+          h: r.height,
+        };
+      };
+
+      const intro = box(document.getElementById("about-runax"));
+      const stats = box(
+        document.querySelector('[aria-label="Key highlights"]'),
+      );
+      const courses = box(document.getElementById("courses-carousel"));
+      const institutes = box(document.getElementById("our-institutes"));
+      const media = box(document.getElementById("our-media"));
+      const infra = box(document.getElementById("our-infrastructure"));
+      const assoc = box(document.getElementById("our-associate"));
+
+      if (!intro || !courses || !institutes) return;
+
+      const pts: { x: number; y: number }[] = [];
+
+      // 1. Start on the right side of Introduction section
+      pts.push({ x: rightX, y: intro.top + 64 });
+      pts.push({ x: rightX, y: intro.bottom - 36 });
+
+      // 2. Cross diagonally behind the Stats section (right -> left)
+      if (stats) {
+        pts.push({ x: W * 0.56, y: stats.top + stats.h * 0.5 });
+      }
+
+      // 3. Glide cleanly down the left side of Courses section
+      pts.push({ x: leftX, y: courses.top + 54 });
+      pts.push({ x: leftX, y: courses.bottom - 48 });
+
+      // 4. Sweep above the Institutions dark-blue bg (behind its 2 glassmorphic cards)
+      pts.push({ x: W * 0.24, y: institutes.top + 62 });
+      pts.push({ x: W * 0.72, y: institutes.top + institutes.h * 0.52 });
+      pts.push({ x: rightX, y: institutes.bottom - 52 });
+
+      // 5. Monotonically cross remaining lower sections in actual DOM vertical order
+      //    (never loops back into any previous section)
+      const lower = [
+        { key: "media", b: media },
+        { key: "infra", b: infra },
+        { key: "assoc", b: assoc },
+      ]
+        .filter(
+          (x): x is { key: string; b: NonNullable<ReturnType<typeof box>> } =>
+            Boolean(x.b),
+        )
+        .sort((a, b) => a.b.top - b.b.top);
+
+      lower.forEach(({ key, b }) => {
+        if (key === "media") {
+          pts.push({ x: rightX, y: b.top + b.h * 0.5 });
+        } else if (key === "infra") {
+          pts.push({ x: leftX + 20, y: b.top + b.h * 0.48 });
+          pts.push({ x: W * 0.36, y: b.bottom - 36 });
+        } else if (key === "assoc") {
+          // Single smooth pass straight across Global Associates (no return)
+          pts.push({ x: W * 0.78, y: b.top + b.h * 0.58 });
+          pts.push({ x: rightX, y: b.bottom - 28 });
+        }
+      });
+
+      startY = pts[0].y;
+      endY = pts[pts.length - 1].y;
+
+      const d = gentleCurve(pts, 0.28);
+      guide!.setAttribute("d", d);
+      glow!.setAttribute("d", d);
+      line!.setAttribute("d", d);
+
+      totalLen = line!.getTotalLength();
+      glow!.style.strokeDasharray = `${totalLen}`;
+      line!.style.strokeDasharray = `${totalLen}`;
+
+      updateTarget();
+      if (reducedMotion) {
+        currentLen = totalLen;
+      } else if (currentLen === 0) {
+        currentLen = targetLen;
+      }
+      render(currentLen);
+    }
+
+    function updateTarget() {
+      if (!totalLen || !desktopMq.matches) return;
+      const mainTop = main!.getBoundingClientRect().top + window.scrollY;
+      const triggerY = window.scrollY + window.innerHeight * 0.68 - mainTop;
+      const ratio = Math.max(
+        0,
+        Math.min(1, (triggerY - startY) / Math.max(1, endY - startY)),
+      );
+      targetLen = reducedMotion ? totalLen : ratio * totalLen;
+    }
+
+    function render(len: number) {
+      if (!totalLen) return;
+      const clamped = Math.max(0, Math.min(totalLen, len));
+      const offset = totalLen - clamped;
+      line!.style.strokeDashoffset = `${offset}`;
+      glow!.style.strokeDashoffset = `${offset}`;
+
+      if (clamped > 8) {
+        const pt = line!.getPointAtLength(clamped);
+        tip!.setAttribute(
+          "transform",
+          `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`,
+        );
+        tip!.setAttribute("opacity", "1");
+      } else {
+        tip!.setAttribute("opacity", "0");
+      }
+    }
+
+    function tick() {
+      rafId = 0;
+      const diff = targetLen - currentLen;
+      if (Math.abs(diff) < 0.6) {
+        currentLen = targetLen;
+        render(currentLen);
+        return;
+      }
+      currentLen += diff * 0.14;
+      render(currentLen);
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function onScroll() {
+      updateTarget();
+      if (reducedMotion) {
+        render(totalLen);
+        return;
+      }
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    }
+
+    function scheduleBuild() {
+      if (resizeRaf) cancelAnimationFrame(resizeRaf);
+      resizeRaf = requestAnimationFrame(() => {
+        resizeRaf = 0;
+        buildPath();
+      });
+    }
+
+    buildPath();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", scheduleBuild);
+    window.addEventListener("load", scheduleBuild);
+
+    const ro = new ResizeObserver(scheduleBuild);
+    ro.observe(main);
+
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      if (resizeRaf) cancelAnimationFrame(resizeRaf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", scheduleBuild);
+      window.removeEventListener("load", scheduleBuild);
+      ro.disconnect();
+    };
+  });
+</script>

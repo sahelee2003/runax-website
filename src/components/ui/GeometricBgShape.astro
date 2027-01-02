@@ -1,0 +1,26 @@
+---
+interface Props {
+  side?: 'left' | 'right';
+  class?: string;
+}
+const { side = 'left', class: className } = Astro.props;
+---
+<svg
+  aria-hidden="true"
+  viewBox="0 0 360 640"
+  fill="none"
+  preserveAspectRatio="xMaxYMid slice"
+  class:list={[
+    'pointer-events-none absolute inset-y-0 -z-1 h-full w-[220px] opacity-55 sm:w-[290px] lg:w-[360px]',
+    side === 'left' ? 'left-0 -scale-x-100' : 'right-0',
+    className,
+  ]}
+>
+  <line x1="65" y1="0" x2="65" y2="640" stroke="#03135D" stroke-opacity="0.14" stroke-width="1.2" />
+  <line x1="138" y1="455" x2="138" y2="640" stroke="#03135D" stroke-opacity="0.14" stroke-width="1.2" />
+  <circle cx="305" cy="248" r="142" fill="#C7000A" fill-opacity="0.08" />
+  <circle cx="305" cy="410" r="145" stroke="#03135D" stroke-opacity="0.18" stroke-width="1.2" />
+  <path d="M160 410 A145 145 0 0 0 450 410 Z" fill="#03135D" fill-opacity="0.10" />
+  <line x1="258" y1="0" x2="258" y2="114" stroke="#03135D" stroke-opacity="0.18" stroke-width="1.2" />
+  <line x1="258" y1="114" x2="258" y2="410" stroke="#C7000A" stroke-opacity="0.26" stroke-width="1.2" />
+</svg>

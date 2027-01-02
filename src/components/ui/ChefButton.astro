@@ -1,6 +1,6 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
-import { ArrowRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 
 type Props = { compact?: boolean } & (
   | (HTMLAttributes<'a'> & { href: string })
@@ -10,17 +10,17 @@ const Tag = Astro.props.href === undefined ? 'button' : 'a';
 const { class: className, compact = false, ...props } = Astro.props;
 ---
 <Tag {...props} class:list={[
-  'group/btn inline-flex max-w-full items-center justify-center rounded-full bg-(--brand-red) font-semibold text-white! shadow-xs transition-colors duration-200 hover:bg-(--brand-red-deep)',
-  compact ? 'min-h-9 gap-1.5 px-3.5 text-[.8125rem]' : 'min-h-11 gap-2 px-5 py-2.5 text-[.9375rem]',
+  'group/btn inline-flex max-w-full items-center justify-center rounded-full bg-(--brand-red) font-bold text-white! shadow-xs transition-colors duration-200 hover:bg-(--brand-red-deep)',
+  compact ? 'min-h-10.5 gap-2 px-5 py-2 text-[.875rem]' : 'min-h-12 gap-2.5 px-7 py-3 text-[.95rem]',
   Tag === 'button' && 'cursor-pointer disabled:cursor-default disabled:opacity-60',
   className,
 ]}>
   <span><slot /></span>
   <span class="inline-flex shrink-0 items-center">
-    <ArrowRight
-      size={compact ? 15 : 16}
+    <ArrowUpRight
+      size={compact ? 16 : 18}
       aria-hidden="true"
-      className="transition-transform duration-200 group-hover/btn:translate-x-0.5"
+      className="transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
     />
   </span>
 </Tag>

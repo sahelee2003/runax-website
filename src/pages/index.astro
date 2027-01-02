@@ -8,7 +8,6 @@ import CoursesCarousel from '@/components/home/CoursesCarousel.astro';
 import Infrastructure from '@/components/home/Infrastructure.astro';
 import Highlights from '@/components/home/Highlights.astro';
 import Associates from '@/components/home/Associates.astro';
-import OurMedia from '@/components/home/OurMedia.astro';
 import AdmissionCTA from '@/components/home/AdmissionCTA.astro';
 import Awards from '@/components/home/Awards.astro';
 import LatestBlogs from '@/components/home/LatestBlogs.astro';
@@ -18,7 +17,7 @@ import PageMotion from '@/components/ui/PageMotion.astro';
 
 const metadata = metadataFor(Astro.url.pathname);
 ---
-<Layout {metadata}>
+<Layout {metadata} mainClass="relative isolate bg-white">
   <Hero />
   <Introduction />
   <Highlights />
@@ -27,7 +26,6 @@ const metadata = metadataFor(Astro.url.pathname);
   <Associates />
   <Infrastructure />
   <Awards />
-  <OurMedia/>
   <LatestBlogs />
   <FaqContact />
   <AdmissionCTA />

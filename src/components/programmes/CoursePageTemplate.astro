@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, CheckCircle2, GraduationCap } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, GraduationCap } from 'lucide-react';
 import { markedEyebrow } from '@/components/ui/typography';
 import type { CourseFamily } from '@/data/programmes/courses';
 import { metadataFor } from '@/data/seo';
@@ -9,6 +9,7 @@ import ChefButton from '@/components/ui/ChefButton.astro';
 import AdmissionCTA from '@/components/home/AdmissionCTA.astro';
 import PageMotion from '@/components/ui/PageMotion.astro';
 import GoldUnderline from '@/components/ui/GoldUnderline.astro';
+import GeometricBgShape from '@/components/ui/GeometricBgShape.astro';
 
 interface Props {
   course: CourseFamily;
@@ -30,8 +31,9 @@ const metadata = metadataFor(Astro.url.pathname);
   />
 
   <!-- Overview -->
-  <section class="bg-white py-[clamp(3rem,5.5vw,5rem)]">
-    <div class="container mx-auto px-4">
+  <section class="relative isolate overflow-clip bg-[linear-gradient(135deg,rgba(3,19,93,0.07)_0%,rgba(255,255,255,0.95)_52%,rgba(199,0,10,0.07)_100%)] py-[clamp(3rem,5.5vw,5rem)]">
+    <GeometricBgShape side="left" />
+    <div class="relative z-10 container mx-auto px-4">
       <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-14">
         <div class="overflow-hidden rounded-3xl bg-(--surface) p-2 shadow-[0_20px_50px_rgba(30,22,102,0.1)]" data-reveal>
           <img
@@ -62,9 +64,9 @@ const metadata = metadataFor(Astro.url.pathname);
   </section>
 
   <!-- Qualification Cards -->
-  <section class="bg-(--surface) py-[clamp(3rem,5.5vw,5rem)] border-y border-(--line)">
+  <section class="bg-[linear-gradient(135deg,rgba(3,19,93,0.065)_0%,rgba(255,255,255,0.95)_50%,rgba(199,0,10,0.065)_100%)] py-[clamp(3rem,5.5vw,5rem)] border-y border-(--line)">
     <div class="container mx-auto px-4">
-      <div class="mx-auto mb-10 max-w-none bg-(--surface) text-center lg:sticky lg:top-[5.75rem] lg:z-0 lg:mb-6 lg:pt-2 lg:pb-5">
+      <div class="mx-auto mb-10 max-w-none bg-transparent text-center lg:sticky lg:top-[5.75rem] lg:z-0 lg:mb-6 lg:pt-2 lg:pb-5">
         <p class:list={[markedEyebrow, 'mb-2.5! text-[#b9831a]']}>Programs &amp; Eligibility</p>
         <h2 class="font-display text-[clamp(1.9rem,1.4rem+1.8vw,3rem)] font-semibold leading-[1.12] tracking-[-.035em] text-(--brand-deep)">
           <GoldUnderline class="text-[#C99220]">Explore</GoldUnderline> {course.cardTitle}
@@ -123,10 +125,10 @@ const metadata = metadataFor(Astro.url.pathname);
                 <ChefButton href="/admissions/apply-online/" data-apply-popup aria-haspopup="dialog" aria-controls="apply-dialog">Apply Now</ChefButton>
                 <a
                   href={`/${course.slug}/${q.id}/`}
-                  class="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-(--line) bg-(--surface) px-5 py-2.5 text-sm font-bold text-(--brand-deep)! transition-colors hover:border-(--brand-red) hover:text-(--brand-red)!"
+                  class="group/btn inline-flex min-h-10.5 items-center gap-2 rounded-full border border-(--line) bg-(--surface) px-5 py-2.5 text-sm font-bold text-(--brand-deep)! transition-colors hover:border-(--brand-red) hover:text-(--brand-red)!"
                 >
-                  View Details
-                  <ArrowRight size={15} aria-hidden="true" />
+                  <span>View Details</span>
+                  <ArrowUpRight size={16} className="transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" aria-hidden="true" />
                 </a>
               </div>
             </div>

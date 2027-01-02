@@ -60,6 +60,7 @@ const props = Astro.props;
           <time datetime={props.post.published}>{formatDate(props.post.published)}</time>
         </p>
       </PageBanner>
+      <div class="bg-[linear-gradient(135deg,rgba(3,19,93,0.05)_0%,rgba(255,255,255,0.96)_52%,rgba(201,146,32,0.07)_100%)]">
       <div class="container mx-auto px-4">
         <Image
           class="relative -mt-16 aspect-[2.2] h-auto w-full rounded-3xl bg-white object-cover shadow-xl min-[55rem]:aspect-[3.2]"
@@ -74,14 +75,16 @@ const props = Astro.props;
           <div class="min-w-0">
             <ArticleBody html={props.post.body} />
             <a
-              class="mt-8 inline-flex items-center gap-2.5 rounded-full border border-(--line) bg-(--surface) px-6 py-3 font-bold text-(--brand) transition hover:border-(--brand-red) hover:text-(--brand-red)!"
+              class="mt-8 inline-flex min-h-12 items-center gap-2.5 rounded-full bg-(--brand-red) px-7 py-3 text-[.95rem] font-bold text-white! shadow-xs transition-colors duration-200 hover:bg-(--brand-red-deep)"
               href="/blog/"
             >
-              <ArrowLeft size={18} aria-hidden="true" /> Back to all articles
+              <ArrowLeft size={18} aria-hidden="true" />
+              <span>Back to all articles</span>
             </a>
           </div>
           <RelatedPosts post={props.post} />
         </div>
+      </div>
       </div>
     </article>
   </BlogLayout>

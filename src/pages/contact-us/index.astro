@@ -25,7 +25,7 @@ const inputClass =
     ]}
   />
 
-  <section class="bg-(--surface) py-[clamp(3.5rem,6.5vw,5.75rem)]">
+  <section class="relative isolate overflow-clip bg-[linear-gradient(135deg,rgba(3,19,93,0.06)_0%,rgba(255,255,255,0.96)_52%,rgba(201,146,32,0.08)_100%)] py-[clamp(3.5rem,6.5vw,5.75rem)]">
     <div class="container mx-auto px-4">
       <div class="grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-14" data-reveal>
         <!-- Left side: Unboxed heading, paragraph, address, phone & email -->
@@ -135,7 +135,7 @@ const inputClass =
           </div>
 
           <div class="mt-6 grid gap-3">
-            <ChefButton type="submit" class="w-full bg-(--brand-deep)! py-3.5! hover:bg-(--brand-dark)!" disabled>Submit</ChefButton>
+            <ChefButton type="submit" class="w-full py-3.5!" disabled>Submit</ChefButton>
             <p class="w-full empty:hidden text-sm! font-bold text-(--brand)!" role="status"></p>
             <noscript>Enable JavaScript to check your details.</noscript>
           </div>
