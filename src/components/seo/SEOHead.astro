@@ -1,6 +1,6 @@
 ---
 import navFont from '@/assets/fonts/poppins-500.woff2?url';
-import latoRegular from '@/assets/fonts/lato-regular.woff2?url';
+import bodyFont from '@/assets/fonts/plus-jakarta-sans-latin.woff2?url';
 import { site } from '../../data/site';
 import type { PageMetadata } from '@/types/seo';
 import { robotsFor, socialTags } from '@/data/seo/social';
@@ -40,7 +40,7 @@ const organization = {
 <link rel="icon" href="/favicon-192.jpg" sizes="192x192" />
 <link rel="apple-touch-icon" href="/favicon-180.jpg" />
 <link rel="preload" href={navFont} as="font" type="font/woff2" crossorigin media="(min-width: 1081px)" />
-<link rel="preload" href={latoRegular} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
 {Object.entries(socialTags(metadata)).map(([key, content]) =>
   key.startsWith('twitter:') ? <meta name={key} content={content} /> : <meta property={key} content={content} />
 )}

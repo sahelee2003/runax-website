@@ -7,6 +7,7 @@ import PageBanner from '@/components/ui/PageBanner.astro';
 import ChefButton from '@/components/ui/ChefButton.astro';
 import PageMotion from '@/components/ui/PageMotion.astro';
 import { markedEyebrow } from '@/components/ui/typography';
+import GoldUnderline from '@/components/ui/GoldUnderline.astro';
 
 const metadata = metadataFor(Astro.url.pathname);
 const inputClass =
@@ -30,12 +31,11 @@ const inputClass =
         <!-- Left side: Unboxed heading, paragraph, address, phone & email -->
         <div class="lg:pt-4">
           <div class="section-heading">
-            <p class:list={[markedEyebrow, 'mb-3! text-(--brand-red)']}>Reach Us Directly</p>
+            <p class:list={[markedEyebrow, 'mb-3! text-[#b9831a]']}>Reach Us Directly</p>
             <h2 class="max-w-none font-display text-[clamp(1.9rem,1.4rem+1.8vw,3rem)] font-semibold leading-[1.12] tracking-[-.035em] text-(--brand-deep)">
-              GET IN TOUCH
-              <span class="block text-(--body-text)/60 xl:whitespace-nowrap">for admissions &amp; campus enquiries</span>
+              Get In <GoldUnderline class="text-[#C99220]">Touch</GoldUnderline>
             </h2>
-            <p class="mt-4! max-w-[58ch] text-[17px] leading-[1.75] text-(--body-text)">
+            <p class="mt-4! max-w-[58ch] text-[16px] leading-normal text-(--body-text)">
               Have a question about courses, eligibility, admissions, or campus visits? Reach out directly or schedule a meeting with our admissions team.
             </p>
           </div>
@@ -50,7 +50,7 @@ const inputClass =
               <div>
                 <h3 class="font-display text-xs font-extrabold uppercase tracking-[.12em] text-(--brand-deep)">Address</h3>
                 <p class="mt-1.5! font-bold text-(--ink)">{site.campusName}</p>
-                <p class="mt-0.5! text-[17px] leading-relaxed text-(--body-text)">{site.address}</p>
+                <p class="mt-0.5! text-[16px] leading-normal text-(--body-text)">{site.address}</p>
               </div>
             </div>
 
@@ -88,7 +88,7 @@ const inputClass =
 
         <!-- Right side: Vertically spacious form (no visible labels or field icons) -->
         <form
-          class="rounded-3xl border border-(--line) bg-white p-7 shadow-[0_18px_50px_rgba(3,19,93,0.07)] sm:p-8 lg:p-8"
+          class="rounded-3xl bg-white p-7 shadow-[0_18px_50px_rgba(3,19,93,0.07)] sm:p-8 lg:p-8"
           method="dialog"
           id="contact-page-form"
           aria-labelledby="contact-page-form-title"

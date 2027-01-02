@@ -2,50 +2,113 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { courseFamilies } from '@/data/programmes/courses';
 import { markedEyebrow } from '@/components/ui/typography';
-import ChefButton from '@/components/ui/ChefButton.astro';
+import GoldUnderline from '@/components/ui/GoldUnderline.astro';
+
+const shortDescriptions: Record<string, string> = {
+  'hotel-management-course-kolkata': 'Front office, housekeeping, and food service training for hotel careers.',
+  'hospitality-management-course-kolkata': 'Guest relations, service operations, and modern hospitality management.',
+  'hospital-management-course-kolkata': 'Healthcare administration, hospital operations, and patient-care management.',
+  'culinary-management-course-kolkata': 'Professional cooking, kitchen operations, and practical culinary skills.',
+  'aviation-management-course-kolkata': 'Airport operations, guest service, and aviation management training.',
+  'bba-course-in-kolkata': 'Business fundamentals, management strategy, and leadership development.',
+  'bca-course-in-kolkata': 'Software applications, programming skills, and modern IT foundations.',
+};
+
+const shortProgramLabels: Record<string, string> = {
+  'bachelor-in-hotel-management': 'Bachelor',
+  'masters-mba-in-hotel-management': 'Masters / MBA',
+  'diploma-in-hotel-management': 'Diploma',
+  'bachelor-in-hospitality-management': 'Bachelor',
+  'masters-mba-in-hospitality-management': 'Masters / MBA',
+  'diploma-in-hospitality-management': 'Diploma',
+  'bachelor-in-hospital-management': 'Bachelor',
+  'masters-mba-in-hospital-management': 'Masters / MBA',
+  'diploma-in-hospital-management': 'Diploma',
+  'bachelor-in-culinary-management': 'Bachelor',
+  'masters-mba-in-culinary-management': 'Masters / MBA',
+  'diploma-in-culinary-management': 'Diploma',
+  'bba-in-aviation-management': 'BBA',
+  'diploma-in-aviation-management': 'Diploma',
+  'mba-in-aviation-management': 'MBA',
+  'bachelor-in-business-administration': 'BBA Degree',
+  'bachelor-in-computer-applications': 'BCA Degree',
+};
+
+function programLabel(q: { id: string; level: string; title: string }) {
+  return shortProgramLabels[q.id] ?? q.level.replace(/\s+in$/i, '').trim();
+}
 ---
-<section class="bg-(--surface) py-[clamp(3.2rem,6vw,5.5rem)]" id="courses-carousel">
+<section class="relative isolate overflow-x-clip bg-[#f7f8fc] py-[clamp(3.2rem,6vw,5.5rem)]" id="courses-carousel">
+  {/* Vertical mid-century architectural geometric texture (theme blue & red, low opacity) */}
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 1440 900"
+    fill="none"
+    preserveAspectRatio="xMidYMid slice"
+    class="pointer-events-none absolute inset-0 -z-2 h-full w-full"
+  >
+    {/* Tall vertical top-right hanging arch */}
+    <rect x="1150" y="-80" width="210" height="440" rx="105" fill="#03135D" fill-opacity="0.05" />
+    {/* Tall vertical bottom-left rising arch */}
+    <rect x="65" y="540" width="210" height="440" rx="105" fill="#C7000A" fill-opacity="0.05" />
+    {/* Small floating accent circles */}
+    <circle cx="145" cy="445" r="46" fill="#03135D" fill-opacity="0.055" />
+    <circle cx="1305" cy="430" r="48" fill="#C7000A" fill-opacity="0.055" />
+  </svg>
+
   <div class="container mx-auto px-4">
-    <!-- Header row -->
+    {/* Header row */}
     <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end" data-reveal>
       <div>
-        <p class:list={[markedEyebrow, 'mb-3! text-(--brand-red)']}>Academic Programs</p>
+        <p class:list={[markedEyebrow, 'mb-3! text-[#b9831a]']}>Academic Programs</p>
         <h2 class="font-display text-[clamp(1.9rem,1.4rem+1.8vw,3rem)] font-semibold leading-[1.12] tracking-[-.035em] text-(--brand-deep)">
-          Our Courses
-          <span class="block text-(--body-text)/60">built for career readiness</span>
+          Explore Our <GoldUnderline class="text-[#C99220]">Courses</GoldUnderline>
         </h2>
       </div>
+      <a
+        href="/courses/"
+        class="group/all inline-flex w-fit items-center gap-2 border-b-2 border-(--brand-red)/35 pb-1 text-sm font-bold text-(--brand) transition-colors hover:text-(--brand-red)!
+          after:absolute after:-bottom-[2px] after:left-0 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:bg-(--brand-red)
+          after:transition-transform after:duration-300 after:ease-out hover:after:scale-x-100 relative"
+      >
+        <span>View All Courses</span>
+        <ArrowRight size={16} className="transition-transform duration-300 group-hover/all:translate-x-1" aria-hidden="true" />
+      </a>
     </div>
 
-    <!-- 4-Card Carousel with Blurred Overlay Arrows -->
+    {/* 4-Card Carousel with Floating Circular Arrows */}
     <div class="relative mt-10">
       <button
         type="button"
         data-courses-prev
         aria-label="Previous courses"
-        class="absolute top-[175px] left-2 z-20 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-white/35 bg-(--brand-deep)/65 text-white shadow-lg backdrop-blur-md transition-colors hover:bg-(--brand-red) sm:left-3"
+        class="absolute top-[155px] left-1 z-20 grid size-10 -translate-y-1/2 place-items-center rounded-full border border-white/40 bg-(--brand-deep)/70 text-white shadow-lg backdrop-blur-md transition-all hover:scale-105 hover:bg-(--brand-red) xl:-left-5 xl:top-[44%] xl:size-11 xl:border-(--line) xl:bg-white xl:text-(--brand-deep) xl:shadow-[0_10px_28px_rgba(3,19,93,0.14)] xl:hover:border-(--brand-red) xl:hover:bg-(--brand-red) xl:hover:text-white"
       >
-        <ArrowLeft size={19} aria-hidden="true" />
+        <ArrowLeft size={18} aria-hidden="true" />
       </button>
 
       <button
         type="button"
         data-courses-next
         aria-label="Next courses"
-        class="absolute top-[175px] right-2 z-20 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-white/35 bg-(--brand-deep)/65 text-white shadow-lg backdrop-blur-md transition-colors hover:bg-(--brand-red) sm:right-3"
+        class="absolute top-[155px] right-1 z-20 grid size-10 -translate-y-1/2 place-items-center rounded-full border border-white/40 bg-(--brand-deep)/70 text-white shadow-lg backdrop-blur-md transition-all hover:scale-105 hover:bg-(--brand-red) xl:-right-5 xl:top-[44%] xl:size-11 xl:border-(--line) xl:bg-white xl:text-(--brand-deep) xl:shadow-[0_10px_28px_rgba(3,19,93,0.14)] xl:hover:border-(--brand-red) xl:hover:bg-(--brand-red) xl:hover:text-white"
       >
-        <ArrowRight size={19} aria-hidden="true" />
+        <ArrowRight size={18} aria-hidden="true" />
       </button>
 
       <div
         data-courses-track
-        class="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        class="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         role="region"
         aria-label="Our courses carousel"
       >
         {courseFamilies.map((course) => (
-          <article class="group flex w-[86%] shrink-0 snap-start flex-col overflow-hidden rounded-[22px] border border-(--line) bg-white shadow-[0_10px_28px_rgba(3,19,93,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-(--brand)/30 hover:shadow-[0_18px_40px_rgba(3,19,93,0.12)] sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-3*1.25rem)/4)]">
-            <a href={course.path} class="block h-[350px] min-h-[350px] w-full overflow-hidden bg-(--surface-alt)">
+          <article class="group flex w-[86%] shrink-0 snap-start flex-col rounded-[22px] bg-white p-2.5 shadow-[0_10px_30px_rgba(3,19,93,0.06)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_48px_rgba(3,19,93,0.13)] sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-3*1.25rem)/4)]">
+            {/* Inset Framed Image */}
+            <a
+              href={course.path}
+              class="relative block h-[270px] w-full overflow-hidden rounded-[16px] bg-(--surface-alt) sm:h-[260px] lg:h-[250px]"
+            >
               <img
                 src={course.cardImage.src}
                 width={course.cardImage.width}
@@ -56,25 +119,47 @@ import ChefButton from '@/components/ui/ChefButton.astro';
               />
             </a>
 
-            <div class="relative z-10 -mt-7 flex flex-1 flex-col rounded-t-[22px] bg-white p-6">
-              <h3 class="font-display text-[1.28rem] font-semibold leading-snug text-(--brand-deep) transition-colors group-hover:text-(--brand-red)">
+            {/* Card Body */}
+            <div class="flex flex-1 flex-col px-2.5 pt-4 pb-2">
+              <h3 class="font-display text-[26px] font-semibold leading-[1.2] tracking-[-0.02em] text-(--brand-deep) transition-colors group-hover:text-(--brand-red)">
                 <a href={course.path}>{course.cardTitle}</a>
               </h3>
-              <p class="mt-3! line-clamp-2 text-[17px] leading-[1.68] text-(--body-text)">
-                {course.cardSummary}
+
+              <p class="mt-2! text-[16px] leading-normal text-(--body-text)">
+                {shortDescriptions[course.slug] ?? course.cardSummary}
               </p>
 
-              <div class="mt-auto pt-5">
-                <div class="flex flex-wrap items-center justify-between gap-2.5 border-t border-(--line) pt-4 sm:gap-4">
-                  <ChefButton compact href="/admissions/apply-online/" data-apply-popup aria-haspopup="dialog" aria-controls="apply-dialog">Apply Now</ChefButton>
+              {/* Short Inline Program Links with Dividers */}
+              <nav
+                aria-label={`${course.cardTitle} programs`}
+                class="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1.5"
+              >
+                {course.qualifications.map((q, qi) => (
+                  <>
+                    {qi > 0 && (
+                      <span aria-hidden="true" class="h-3.5 w-px shrink-0 bg-(--brand-deep)/22"></span>
+                    )}
+                    <a
+                      href={`/${course.slug}/${q.id}/`}
+                      class="text-[.86rem] font-semibold leading-snug text-(--brand-deep) transition-colors hover:text-(--brand-red)! hover:underline underline-offset-4"
+                    >
+                      {programLabel(q)}
+                    </a>
+                  </>
+                ))}
+              </nav>
+
+              {/* Divider + CTA Row */}
+              <div class="mt-auto pt-4">
+                <div class="border-t border-(--line) pt-4">
                   <a
                     href={course.path}
-                    class="group/link relative inline-flex items-center gap-1.5 border-b-2 border-(--brand-red)/35 pb-1 text-[.84rem] font-bold text-(--brand) transition-colors hover:text-(--brand-red)!
+                    class="group/link relative inline-flex items-center gap-2 border-b-2 border-(--brand-red)/35 pb-1 text-[1rem] font-bold text-(--brand-deep) transition-colors hover:text-(--brand-red)!
                       after:absolute after:-bottom-[2px] after:left-0 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:bg-(--brand-red)
                       after:transition-transform after:duration-300 after:ease-out hover:after:scale-x-100 focus-visible:after:scale-x-100"
                   >
-                    <span>View Details</span>
-                    <ArrowRight size={15} className="transition-transform duration-300 group-hover/link:translate-x-1" aria-hidden="true" />
+                    <span>Know More</span>
+                    <ArrowRight size={18} className="transition-transform duration-300 group-hover/link:translate-x-1" aria-hidden="true" />
                   </a>
                 </div>
               </div>

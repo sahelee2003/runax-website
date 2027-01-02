@@ -10,9 +10,9 @@
 @custom-variant floating-nav (body:has(> .site-header[data-floating]) &);
 
 @theme inline {
-    --font-display: Poppins, Lato, sans-serif;
+    --font-display: 'Poppins', Arial, sans-serif;
     --font-heading: var(--font-display);
-    --font-sans: 'Lato', Arial, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', 'Lato', Arial, sans-serif;
     --color-ring: var(--ring);
     --color-input: var(--input);
     --color-border: var(--border);
@@ -61,11 +61,12 @@
 @layer base {
   * { @apply border-border outline-ring/50; }
   html { @apply font-sans scroll-smooth scroll-pt-[110px]; }
-  body { @apply bg-background font-sans text-(--ink) text-[17px] leading-[1.65] antialiased overflow-x-clip; }
+  body { @apply bg-background font-sans text-(--ink) text-[16px] leading-normal antialiased overflow-x-clip; }
   [hidden]:not([hidden="until-found"]) { display: none !important; }
   img { @apply block h-auto max-w-full; }
   h1, h2, h3, p, blockquote { @apply m-0; }
-  h1, h2, h3 { @apply leading-[1.15]; }
+  h1, h2, h3, h4, h5, h6 { @apply font-display leading-[1.15]; }
+  p { @apply font-sans text-[16px] leading-normal; }
 }
 
 button { @apply cursor-pointer font-[inherit]; }
@@ -74,8 +75,11 @@ a { @apply text-inherit no-underline; }
 ::selection { @apply bg-(--brand-red) text-white; }
 main h3 { @apply font-display; }
 main h2 { @apply font-display font-semibold text-(--brand-deep); }
-main :where(.section-heading, .about-page, .article-body) h2 {
+main :where(.about-page, .article-body) h2 {
   @apply text-[clamp(1.7rem,1.35rem+1.35vw,2.55rem)] leading-[1.14] tracking-[-.035em] text-balance;
+}
+main .section-heading h2 {
+  @apply text-[clamp(1.9rem,1.4rem+1.8vw,3rem)] leading-[1.12] tracking-[-.035em] text-balance;
 }
 
 .about-page h2 { @apply mb-5; }

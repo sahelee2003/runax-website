@@ -8,6 +8,7 @@ import PageBanner from '@/components/ui/PageBanner.astro';
 import ChefButton from '@/components/ui/ChefButton.astro';
 import AdmissionCTA from '@/components/home/AdmissionCTA.astro';
 import PageMotion from '@/components/ui/PageMotion.astro';
+import GoldUnderline from '@/components/ui/GoldUnderline.astro';
 
 interface Props {
   course: CourseFamily;
@@ -32,7 +33,7 @@ const metadata = metadataFor(Astro.url.pathname);
   <section class="bg-white py-[clamp(3rem,5.5vw,5rem)]">
     <div class="container mx-auto px-4">
       <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-14">
-        <div class="overflow-hidden rounded-3xl border border-(--line) bg-(--surface) p-2 shadow-[0_20px_50px_rgba(30,22,102,0.1)]" data-reveal>
+        <div class="overflow-hidden rounded-3xl bg-(--surface) p-2 shadow-[0_20px_50px_rgba(30,22,102,0.1)]" data-reveal>
           <img
             src={course.introImage.src}
             width={course.introImage.width}
@@ -42,15 +43,14 @@ const metadata = metadataFor(Astro.url.pathname);
           />
         </div>
         <div data-reveal>
-          <p class:list={[markedEyebrow, 'mb-3! gap-1.5 text-(--brand-red)']}>
+          <p class:list={[markedEyebrow, 'mb-3! gap-1.5 text-[#b9831a]']}>
             <GraduationCap size={14} aria-hidden="true" />
             Program Overview
           </p>
           <h2 class="font-display text-[clamp(1.9rem,1.4rem+1.8vw,3rem)] font-semibold leading-[1.12] tracking-[-.035em] text-(--brand-deep)">
-            {course.heading}
-            <span class="block text-(--body-text)/60">built for real-world careers</span>
+            {course.cardTitle} <GoldUnderline class="text-[#C99220]">Overview</GoldUnderline>
           </h2>
-          <div class="mt-5 space-y-4 text-[17px] leading-[1.78] text-(--body-text)">
+          <div class="mt-5 space-y-4 text-[16px] leading-normal text-(--body-text)">
             {course.introParagraphs.map((p) => <p>{p}</p>)}
           </div>
           <div class="mt-7">
@@ -65,10 +65,9 @@ const metadata = metadataFor(Astro.url.pathname);
   <section class="bg-(--surface) py-[clamp(3rem,5.5vw,5rem)] border-y border-(--line)">
     <div class="container mx-auto px-4">
       <div class="mx-auto mb-10 max-w-none bg-(--surface) text-center lg:sticky lg:top-[5.75rem] lg:z-0 lg:mb-6 lg:pt-2 lg:pb-5">
-        <p class:list={[markedEyebrow, 'mb-2.5! text-(--brand-red)']}>Programs &amp; Eligibility</p>
+        <p class:list={[markedEyebrow, 'mb-2.5! text-[#b9831a]']}>Programs &amp; Eligibility</p>
         <h2 class="font-display text-[clamp(1.9rem,1.4rem+1.8vw,3rem)] font-semibold leading-[1.12] tracking-[-.035em] text-(--brand-deep)">
-          <span class="block lg:whitespace-nowrap">Available {course.cardTitle} Options</span>
-          <span class="block text-(--body-text)/60 lg:whitespace-nowrap">choose your academic pathway</span>
+          <GoldUnderline class="text-[#C99220]">Explore</GoldUnderline> {course.cardTitle}
         </h2>
       </div>
 
@@ -78,7 +77,7 @@ const metadata = metadataFor(Astro.url.pathname);
             id={q.id}
             style={`top: ${17 + idx * 1}rem; z-index: ${10 + idx};`}
             class:list={[
-              'scroll-mt-68 grid grid-cols-1 items-center gap-6 overflow-hidden rounded-3xl border border-(--line) bg-white p-4 shadow-[0_18px_48px_rgba(3,19,93,0.1)] sm:gap-8 sm:p-7 lg:sticky lg:gap-10',
+              'scroll-mt-68 grid grid-cols-1 items-center gap-6 overflow-hidden rounded-3xl bg-white p-4 shadow-[0_18px_48px_rgba(3,19,93,0.1)] sm:gap-8 sm:p-7 lg:sticky lg:gap-10',
               idx % 2 === 1 ? 'lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]' : 'lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]',
             ]}
           >
@@ -90,7 +89,7 @@ const metadata = metadataFor(Astro.url.pathname);
                   height={q.image.height}
                   alt={q.imageAlt}
                   loading="lazy"
-                  class="aspect-[4/3] w-full object-cover transition-transform duration-500 hover:scale-105"
+                  class="aspect-[4/3] w-full object-cover"
                 />
               </a>
             </div>
@@ -99,9 +98,9 @@ const metadata = metadataFor(Astro.url.pathname);
               <h3 class="mt-1! font-display text-[clamp(1.45rem,2.4vw,1.95rem)] font-semibold text-(--brand-deep)">
                 <a href={`/${course.slug}/${q.id}/`} class="transition-colors hover:text-(--brand-red)!">{q.title}</a>
               </h3>
-              <p class="mt-4! text-[17px] leading-[1.78] text-(--body-text)">{q.description}</p>
+              <p class="mt-4! text-[16px] leading-normal text-(--body-text)">{q.description}</p>
 
-              <div class="mt-5 rounded-2xl border border-(--line) bg-(--surface) p-5">
+              <div class="mt-5 rounded-2xl bg-(--surface) p-5">
                 <h4 class="mb-2! font-display text-sm font-bold uppercase tracking-[.08em] text-(--brand-deep)">Eligibility</h4>
                 {Array.isArray(q.eligibility) ? (
                   <ul class="space-y-1.5 text-[.94rem] text-(--ink)">

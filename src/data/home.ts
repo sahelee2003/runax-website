@@ -73,17 +73,17 @@ export const heroSlides = [
     image: banner1,
     alt: 'Runax Institute campus banner — Dare to Dream, Strive to Achieve',
     headline: 'Dare to Dream, Strive to Achieve — Your Potential, Our Priority',
-    shortLines: ['Dare to Dream, Strive to', 'Achieve - Your Potential,', 'Our Priority'],
-    description:
-      'Build a career in Hotel, Hospitality, Hospital, and Culinary Management at Runax Institute, Newtown, Kolkata. Experience hands-on campus training designed to turn your ambition into real-world industry readiness.',
+    shortLines: ['Dare to Dream, Strive to', 'Achieve – Your Potential,', 'Our Priority'],
+    accentPhrase: 'Our Priority',
+    tagline: 'World-class education in hospitality, hotel management, hospital management, and culinary arts.',
   },
   {
     image: banner2,
     alt: 'Runax Institute campus banner — Boundless Learning, Infinite Possibilities',
     headline: 'Boundless Learning, Infinite Possibilities — Your Journey Starts Here',
-    shortLines: ['Boundless Learning,', 'Infinite Possibilities -', 'Your Journey Starts Here'],
-    description:
-      'Explore dynamic undergraduate, postgraduate, and diploma programmes under one roof at our Newtown, Kolkata campus. Learn beyond textbooks with practical exposure, modern labs, and dedicated mentorship.',
+    shortLines: ['Boundless Learning,', 'Infinite Possibilities –', 'Your Journey Starts Here'],
+    accentPhrase: 'Starts Here',
+    tagline: 'Industry-focused undergraduate, postgraduate, and diploma programmes at our Newtown, Kolkata campus.',
   },
 ];
 

@@ -4,8 +4,8 @@ const { html } = Astro.props;
 ---
 <div class="article-body max-w-[76ch] text-[clamp(1.05rem,1.3vw,1.22rem)] leading-[1.78] text-(--body-text)
   [&>*+*]:mt-5! [&>*+:is(h2,h3,h4)]:mt-8! [&>*+h2]:mt-10!
-  [&>:is(h2,h3,h4)+:is(p,ul,ol,table)]:mt-3! [&_p]:text-[17px] [&_h2]:leading-[1.25]!
-  [&_:is(h3,h4)]:font-[Poppins,Lato,sans-serif]
+  [&>:is(h2,h3,h4)+:is(p,ul,ol,table)]:mt-3! [&_p]:font-sans [&_p]:text-[16px] [&_p]:leading-normal [&_h2]:leading-[1.25]!
+  [&_:is(h3,h4)]:font-display
   [&_:is(h3,h4)]:font-semibold [&_:is(h3,h4)]:tracking-tight [&_:is(h3,h4)]:leading-[1.35]
   [&_:is(h3,h4)]:text-(--brand-deep) [&_:is(h3,h4)]:normal-case [&_h3]:text-[1.32em] [&_h4]:text-[1.1em]
   [&_ul]:list-disc [&_ol]:list-decimal [&_:is(ol,ul)]:pl-6 [&_li]:my-[0.45em]

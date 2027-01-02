@@ -1,40 +1,88 @@
 ---
-import { ArrowLeft, ArrowRight, Maximize2 } from 'lucide-react';
-import { infrastructure } from '@/data/home';
-import { markedEyebrow } from '@/components/ui/typography';
+import { ArrowLeft, ArrowRight, Maximize2 } from "lucide-react";
+import { infrastructure } from "@/data/home";
+import { markedEyebrow } from "@/components/ui/typography";
+import GoldUnderline from "@/components/ui/GoldUnderline.astro";
 ---
-<section class="pt-[clamp(2rem,3.5vw,3rem)] pb-[clamp(3.2rem,6vw,5.5rem)]" id="our-infrastructure">
-  <div class="container mx-auto px-4">
-    <!-- Top split header -->
-    <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end lg:gap-12" data-reveal>
-      <div>
-        <p class:list={[markedEyebrow, 'mb-3! text-(--brand-red)']}>World-Class Campus</p>
-        <h2 class="font-display text-[clamp(1.9rem,1.4rem+1.8vw,3rem)] font-semibold leading-[1.12] tracking-[-.035em] text-(--brand-deep)">
-          {infrastructure.heading}
-          <span class="block text-(--body-text)/60">built for hands-on training</span>
-        </h2>
-      </div>
 
-      <div class="max-w-[42ch] lg:pb-1">
-        <!-- <p class="text-[.96rem] leading-[1.68] text-(--body-text)">
-          {infrastructure.description}
-        </p> -->
-        <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-bold">
-          <a
-            href="/gallery/"
-            class="group relative inline-flex items-center gap-2 border-b-2 border-(--brand-red)/35 pb-1 font-bold text-(--brand) transition-colors hover:text-(--brand-red)!
-              after:absolute after:-bottom-[2px] after:left-0 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:bg-(--brand-red)
-              after:transition-transform after:duration-300 after:ease-out hover:after:scale-x-100 focus-visible:after:scale-x-100"
-          >
-            <span>View Gallery</span>
-            <ArrowRight size={17} className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
-          </a>
-          <!-- <a href="/admissions/apply-online/" class="inline-flex items-center gap-1 text-(--brand-red)! transition-colors hover:text-(--brand-deep)!">
-            <span>Apply Online</span>
-            <ChevronRight size={15} aria-hidden="true" />
-          </a> -->
-        </div>
-      </div>
+<section
+  class="relative isolate overflow-clip border-b border-(--line)/70 bg-[linear-gradient(120deg,#edf1fb_0%,#f8f9fd_52%,#fbf2f3_100%)] pt-[clamp(3rem,5vw,4.5rem)] pb-[clamp(3.2rem,6vw,5.5rem)]"
+  id="our-infrastructure"
+>
+  {/* Architectural geometric shape texture on the left side (theme blue & red, low opacity) */}
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 360 640"
+    fill="none"
+    preserveAspectRatio="xMaxYMid slice"
+    class="pointer-events-none absolute inset-y-0 left-0 -z-1 h-full w-[220px] -scale-x-100 opacity-55 sm:w-[290px] lg:w-[360px]"
+  >
+    {/* Full-height hairline */}
+    <line
+      x1="65"
+      y1="0"
+      x2="65"
+      y2="640"
+      stroke="#03135D"
+      stroke-opacity="0.14"
+      stroke-width="1.2"
+    />
+    {/* Lower short hairline */}
+    <line
+      x1="138"
+      y1="455"
+      x2="138"
+      y2="640"
+      stroke="#03135D"
+      stroke-opacity="0.14"
+      stroke-width="1.2"
+    />
+    {/* Upper soft red circle */}
+    <circle cx="305" cy="248" r="142" fill="#C7000A" fill-opacity="0.08" />
+    {/* Lower outlined circle + exact dark-blue bottom semicircle */}
+    <circle
+      cx="305"
+      cy="410"
+      r="145"
+      stroke="#03135D"
+      stroke-opacity="0.18"
+      stroke-width="1.2"
+    />
+    <path
+      d="M160 410 A145 145 0 0 0 450 410 Z"
+      fill="#03135D"
+      fill-opacity="0.10"
+    />
+    {/* Vertical line passing through top into upper circle and semicircle edge */}
+    <line
+      x1="258"
+      y1="0"
+      x2="258"
+      y2="114"
+      stroke="#03135D"
+      stroke-opacity="0.18"
+      stroke-width="1.2"
+    />
+    <line
+      x1="258"
+      y1="114"
+      x2="258"
+      y2="410"
+      stroke="#C7000A"
+      stroke-opacity="0.26"
+      stroke-width="1.2"
+    />
+  </svg>
+
+  <div class="relative z-10 container mx-auto px-4">
+    <!-- Centered eyebrow & heading -->
+    <div class="mx-auto max-w-3xl text-center" data-reveal>
+      <p class:list={[markedEyebrow, "mb-3! justify-center text-[#b9831a]"]}>
+        World-Class Campus
+      </p>
+      <h2 class="font-display text-[clamp(1.9rem,1.4rem+1.8vw,3rem)] font-semibold leading-[1.12] tracking-[-.035em] text-(--brand-deep)">
+        Our Campus <GoldUnderline class="text-[#C99220]">Infrastructure</GoldUnderline>
+      </h2>
     </div>
 
     <!-- Notched portrait cards: horizontal snap carousel on mobile, grid on md+ -->
@@ -80,7 +128,10 @@ import { markedEyebrow } from '@/components/ui/typography';
               class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
             <!-- Solid dark-blue tint overlay (no gradient) -->
-            <div aria-hidden="true" class="absolute inset-0 bg-(--brand-deep)/45 transition-colors duration-300 group-hover:bg-(--brand-deep)/30"></div>
+            <div
+              aria-hidden="true"
+              class="absolute inset-0 bg-(--brand-deep)/45 transition-colors duration-300 group-hover:bg-(--brand-deep)/30"
+            ></div>
 
             <!-- Label bottom-left -->
             <h3 class="absolute bottom-3.5 left-3.5 right-14 z-10 font-display text-[.92rem] font-semibold leading-snug text-white xl:bottom-4 xl:left-4 xl:text-[.9rem]">
@@ -105,29 +156,32 @@ import { markedEyebrow } from '@/components/ui/typography';
 </section>
 
 <script>
-  import { onPage } from '@/scripts/pageLifecycle';
+  import { onPage } from "@/scripts/pageLifecycle";
 
-  onPage('#our-infrastructure', () => {
-    const track = document.querySelector<HTMLElement>('[data-infra-track]');
-    const prev = document.querySelector<HTMLButtonElement>('[data-infra-prev]');
-    const next = document.querySelector<HTMLButtonElement>('[data-infra-next]');
+  onPage("#our-infrastructure", () => {
+    const track = document.querySelector<HTMLElement>("[data-infra-track]");
+    const prev = document.querySelector<HTMLButtonElement>("[data-infra-prev]");
+    const next = document.querySelector<HTMLButtonElement>("[data-infra-next]");
     if (!track || !prev || !next) return;
 
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const behavior: ScrollBehavior = reduced ? 'auto' : 'smooth';
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    const behavior: ScrollBehavior = reduced ? "auto" : "smooth";
 
     function step() {
-      const card = track!.querySelector<HTMLElement>('a');
+      const card = track!.querySelector<HTMLElement>("a");
       if (!card) return 260;
-      const gap = parseFloat(getComputedStyle(track!).columnGap || '16');
+      const gap = parseFloat(getComputedStyle(track!).columnGap || "16");
       return card.getBoundingClientRect().width + gap;
     }
 
-    prev.addEventListener('click', () => {
-      if (track.scrollLeft <= 4) track.scrollTo({ left: track.scrollWidth, behavior });
+    prev.addEventListener("click", () => {
+      if (track.scrollLeft <= 4)
+        track.scrollTo({ left: track.scrollWidth, behavior });
       else track.scrollBy({ left: -step(), behavior });
     });
-    next.addEventListener('click', () => {
+    next.addEventListener("click", () => {
       const max = Math.max(0, track.scrollWidth - track.clientWidth);
       if (track.scrollLeft >= max - 4) track.scrollTo({ left: 0, behavior });
       else track.scrollBy({ left: step(), behavior });

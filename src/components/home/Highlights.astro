@@ -1,41 +1,40 @@
 ---
+import { Building2, Globe, GraduationCap, Handshake, Landmark } from 'lucide-react';
 import { highlights } from '@/data/home';
+
+const highlightIcons = [Handshake, Landmark, GraduationCap, Building2, Globe];
 ---
 <section
   aria-label="Key highlights"
-  class=" py-3 sm:py-4"
+  class="py-3 sm:py-4"
   data-reveal
 >
   <div class="container mx-auto px-4">
-    <div class="rounded-3xl border border-white/12 bg-(--brand-deep) px-4 py-4 text-white shadow-[0_12px_32px_rgba(18,13,66,0.14)] sm:px-8 sm:py-6 lg:rounded-3xl lg:px-10 lg:py-11">
+    <div class="rounded-3xl bg-(--brand-deep) px-4 py-4 text-white shadow-[0_12px_32px_rgba(18,13,66,0.14)] sm:px-8 sm:py-6 lg:rounded-3xl lg:px-10 lg:py-11">
       <div class="grid grid-cols-2 gap-0 lg:grid-cols-5 lg:items-center lg:divide-x lg:divide-white/18">
-        {highlights.map((item, i) => (
-          <div
-            class:list={[
-              'group flex items-center gap-2.5 border-white/18 sm:gap-3.5 lg:justify-center lg:px-4 lg:py-0 xl:px-5',
-              i < 4 && 'max-lg:border-b',
-              i % 2 === 0 && i < 4 && 'max-lg:border-r max-lg:pr-3',
-              i % 2 === 1 && i < 4 && 'max-lg:pl-3',
-              i < 2 && 'max-lg:pb-3.5',
-              i >= 2 && i < 4 && 'max-lg:py-3.5',
-              i === 4 && 'max-lg:col-span-2 max-lg:justify-center max-lg:pt-3.5',
-            ]}
-          >
-            <span class="grid size-10 shrink-0 place-items-center rounded-full border border-white/20 bg-white/12 p-2 shadow-sm transition-all duration-300 group-hover:scale-105 group-hover:border-(--brand-red)/75 group-hover:bg-white/18 sm:size-12 sm:p-2.5">
-              <img
-                src={item.icon.src}
-                width={item.icon.width}
-                height={item.icon.height}
-                alt=""
-                loading="lazy"
-                class="h-full w-full object-contain"
-              />
-            </span>
-            <p class="font-display text-[.85rem] font-medium leading-snug text-white sm:text-[.98rem] lg:text-[.92rem] xl:text-[.98rem]">
-              {item.label}
-            </p>
-          </div>
-        ))}
+        {highlights.map((item, i) => {
+          const Icon = highlightIcons[i] ?? Handshake;
+          return (
+            <div
+              class:list={[
+                'group flex items-center gap-2.5 border-white/18 sm:gap-3.5 lg:justify-center lg:px-4 lg:py-0 xl:px-5',
+                i < 4 && 'max-lg:border-b',
+                i % 2 === 0 && i < 4 && 'max-lg:border-r max-lg:pr-3',
+                i % 2 === 1 && i < 4 && 'max-lg:pl-3',
+                i < 2 && 'max-lg:pb-3.5',
+                i >= 2 && i < 4 && 'max-lg:py-3.5',
+                i === 4 && 'max-lg:col-span-2 max-lg:justify-center max-lg:pt-3.5',
+              ]}
+            >
+              <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-white/10 text-[#ff6b72] transition-all duration-300 group-hover:scale-105 group-hover:bg-white/16 sm:size-11">
+                <Icon size={21} strokeWidth={1.9} aria-hidden="true" />
+              </span>
+              <p class="font-display text-[.85rem] font-medium leading-snug text-white sm:text-[.98rem] lg:text-[.92rem] xl:text-[.98rem]">
+                {item.label}
+              </p>
+            </div>
+          );
+        })}
       </div>
     </div>
   </div>

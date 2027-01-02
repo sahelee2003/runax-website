@@ -1,101 +1,52 @@
 ---
 import { ArrowRight } from 'lucide-react';
+import awardPhoto from '@/assets/gallery/awards-accolades/accolade-1.jpeg';
 import { awards } from '@/data/home';
-import { markedEyebrow } from '@/components/ui/typography';
-
-// 9-column staggered mosaic matching the reference layout (13 real award certificates, no empty boxes)
-const items = awards.items;
-const columns: { cards: typeof items; offset: string; mobileShow?: boolean; tabletShow?: boolean }[] = [
-  { cards: [items[3]], offset: 'lg:pt-10', mobileShow: true },
-  { cards: [items[2], items[1], items[8]], offset: 'lg:pt-4', tabletShow: true },
-  { cards: [items[4]], offset: 'lg:pt-12', mobileShow: true, tabletShow: true },
-  { cards: [items[5]], offset: 'lg:pt-2', tabletShow: true },
-  { cards: [items[6]], offset: 'lg:pt-8', mobileShow: true, tabletShow: true },
-  { cards: [items[7]], offset: 'lg:pt-2', tabletShow: true },
-  { cards: [items[0]], offset: 'lg:pt-10', mobileShow: true },
-  { cards: [items[9], items[10]], offset: 'lg:pt-4', mobileShow: true },
-  { cards: [items[11], items[12]], offset: 'lg:pt-10', mobileShow: true },
-];
+import GoldUnderline from '@/components/ui/GoldUnderline.astro';
 ---
-<section class="relative overflow-clip bg-white py-[clamp(3.2rem,6vw,5.5rem)]" id="our-awards">
-  <!-- Subtle vertical guide lines matching the reference collage -->
-  <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 hidden h-full lg:grid lg:grid-cols-9 lg:gap-3 lg:px-4">
-    {columns.map(() => <div class="h-full border-x border-(--line)/35"></div>)}
-  </div>
-
-  <div class="relative z-10 container mx-auto flex flex-col px-4" data-reveal>
-    <!-- Mobile horizontal carousel (all 13 real awards) -->
+<section class="bg-white py-[clamp(3.2rem,5.5vw,5rem)]" id="our-awards">
+  <div class="container mx-auto px-4">
+    {/* Split honour card: navy panel left, full-bleed award photo right */}
     <div
-      data-auto-carousel
-      class="order-2 -mx-4 flex snap-x snap-mandatory items-center gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:hidden"
+      class="relative isolate grid grid-cols-1 overflow-hidden rounded-[22px] bg-[#03135D] shadow-[0_24px_60px_rgba(3,19,93,0.18)] lg:grid-cols-[1.06fr_0.94fr]"
+      data-reveal
     >
-      {items.map((item) => (
-        <div
-          class="relative block h-52 w-[62%] shrink-0 snap-start overflow-hidden rounded-lg bg-(--surface) shadow-[0_6px_18px_rgba(3,19,93,0.12)] sm:w-[40%]"
-        >
-          <img
-            src={item.image.src}
-            width={item.image.width}
-            height={item.image.height}
-            alt={item.label}
-            loading="lazy"
-            class="h-full w-full object-cover"
-          />
-        </div>
-      ))}
-    </div>
+      {/* Left: Deep navy content panel */}
+      <div class="relative flex flex-col items-start justify-center bg-[linear-gradient(135deg,#041a5c_0%,#03135D_62%,#0a236e_100%)] p-8 text-left text-white sm:p-11 lg:px-14 lg:py-14">
+        <div class="relative z-10 flex flex-col items-start">
+          <p class="eyebrow mb-3! inline-flex items-center border-l-[3px] border-[#F0C65B] py-0.5 pl-3 text-xs leading-[1.3] font-extrabold tracking-[.12em] text-[#F0C65B] uppercase">
+            Recognition &amp; Honours
+          </p>
 
-    <!-- Tablet & Desktop Staggered Awards Wall -->
-    <div
-      class="order-2 hidden items-start gap-3 md:grid md:grid-cols-5 lg:order-1 lg:grid-cols-9 lg:gap-3"
-    >
-      {columns.map((col) => (
-        <div
-          class:list={[
-            'flex flex-col gap-2.5 sm:gap-3',
-            col.offset,
-            !col.mobileShow && 'hidden',
-            col.tabletShow && 'md:flex',
-            'lg:flex',
-          ]}
-        >
-          {col.cards.filter(Boolean).map((item) => (
-            <div
-              class="relative block overflow-hidden rounded-lg shadow-[0_6px_18px_rgba(3,19,93,0.12)]"
-            >
-              <img
-                src={item.image.src}
-                width={item.image.width}
-                height={item.image.height}
-                alt={item.label}
-                loading="lazy"
-                class="block h-auto w-full"
-              />
-            </div>
-          ))}
-        </div>
-      ))}
-    </div>
+          <h2 class="font-display text-[clamp(1.9rem,1.4rem+1.8vw,3rem)] font-semibold leading-[1.12] tracking-[-.035em] text-white!">
+            Our Prestigious <GoldUnderline class="text-[#F0C65B]">Awards</GoldUnderline>
+          </h2>
 
-    <!-- Editorial Content: top on mobile/tablet, nestled under the arch on desktop -->
-    <div class="order-1 mx-auto mb-8 max-w-md text-center lg:order-2 lg:mb-0 lg:-mt-36 lg:pb-4 xl:-mt-56 xl:max-w-xl">
-      <p class:list={[markedEyebrow, 'mb-3! justify-center text-(--brand-red)']}>
-        Recognition &amp; Honours
-      </p>
-      <h2 class="font-display text-[clamp(1.9rem,1.4rem+1.8vw,3rem)] font-semibold leading-[1.12] tracking-[-.035em] text-(--brand-deep)">
-        {awards.heading}
-        <span class="block text-(--body-text)/60">across hospitality &amp; education</span>
-      </h2>
-      <p class="mx-auto mt-4! max-w-[44ch] text-[17px] leading-[1.68] text-(--body-text)">
-        {awards.description}
-      </p>
-      <a
-        href="/gallery/"
-        class="mt-6 inline-flex items-center gap-2 rounded-full bg-(--brand-deep) px-6 py-3 text-sm font-semibold text-white! transition-colors hover:bg-(--brand-red)"
-      >
-        <span>View All Awards</span>
-        <ArrowRight size={15} aria-hidden="true" />
-      </a>
+          <p class="mt-4! max-w-[44ch] text-[16px] leading-normal text-white/85">
+            {awards.description}
+          </p>
+
+          <a
+            href="/gallery/#awards-accolades"
+            class="mt-7 inline-flex min-h-12 items-center gap-2.5 rounded-full bg-[#D4A237] px-7 py-3.5 text-[.92rem] font-bold text-[#020d42]! shadow-[0_12px_28px_rgba(212,162,55,0.3)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#F0C65B]"
+          >
+            <span>View All Awards</span>
+            <ArrowRight size={17} aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+
+      {/* Right: Full-bleed first award photo */}
+      <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#020d42] sm:aspect-[16/10] lg:aspect-auto lg:min-h-[430px]">
+        <img
+          src={awardPhoto.src}
+          width={awardPhoto.width}
+          height={awardPhoto.height}
+          alt="Runax Institute receiving the Hospitality Management Award 2024 — Best Infrastructure Hotel & Hospitality Management Institute in West Bengal"
+          loading="lazy"
+          class="h-full w-full object-cover object-[40%_22%]"
+        />
+      </div>
     </div>
   </div>
 </section>

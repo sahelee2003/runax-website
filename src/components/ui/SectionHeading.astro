@@ -1,21 +1,22 @@
 ---
 import { markedEyebrow } from '@/components/ui/typography';
+import GoldUnderline from '@/components/ui/GoldUnderline.astro';
 interface Props {
   inverse?: boolean;
   eyebrow?: string;
   title: string;
-  muted?: string;
+  highlight?: string;
   description?: string;
   center?: boolean;
 }
-const { inverse, eyebrow, title, muted, description, center = false } = Astro.props;
+const { inverse, eyebrow, title, highlight, description, center = false } = Astro.props;
 ---
 <div class:list={['section-heading', center && 'mx-auto max-w-3xl text-center']}>
   {eyebrow && (
     <p class:list={[
       markedEyebrow,
       'mb-3!',
-      inverse ? 'text-[#ff8a8f]' : 'text-(--brand-red)',
+      inverse ? 'text-[#F0C65B]' : 'text-[#b9831a]',
     ]}>{eyebrow}</p>
   )}
   <h2 class:list={[
@@ -24,17 +25,14 @@ const { inverse, eyebrow, title, muted, description, center = false } = Astro.pr
     inverse ? 'text-white!' : 'text-(--brand-deep)',
   ]}>
     {title}
-    {muted && (
-      <span class:list={[
-        'block',
-        inverse ? 'text-white/55' : 'text-(--body-text)/60',
-      ]}>{muted}</span>
+    {highlight && (
+      <> <GoldUnderline class={inverse ? 'text-[#F0C65B]' : 'text-[#C99220]'}>{highlight}</GoldUnderline></>
     )}
     <slot />
   </h2>
   {description && (
     <p class:list={[
-      'mt-4! text-[17px] leading-[1.75]',
+      'mt-4! text-[16px] leading-normal',
       center && 'mx-auto max-w-[64ch]',
       inverse ? 'text-white/80' : 'text-(--body-text)',
     ]}>{description}</p>

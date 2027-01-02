@@ -12,6 +12,7 @@ import OurMedia from '@/components/home/OurMedia.astro';
 import AdmissionCTA from '@/components/home/AdmissionCTA.astro';
 import Awards from '@/components/home/Awards.astro';
 import LatestBlogs from '@/components/home/LatestBlogs.astro';
+import FaqContact from '@/components/home/FaqContact.astro';
 import MediaViewer from '@/components/ui/MediaViewer.astro';
 import PageMotion from '@/components/ui/PageMotion.astro';
 
@@ -23,11 +24,12 @@ const metadata = metadataFor(Astro.url.pathname);
   <Highlights />
   <CoursesCarousel />
   <Institutes />
-  <Infrastructure />
   <Associates />
+  <Infrastructure />
   <Awards />
   <OurMedia/>
   <LatestBlogs />
+  <FaqContact />
   <AdmissionCTA />
   <MediaViewer label="Runax Institute gallery viewer" />
   <PageMotion />

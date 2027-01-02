@@ -1,5 +1,5 @@
 ---
-import { Mail, Phone } from 'lucide-react';
+import { CreditCard, Mail, Phone } from 'lucide-react';
 import logo from '../../assets/brand/runax-logo.webp';
 import { site, pageUrl } from '../../data/site';
 import { socialLinks } from '../../data/footer';
@@ -13,18 +13,35 @@ const socialIcons: Record<string, string> = {
   Instagram: '<path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/>',
 };
 ---
-<div transition:persist="utility-bar" transition:animate="none" id="site-utility-bar" class="relative z-41 border-b border-(--line)/70 bg-white text-[.72rem] text-(--brand-deep) shadow-[0_2px_10px_rgba(18,13,66,0.08)] sm:text-[.78rem]">
-  <div class="container mx-auto flex min-h-[40px] flex-wrap items-center justify-between gap-x-3 gap-y-1 px-3 py-1.5 sm:min-h-[42px] sm:gap-x-5 sm:px-4">
-    <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
-      <a href={`mailto:${site.email}`} class="inline-flex items-center gap-1.5 font-medium text-(--body-text)! hover:text-(--brand-deep)! hover:underline! max-sm:hidden">
-        <Mail size={13} className="text-(--brand-red)" aria-hidden="true" />
+<div
+  transition:persist="utility-bar"
+  transition:animate="none"
+  id="site-utility-bar"
+  class="relative z-41 border-b border-(--line)/65 bg-white text-[.72rem] text-(--brand-deep) sm:text-[.79rem]"
+>
+  <div class="container mx-auto flex min-h-[40px] flex-wrap items-center justify-between gap-x-3 gap-y-1 px-3 py-1.5 sm:min-h-[44px] sm:gap-x-4 sm:px-5">
+    <div class="flex flex-wrap items-center gap-x-3 gap-y-1 sm:gap-x-4">
+      <a
+        href={`mailto:${site.email}`}
+        class="inline-flex items-center gap-1.5 font-medium text-(--brand-deep)! transition-colors hover:text-[#b9831a]! max-sm:hidden"
+      >
+        <Mail size={14} className="shrink-0 text-[#C99220]" aria-hidden="true" />
         <span>{site.email}</span>
       </a>
-      <a href={site.phoneHref} class="inline-flex items-center gap-1.5 font-bold text-(--brand-deep)! hover:text-(--brand-red)! hover:underline!">
-        <Phone size={13} className="text-(--brand-red)" aria-hidden="true" />
-        <span>{site.phone}</span>
+
+      <span aria-hidden="true" class="hidden h-3.5 w-px bg-(--line) sm:inline-block"></span>
+
+      <a
+        href={site.phoneHref}
+        class="inline-flex items-center gap-1.5 font-semibold text-(--brand-deep)! transition-colors hover:text-[#b9831a]!"
+      >
+        <Phone size={14} className="shrink-0 text-[#C99220]" aria-hidden="true" />
+        <span>{site.phone.replace(/\s+/g, '')}</span>
       </a>
-      <div class="hidden md:flex items-center gap-2 border-l border-(--line) pl-4">
+
+      <span aria-hidden="true" class="hidden h-3.5 w-px bg-(--line) md:inline-block"></span>
+
+      <div class="hidden items-center gap-1.5 md:flex">
         {socialLinks.map(([label, url]) => (
           <a
             href={url}
@@ -32,60 +49,86 @@ const socialIcons: Record<string, string> = {
             rel="noopener noreferrer"
             aria-label={label}
             title={label}
-            class="inline-flex size-7 items-center justify-center rounded-md text-(--brand-deep)! transition-colors hover:bg-(--brand-red-soft) hover:text-(--brand-red)!"
+            class="inline-flex size-7 items-center justify-center rounded-full text-(--brand-deep)! transition-colors hover:bg-[#C99220]/12 hover:text-[#b9831a]!"
           >
-            <svg class="size-[17px]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" set:html={socialIcons[label] ?? ''} />
+            <svg class="size-[15px]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" set:html={socialIcons[label] ?? ''} />
           </a>
         ))}
       </div>
     </div>
-    <div class="flex items-center gap-2 font-bold whitespace-nowrap sm:gap-3">
-      <a href={pageUrl('/admissions/apply-online/')} class="text-(--brand-red)! transition-colors hover:text-(--brand-deep)! hover:underline!">
+
+    <div class="flex items-center gap-2.5 whitespace-nowrap sm:gap-3.5">
+      <span aria-hidden="true" class="hidden h-3.5 w-px bg-(--line) sm:inline-block"></span>
+      <a
+        href={pageUrl('/admissions/apply-online/')}
+        class="font-bold text-(--brand-red)! transition-colors hover:text-(--brand-deep)! hover:underline!"
+      >
         Admission Open {site.intake}
       </a>
       <span aria-hidden="true" class="h-3.5 w-px bg-(--line)"></span>
-      <a href={pageUrl('/payment/')} class="text-(--brand-deep)! transition-colors hover:text-(--brand-red)! hover:underline!">
-        Quick Pay
+      <a
+        href={pageUrl('/payment/')}
+        class="inline-flex items-center gap-1.5 font-semibold text-(--brand-deep)! transition-colors hover:text-[#b9831a]!"
+      >
+        <CreditCard size={14} className="shrink-0 text-(--brand-deep)" aria-hidden="true" />
+        <span>Quick Pay</span>
       </a>
     </div>
   </div>
 </div>
 
-<header transition:persist="site-header" transition:animate="none" class="site-header group/header sticky top-0 z-40 border-b border-white/10 bg-(--brand)
-  [transition:background-color_240ms_ease,border-color_240ms_ease]
-  data-floating:top-2.5 data-floating:border-transparent data-floating:bg-transparent data-floating:pointer-events-none">
-  <div class="relative isolate container mx-auto px-5 max-[701px]:px-3.5 flex h-[78px] items-center justify-between gap-4 xl:gap-6 max-[1081px]:h-[72px] [&_astro-island]:contents
-    before:absolute before:inset-0 before:-z-1 before:pointer-events-none before:rounded-[20px] max-[701px]:before:rounded-[16px]
-    before:border before:border-transparent before:opacity-0 before:[transition:opacity_240ms_ease,box-shadow_240ms_ease]
-    group-data-floating/header:pointer-events-auto group-data-floating/header:w-[calc(100%-24px)] max-[701px]:group-data-floating/header:w-[calc(100%-16px)]
-    group-data-floating/header:before:opacity-100 group-data-floating/header:before:border-white/15 group-data-floating/header:before:bg-[#03135Df2]
-    group-data-floating/header:before:[box-shadow:0_14px_38px_rgba(18,13,66,0.34),0_2px_10px_rgba(18,13,66,0.18)]
-    supports-backdrop-filter:group-data-floating/header:before:backdrop-blur-xl">
-    <a class="shrink-0 flex max-w-[200px] items-center rounded-xl bg-white px-2.5 py-1.5 shadow-sm transition-transform duration-200 group-data-floating/header:scale-[0.94]" href="/" aria-label="Runax Institute home">
-      <img class="h-[44px] w-auto max-w-full object-contain max-[701px]:h-[36px]" src={logo.src} width={logo.width} height={logo.height} alt="Runax Institute" />
-    </a>
-    <noscript>
-      <style is:inline>.site-header astro-island { display: none !important; }</style>
-      <nav aria-label="Main navigation">
-        <details>
-          <summary class="cursor-pointer rounded-lg border border-white/25 bg-white/10 px-3 py-2 font-bold text-white">Menu</summary>
-          <div class="absolute inset-x-0 top-full max-h-[70svh] overflow-auto rounded-xl bg-white p-5 text-(--ink) shadow-xl [&_a]:block [&_a]:py-2.5 [&_summary]:cursor-pointer [&_summary]:py-2.5">
-            {navigation.map(item => item.groups ? (
-              <details>
-                <summary>{item.href ? <a class="inline!" href={item.href}>{item.label}</a> : item.label}</summary>
-                {item.groups.map(group => (
-                  <div class="pl-4">
-                    <p class="font-bold text-(--brand)">{group.label}</p>
-                    {group.links.map(link => <a href={link.href}>{link.label}</a>)}
-                  </div>
-                ))}
-              </details>
-            ) : <a href={item.href}>{item.label}</a>)}
-          </div>
-        </details>
-      </nav>
-    </noscript>
-    <SiteNavigation items={navigation} currentPath={Astro.url.pathname} client:load />
+<header
+  transition:persist="site-header"
+  transition:animate="none"
+  class="site-header group/header pointer-events-none sticky top-0 z-40 h-0 overflow-visible"
+>
+  <div class="container mx-auto px-3 pt-3 sm:px-4 sm:pt-3.5">
+    <div
+      class="pointer-events-auto relative isolate flex h-[72px] items-center justify-between gap-4 overflow-hidden rounded-full bg-white pl-5 pr-3 shadow-[0_12px_34px_rgba(3,19,93,0.16),0_2px_10px_rgba(3,19,93,0.06)] transition-shadow duration-200 max-[1081px]:h-[64px] max-[701px]:pl-4 max-[701px]:pr-3 xl:gap-6 xl:pl-6 xl:pr-3.5 [&_astro-island]:contents
+        group-data-floating/header:shadow-[0_16px_44px_rgba(3,19,93,0.22),0_4px_12px_rgba(3,19,93,0.08)]"
+    >
+      {/* Left: Logo + vertical hairline divider */}
+      <div class="flex shrink-0 items-center gap-5 xl:gap-7">
+        <a
+          class="flex max-w-[210px] items-center transition-transform duration-200 hover:scale-[1.01] max-[701px]:max-w-[165px]"
+          href="/"
+          aria-label="Runax Institute home"
+        >
+          <img
+            class="h-[46px] w-auto max-w-full object-contain max-[1081px]:h-[40px] max-[701px]:h-[34px]"
+            src={logo.src}
+            width={logo.width}
+            height={logo.height}
+            alt="Runax Institute"
+          />
+        </a>
+        <span aria-hidden="true" class="hidden h-8 w-px bg-(--line) min-[1081px]:block"></span>
+      </div>
+
+      <noscript>
+        <style is:inline>.site-header astro-island { display: none !important; }</style>
+        <nav aria-label="Main navigation">
+          <details>
+            <summary class="cursor-pointer rounded-full border border-(--brand)/20 bg-white px-4 py-2 text-sm font-bold text-(--brand-deep)">Menu</summary>
+            <div class="absolute inset-x-0 top-full mt-2 max-h-[70svh] overflow-auto rounded-2xl bg-white p-5 text-(--ink) shadow-xl [&_a]:block [&_a]:py-2.5 [&_summary]:cursor-pointer [&_summary]:py-2.5">
+              {navigation.map(item => item.groups ? (
+                <details>
+                  <summary>{item.href ? <a class="inline!" href={item.href}>{item.label}</a> : item.label}</summary>
+                  {item.groups.map(group => (
+                    <div class="pl-4">
+                      <p class="font-bold text-(--brand)">{group.label}</p>
+                      {group.links.map(link => <a href={link.href}>{link.label}</a>)}
+                    </div>
+                  ))}
+                </details>
+              ) : <a href={item.href}>{item.label}</a>)}
+            </div>
+          </details>
+        </nav>
+      </noscript>
+
+      <SiteNavigation items={navigation} currentPath={Astro.url.pathname} client:load />
+    </div>
   </div>
 </header>
 
@@ -97,7 +140,7 @@ const socialIcons: Record<string, string> = {
 
   if (utility && header) {
     function updateHeader() {
-      const floating = window.scrollY >= Math.max(0, utility!.offsetHeight - 8);
+      const floating = window.scrollY >= Math.max(0, utility!.offsetHeight - 6);
       header!.toggleAttribute('data-floating', floating);
     }
 

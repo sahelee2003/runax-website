@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { Menu } from "lucide-react";
+import { ArrowRight, Menu } from "lucide-react";
 import type { NavItem } from "../../data/navigation";
 import {
   NavigationMenu,
@@ -24,14 +24,14 @@ import {
   AccordionTrigger,
 } from "../ui/accordion";
 
-const navFont = "font-[Poppins,Lato,sans-serif]! font-medium";
-const menuButton = "flex min-h-11 items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[.875rem] font-semibold text-white! hover:bg-white/20";
-const groupTitle = "mx-2! mb-2! text-[.72rem] font-black uppercase tracking-[.1em] text-(--brand-red)";
+const navFont = "font-display! font-semibold";
+const menuButton = "flex min-h-10 items-center gap-2 rounded-full border border-(--brand-deep)/20 bg-white px-4 py-2 text-[.85rem] font-semibold text-(--brand-deep)! shadow-xs transition-colors hover:border-[#C99220] hover:text-(--brand-red)!";
+const groupTitle = "mx-2! mb-2! text-[.72rem] font-black uppercase tracking-[.1em] text-[#b9831a]";
 const groupLink = "block! min-h-10 rounded-lg! px-3 py-2 text-[.9rem] leading-[1.45] text-(--ink)! hover:bg-(--brand)! hover:text-white! focus-visible:bg-(--brand)! focus-visible:text-white! transition-colors";
-const navUnderline = "after:absolute after:inset-x-2.5 max-xl:after:inset-x-2 after:bottom-[3px] after:h-[2.5px] after:rounded-full after:bg-(--brand-red) after:origin-left after:scale-x-0 after:transition-transform after:duration-250 after:ease-out hover:after:scale-x-100 focus-visible:after:scale-x-100 data-popup-open:after:scale-x-100 data-open:after:scale-x-100";
-const desktopItem = `${navFont} relative whitespace-nowrap text-[.85rem] max-xl:text-[.8rem] uppercase tracking-[.03em] text-white/95! hover:text-white! bg-transparent! hover:bg-transparent! focus:bg-transparent! data-active:bg-transparent! data-popup-open:bg-transparent! data-open:bg-transparent! rounded-none transition-colors ${navUnderline}`;
+const navUnderline = "after:absolute after:inset-x-2.5 max-xl:after:inset-x-2 after:bottom-[3px] after:h-[2.5px] after:rounded-full after:bg-[#C99220] after:origin-left after:scale-x-0 after:transition-transform after:duration-250 after:ease-out hover:after:scale-x-100 focus-visible:after:scale-x-100 data-popup-open:after:scale-x-100 data-open:after:scale-x-100";
+const desktopItem = `${navFont} relative whitespace-nowrap text-[.86rem] max-xl:text-[.8rem] uppercase tracking-[.03em] text-(--brand-deep)! hover:text-(--brand-red)! bg-transparent! hover:bg-transparent! focus:bg-transparent! data-active:bg-transparent! data-popup-open:bg-transparent! data-open:bg-transparent! rounded-none transition-colors ${navUnderline}`;
 const itemSpacing = "min-h-10 px-2.5 max-xl:px-2";
-const activeItem = "text-white! after:scale-x-100!";
+const activeItem = "text-(--brand-deep)! after:scale-x-100!";
 const dropdown = "nav-dropdown max-h-[75svh] overflow-auto p-4";
 
 function subscribeToRoute(update: () => void) {
@@ -84,7 +84,7 @@ export default function SiteNavigation({
         }}
         aria-label="Main navigation"
       >
-        <NavigationMenuList className="gap-1">
+        <NavigationMenuList className="gap-1.5 xl:gap-2.5">
           {items.map((item) => {
             const isActive = item.href === currentPath;
             const hasActiveChild = item.groups?.some(group =>
@@ -99,11 +99,12 @@ export default function SiteNavigation({
                     active={isActive}
                     className={
                       isCta
-                        ? `${navFont} ml-1.5 min-h-10 whitespace-nowrap rounded-full bg-(--brand-red)! px-4.5 max-xl:px-3.5 text-[.82rem] max-xl:text-[.78rem] font-semibold uppercase tracking-[.04em] text-white! hover:bg-(--brand-red-deep)! transition-colors`
+                        ? `${navFont} relative z-10 ml-2 inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full bg-(--brand-red)! px-6 max-xl:px-4.5 text-[.82rem] max-xl:text-[.78rem] font-bold uppercase tracking-[.04em] text-white! shadow-[0_8px_20px_rgba(199,0,10,0.28)] hover:bg-(--brand-red-deep)! transition-colors`
                         : `main-nav-link ${desktopItem} ${itemSpacing} ${isActive ? activeItem : ""}`
                     }
                   >
-                    {item.label}
+                    <span>{item.label}</span>
+                    {isCta && <ArrowRight size={15} aria-hidden="true" />}
                   </NavigationMenuLink>
                 )}
                 {item.groups && (
@@ -133,19 +134,19 @@ export default function SiteNavigation({
                             clearCloseTimer();
                             setMenuValue(null);
                           }}
-                          className={`main-nav-link ${navFont} whitespace-nowrap min-h-10 rounded-l-lg rounded-r-none bg-transparent! pl-2.5 pr-0.5 max-xl:pl-2 text-[.85rem] max-xl:text-[.8rem] uppercase tracking-[.03em] text-white/95! hover:bg-transparent! hover:text-white! focus:bg-transparent! data-active:bg-transparent! transition-colors`}
+                          className={`main-nav-link ${navFont} whitespace-nowrap min-h-10 rounded-l-lg rounded-r-none bg-transparent! pl-2.5 pr-0.5 max-xl:pl-2 text-[.86rem] max-xl:text-[.8rem] uppercase tracking-[.03em] text-(--brand-deep)! hover:bg-transparent! hover:text-(--brand-red)! focus:bg-transparent! data-active:bg-transparent! transition-colors`}
                         >
                           {item.label}
                         </NavigationMenuLink>
                         <NavigationMenuTrigger
                           aria-label={`Toggle ${item.label} menu`}
-                          className={`${navFont} min-h-10 rounded-l-none rounded-r-lg bg-transparent! pl-0.5 pr-2 max-xl:pr-1.5 text-white/95! hover:bg-transparent! hover:text-white! data-popup-open:bg-transparent! data-popup-open:text-white! [&>svg]:ml-0`}
+                          className={`${navFont} min-h-10 rounded-l-none rounded-r-lg bg-transparent! pl-0.5 pr-2 max-xl:pr-1.5 text-(--brand-deep)! hover:bg-transparent! hover:text-(--brand-red)! data-popup-open:bg-transparent! data-popup-open:text-(--brand-red)! [&>svg]:ml-0`}
                           data-current={(isActive || hasActiveChild) || undefined}
                         />
                       </div>
                     ) : (
                       <NavigationMenuTrigger
-                        className={`${desktopItem} ${itemSpacing} ${isActive || hasActiveChild ? activeItem : ""} data-popup-open:text-white!`}
+                        className={`${desktopItem} ${itemSpacing} ${isActive || hasActiveChild ? activeItem : ""} data-popup-open:text-(--brand-red)!`}
                         data-current={(isActive || hasActiveChild) || undefined}
                       >
                         {item.label}

@@ -1,5 +1,5 @@
 ---
-import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Clock, GraduationCap, MapPin } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle2, Clock, GraduationCap, ShieldCheck } from 'lucide-react';
 import { courseFamilies, type CourseFamily, type Qualification } from '@/data/programmes/courses';
 import { metadataFor } from '@/data/seo';
 import { site } from '@/data/site';
@@ -8,7 +8,6 @@ import Layout from '@/layouts/Layout.astro';
 import PageBanner from '@/components/ui/PageBanner.astro';
 import ChefButton from '@/components/ui/ChefButton.astro';
 import PageMotion from '@/components/ui/PageMotion.astro';
-import { markedEyebrow } from '@/components/ui/typography';
 
 export function getStaticPaths() {
   return courseFamilies.flatMap((course) =>
@@ -51,10 +50,84 @@ const statedDuration = durationMatch
       .replace(/^4-year$/i, '4 Years')
       .replace(/^one-year$/i, '1 Year')
       .replace(/^1-year$/i, '1 Year')
-  : undefined;
+  : 'Enquire Now';
+
+const cleanLevel = program.level.replace(/\s+in$/i, '').trim();
+
+const eligibilityList = Array.isArray(program.eligibility) ? program.eligibility : [program.eligibility];
+const rawElig = eligibilityList.join(' ');
+const shortEligibility = /Mathematics|Computer Science/i.test(rawElig)
+  ? '10+2 w/ Math or CS (50%)'
+  : /graduation/i.test(rawElig)
+    ? 'Graduation (50% min)'
+    : /10 class/i.test(rawElig)
+      ? 'Class 10 (Any Stream)'
+      : /10\+2/i.test(rawElig)
+        ? '10+2 (50% min)'
+        : 'See Details';
+
+// Verified learning topics taken directly from each course family's descriptions in courses.ts
+const learningTopicsByCourse: Record<string, { title: string; desc: string }[]> = {
+  'hotel-management-course-kolkata': [
+    { title: 'Front Desk Operations', desc: 'Handle guest check-in, reservations, and daily reception workflows professionally.' },
+    { title: 'Housekeeping Management', desc: 'Maintain room standards, hygiene protocols, and efficient housekeeping schedules.' },
+    { title: 'Food & Beverage Service', desc: 'Master restaurant service styles, guest hospitality, and dining operations.' },
+    { title: 'Catering & Operations', desc: 'Plan and coordinate banquets, events, and large-scale catering services.' },
+    { title: 'Hospitality Marketing', desc: 'Learn promotion, customer outreach, and branding strategies for hotels.' },
+    { title: 'Finance & Maintenance', desc: 'Build foundational skills in hotel accounting, cost control, and upkeep.' },
+  ],
+  'hospitality-management-course-kolkata': [
+    { title: 'Accommodation Management', desc: 'Oversee guest lodging operations, room allocation, and quality standards.' },
+    { title: 'Food & Beverage Operations', desc: 'Coordinate dining services, kitchen workflows, and hospitality delivery.' },
+    { title: 'Facilities Management', desc: 'Manage building operations, guest comfort, and service infrastructure.' },
+    { title: 'Customer Service', desc: 'Handle real-world guest situations with professionalism and clear communication.' },
+    { title: 'Account Management', desc: 'Track service accounts, billing fundamentals, and client relationships.' },
+    { title: 'Travel & Tour Management', desc: 'Support travel planning, itineraries, and guest tourism experiences.' },
+  ],
+  'hospital-management-course-kolkata': [
+    { title: 'Healthcare Administration', desc: 'Coordinate hospital departments, staffing, and daily institutional workflows.' },
+    { title: 'Hospital Operations', desc: 'Manage patient flow, facility readiness, and smooth clinical support.' },
+    { title: 'Healthcare Finance', desc: 'Understand budgeting, billing cycles, and resource planning in healthcare.' },
+    { title: 'Policy & Ethics', desc: 'Apply healthcare regulations, patient privacy, and ethical standards.' },
+    { title: 'Practical Case Studies', desc: 'Analyse real hospital scenarios to sharpen operational decision-making.' },
+    { title: 'Immersive Simulations', desc: 'Practise coordinating healthcare environments through guided simulations.' },
+  ],
+  'culinary-management-course-kolkata': [
+    { title: 'Kitchen Management', desc: 'Organise stations, staff workflows, and daily commercial kitchen operations.' },
+    { title: 'Safety & Sanitization', desc: 'Follow food safety, hygiene, and kitchen sanitation best practices.' },
+    { title: 'Menu Planning', desc: 'Design balanced menus tailored to guest preferences and dining concepts.' },
+    { title: 'Foreign & Regional Cuisine', desc: 'Prepare authentic regional dishes alongside international culinary styles.' },
+    { title: 'Beverage Expertise', desc: 'Build practical knowledge of beverage pairing, preparation, and service.' },
+    { title: 'Commercial Kitchen Training', desc: 'Gain hands-on cooking experience inside a real commercial kitchen setup.' },
+  ],
+  'aviation-management-course-kolkata': [
+    { title: 'Airport Operations', desc: 'Learn terminal management, passenger handling, and ground coordination.' },
+    { title: 'Airline Management', desc: 'Understand airline service standards, scheduling, and operations planning.' },
+    { title: 'Aviation Safety & Compliance', desc: 'Follow industry safety standards and regulatory compliance requirements.' },
+    { title: 'Aviation Economics', desc: 'Explore revenue drivers, route economics, and commercial airline fundamentals.' },
+    { title: 'Aviation Law & Regulations', desc: 'Study core legal frameworks governing domestic and international aviation.' },
+    { title: 'Simulation Lab Practice', desc: 'Build hands-on confidence managing real-world aviation workflows in labs.' },
+  ],
+  'bba-course-in-kolkata': [
+    { title: 'Business Strategy', desc: 'Develop analytical thinking to plan growth and solve business challenges.' },
+    { title: 'Marketing Management', desc: 'Understand customer behaviour, branding, and modern marketing campaigns.' },
+    { title: 'Financial Management', desc: 'Master budgeting, financial planning, and core business accounting concepts.' },
+    { title: 'Human Resource Management', desc: 'Learn recruitment, team coordination, and workplace people management.' },
+    { title: 'Operations Management', desc: 'Improve business processes, service delivery, and daily efficiency.' },
+    { title: 'Leadership & Communication', desc: 'Strengthen presentations, workplace communication, and team leadership.' },
+  ],
+  'bca-course-in-kolkata': [
+    { title: 'Programming Languages', desc: 'Build strong coding fundamentals across core modern programming languages.' },
+    { title: 'Software Engineering', desc: 'Learn structured design, testing, and software development lifecycles.' },
+    { title: 'Data Structures', desc: 'Organise and process data efficiently to solve programming problems.' },
+    { title: 'Database Management', desc: 'Design, query, and maintain structured databases for real applications.' },
+    { title: 'Computer Networking', desc: 'Understand network architecture, protocols, and system connectivity.' },
+    { title: 'Hands-On Lab Training', desc: 'Apply technical concepts directly through guided lab work and mentoring.' },
+  ],
+};
+const learningTopics = learningTopicsByCourse[course.slug] ?? [];
 
 const siblings = course.qualifications.filter((q) => q.id !== program.id);
-const eligibilityList = Array.isArray(program.eligibility) ? program.eligibility : [program.eligibility];
 
 const inputClass =
   'w-full rounded-xl border border-(--line) bg-(--surface) px-4 py-3 text-[.94rem] text-(--ink) placeholder:text-(--body-text)/70 outline-none transition-colors focus:border-(--brand-deep) focus:bg-white focus:ring-2 focus:ring-(--brand-deep)/10';
@@ -70,110 +143,109 @@ const inputClass =
     ]}
   />
 
-  <section class="bg-white py-[clamp(3rem,5.5vw,5rem)]">
+  <section class="bg-[linear-gradient(180deg,var(--surface)_0%,var(--surface)_34%,#ffffff_100%)] py-[clamp(3rem,5.5vw,5rem)]">
     <div class="container mx-auto px-4">
       <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,1fr)_370px] lg:gap-12">
-        <!-- Left column: Feature image, overview, eligibility, course overview & related programs -->
+        <!-- Left column: Starts directly at Program Overview -->
         <div class="min-w-0 space-y-10">
-          <div class="overflow-hidden rounded-3xl border border-(--line) bg-(--surface) shadow-[0_18px_46px_rgba(3,19,93,0.09)]" data-reveal>
-            <img
-              src={program.image.src}
-              width={program.image.width}
-              height={program.image.height}
-              alt={program.imageAlt}
-              loading="eager"
-              fetchpriority="high"
-              class="aspect-[16/9.5] w-full object-cover"
-            />
-          </div>
-
-          <!-- Program Overview -->
-          <div data-reveal>
-            <p class:list={[markedEyebrow, 'mb-3! text-(--brand-red)']}>Program Overview</p>
-            <h2 class="font-display text-[clamp(1.9rem,1.4rem+1.8vw,3rem)] font-semibold leading-[1.12] tracking-[-.035em] text-(--brand-deep)">
-              {program.title}
-              <span class="block text-(--body-text)/60">{program.level.toLowerCase()} program details</span>
-            </h2>
-            <p class="mt-5! text-[17px] leading-[1.82] text-(--body-text)">
-              {program.description}
-            </p>
-          </div>
-
-          <!-- Program Quick Facts Card (moved to content side) -->
-          <div class="rounded-3xl border border-(--line) bg-white p-6 shadow-sm sm:p-7" data-reveal>
+          <!-- Program Overview Card: Duration, Level, Eligibility (3 in 1 row) -->
+          <div class="rounded-3xl bg-white p-6 shadow-[0_14px_36px_rgba(3,19,93,0.08)] sm:p-7" data-reveal>
             <div class="flex flex-wrap items-center justify-between gap-4 border-b border-(--line) pb-4">
-              <h3 class="font-display text-[1.25rem] font-semibold text-(--brand-deep)">
+              <h2 class="font-display text-[1.35rem] font-semibold text-(--brand-deep)">
                 Program Overview
-              </h3>
+              </h2>
               <ChefButton compact href="/admissions/apply-online/">Apply Online</ChefButton>
             </div>
-            <dl class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div class="flex items-center gap-3 rounded-xl bg-[#f5f5f5] px-4 py-3">
+            <dl class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <div class="flex items-center gap-3 rounded-xl bg-[#f5f5f5] px-4 py-3.5">
+                <Clock size={19} className="shrink-0 text-(--brand-red)" aria-hidden="true" />
+                <div class="min-w-0">
+                  <dt class="text-[.7rem] font-bold uppercase tracking-[.08em] text-(--body-text)">Duration</dt>
+                  <dd class="mt-0.5 font-display text-[.96rem] font-semibold text-(--brand-deep)">{statedDuration}</dd>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 rounded-xl bg-[#f5f5f5] px-4 py-3.5">
                 <GraduationCap size={19} className="shrink-0 text-(--brand-red)" aria-hidden="true" />
                 <div class="min-w-0">
-                  <dt class="text-[.72rem] font-bold uppercase tracking-[.08em] text-(--body-text)">Level</dt>
-                  <dd class="font-bold text-(--brand-deep)">{program.level}</dd>
+                  <dt class="text-[.7rem] font-bold uppercase tracking-[.08em] text-(--body-text)">Level</dt>
+                  <dd class="mt-0.5 font-display text-[.96rem] font-semibold text-(--brand-deep)">{cleanLevel}</dd>
                 </div>
               </div>
-              <div class="flex items-center gap-3 rounded-xl bg-[#f5f5f5] px-4 py-3">
-                <BookOpen size={19} className="shrink-0 text-(--brand-red)" aria-hidden="true" />
+              <div class="flex items-center gap-3 rounded-xl bg-[#f5f5f5] px-4 py-3.5">
+                <ShieldCheck size={19} className="shrink-0 text-(--brand-red)" aria-hidden="true" />
                 <div class="min-w-0">
-                  <dt class="text-[.72rem] font-bold uppercase tracking-[.08em] text-(--body-text)">Course</dt>
-                  <dd class="font-bold text-(--brand-deep)">{course.cardTitle}</dd>
-                </div>
-              </div>
-              {statedDuration && (
-                <div class="flex items-center gap-3 rounded-xl bg-[#f5f5f5] px-4 py-3">
-                  <Clock size={19} className="shrink-0 text-(--brand-red)" aria-hidden="true" />
-                  <div class="min-w-0">
-                    <dt class="text-[.72rem] font-bold uppercase tracking-[.08em] text-(--body-text)">Duration</dt>
-                    <dd class="font-bold text-(--brand-deep)">{statedDuration}</dd>
-                  </div>
-                </div>
-              )}
-              <div class="flex items-center gap-3 rounded-xl bg-[#f5f5f5] px-4 py-3">
-                <MapPin size={19} className="shrink-0 text-(--brand-red)" aria-hidden="true" />
-                <div class="min-w-0">
-                  <dt class="text-[.72rem] font-bold uppercase tracking-[.08em] text-(--body-text)">Campus</dt>
-                  <dd class="font-bold text-(--brand-deep)">Newtown, Kolkata</dd>
+                  <dt class="text-[.7rem] font-bold uppercase tracking-[.08em] text-(--body-text)">Eligibility</dt>
+                  <dd class="mt-0.5 font-display text-[.96rem] font-semibold leading-snug text-(--brand-deep)">{shortEligibility}</dd>
                 </div>
               </div>
             </dl>
           </div>
 
-          <!-- Eligibility Card (reference chapter-box style) -->
-          <div class="rounded-3xl border border-(--line) bg-white p-6 shadow-sm sm:p-7" data-reveal>
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-(--line) pb-4">
-              <h3 class="font-display text-[1.25rem] font-semibold text-(--brand-deep)">
+          <!-- What You Will Learn Section: clean numbered editorial syllabus -->
+          {learningTopics.length > 0 && (
+            <div data-reveal>
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-(--brand-deep)/12 pb-3.5">
+                <h2 class="inline-flex items-center gap-2.5 font-display text-[1.45rem] font-semibold text-(--brand-deep)">
+                  <span aria-hidden="true" class="h-[0.85em] w-[4px] rounded-full bg-(--brand-red)"></span>
+                  <span>What You Will Learn</span>
+                </h2>
+                <span class="text-xs font-extrabold uppercase tracking-[.1em] text-(--brand-red)">
+                  {learningTopics.length} Core Areas
+                </span>
+              </div>
+              <ol class="mt-2 grid grid-cols-1 gap-x-9 sm:grid-cols-2">
+                {learningTopics.map((topic, idx) => (
+                  <li class="group flex items-start gap-4 border-b border-(--line) py-5 transition-colors">
+                    <span class="mt-0.5 w-8 shrink-0 font-display text-[1.35rem] font-semibold leading-none tracking-[-0.02em] text-(--brand-red)/35 tabular-nums transition-colors duration-200 group-hover:text-(--brand-red)">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <div class="min-w-0 flex-1">
+                      <h3 class="font-display text-[1.04rem] font-semibold leading-snug text-(--brand-deep) transition-colors duration-200 group-hover:text-(--brand-red)">
+                        {topic.title}
+                      </h3>
+                      <p class="mt-1.5! text-[16px] leading-normal text-(--body-text)">
+                        {topic.desc}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
+
+          <!-- Eligibility Criteria (no background box) -->
+          <div data-reveal>
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-(--line) pb-3">
+              <h2 class="font-display text-[1.35rem] font-semibold text-(--brand-deep)">
                 Eligibility Criteria
-              </h3>
+              </h2>
               <span class="text-xs font-extrabold uppercase tracking-[.1em] text-(--brand-red)">
                 {eligibilityList.length} {eligibilityList.length === 1 ? 'Requirement' : 'Requirements'}
               </span>
             </div>
             <ul class="mt-4 space-y-2.5">
               {eligibilityList.map((item) => (
-                <li class="flex items-start gap-3 rounded-xl bg-[#f5f5f5] px-4 py-3 text-[.96rem] leading-relaxed text-(--ink)">
-                  <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-(--brand-red)" aria-hidden="true" />
+                <li class="flex items-start gap-3 py-1 text-[16px] leading-normal text-(--ink)">
+                  <CheckCircle2 size={18} className="mt-1 shrink-0 text-(--brand-red)" aria-hidden="true" />
                   <span>{item}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <!-- Course Family Context Card (reference chapter-box style) -->
-          <div class="rounded-3xl border border-(--line) bg-white p-6 shadow-sm sm:p-7" data-reveal>
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-(--line) pb-4">
-              <h3 class="font-display text-[1.25rem] font-semibold text-(--brand-deep)">
+          <!-- About Course Family (no background box) -->
+          <div data-reveal>
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-(--line) pb-3">
+              <h2 class="font-display text-[1.35rem] font-semibold text-(--brand-deep)">
                 About {course.cardTitle} at Runax
-              </h3>
+              </h2>
               <a href={course.path} class="text-xs font-bold text-(--brand-red)! hover:text-(--brand-deep)!">
                 View All Options
               </a>
             </div>
-            <div class="mt-4 space-y-3 text-[17px] leading-[1.78] text-(--body-text)">
+            <div class="mt-4 space-y-3 text-[16px] leading-normal text-(--body-text)">
               {course.introParagraphs.map((paragraph) => (
-                <p class="rounded-xl px-4 py-3.5 text-(--ink)/90">{paragraph}</p>
+                <p>{paragraph}</p>
               ))}
             </div>
           </div>
@@ -188,7 +260,7 @@ const inputClass =
                 {siblings.map((item) => (
                   <a
                     href={`/${course.slug}/${item.id}/`}
-                    class="group flex items-center gap-4 rounded-2xl border border-[#e8e8e8] bg-[#f5f5f5] p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-(--brand)/30 hover:bg-white hover:shadow-[0_12px_28px_rgba(3,19,93,0.08)]"
+                    class="group flex items-center gap-4 rounded-2xl bg-[#03135D]/[0.045] p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#03135D]/[0.08] hover:shadow-[0_12px_28px_rgba(3,19,93,0.09)]"
                   >
                     <img
                       src={item.image.src}
@@ -214,7 +286,7 @@ const inputClass =
           <div>
             <a
               href={course.path}
-              class="inline-flex items-center gap-2 rounded-full border border-(--line) bg-(--surface) px-6 py-3 text-sm font-bold text-(--brand-deep)! transition-colors hover:border-(--brand-red) hover:text-(--brand-red)!"
+              class="inline-flex items-center gap-2 rounded-full border border-(--line) bg-white px-6 py-3 text-sm font-bold text-(--brand-deep)! transition-colors hover:border-(--brand-red) hover:text-(--brand-red)!"
             >
               <ArrowLeft size={16} aria-hidden="true" />
               Back to {course.cardTitle}
@@ -225,7 +297,7 @@ const inputClass =
         <!-- Right column: Prominent Sticky Enquiry Form -->
         <aside class="lg:sticky lg:top-24" aria-label="Program enquiry form">
           <form
-            class="overflow-hidden rounded-3xl border border-(--brand-deep)/15 bg-white shadow-[0_18px_46px_rgba(3,19,93,0.12)]"
+            class="overflow-hidden rounded-3xl bg-white shadow-[0_18px_46px_rgba(3,19,93,0.12)]"
             method="dialog"
             id="program-enquiry-form"
             aria-labelledby="program-enquiry-title"

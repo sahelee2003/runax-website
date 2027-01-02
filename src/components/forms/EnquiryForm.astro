@@ -6,7 +6,7 @@ import { UserRound, Phone, Mail, Tag, MessageSquare } from 'lucide-react';
 interface Props { quick?: boolean }
 const { quick = false } = Astro.props;
 ---
-<form class={quick ? 'mt-5 min-w-0 rounded-2xl border border-(--line) bg-white p-4 [&_label]:min-w-0' : formCard} method="dialog" id="enquiry" aria-labelledby="enquiry-title" aria-describedby="notice enquiry-note">
+<form class={quick ? 'mt-5 min-w-0 rounded-2xl bg-white p-4 shadow-[0_10px_28px_rgba(3,19,93,0.07)] [&_label]:min-w-0' : formCard} method="dialog" id="enquiry" aria-labelledby="enquiry-title" aria-describedby="notice enquiry-note">
   {quick ? (
     <header class="flex flex-wrap items-center justify-between gap-1">
       <h2 id="enquiry-title" class="text-xl!">Quick Enquiry</h2>

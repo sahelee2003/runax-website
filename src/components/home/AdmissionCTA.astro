@@ -4,6 +4,7 @@ import { site } from '@/data/site';
 import { markedEyebrow } from '@/components/ui/typography';
 import LoopArrow from '@/components/ui/LoopArrow.astro';
 import ctaImg from '@/assets/home/banners/cta-img.webp';
+import GoldUnderline from '@/components/ui/GoldUnderline.astro';
 ---
 <section class="bg-white pt-[clamp(4.2rem,7.5vw,7rem)] pb-[clamp(3.2rem,5.5vw,5rem)]" id="admission-cta">
   <div class="container mx-auto px-4">
@@ -13,14 +14,13 @@ import ctaImg from '@/assets/home/banners/cta-img.webp';
     >
       <!-- Left column: Eyebrow, Heading, Copy & Pill Email Form -->
       <div class="min-w-0 max-w-[54ch] self-center lg:py-16">
-        <p class:list={[markedEyebrow, 'mb-3! text-[#ff8a8f]']}>
+        <p class:list={[markedEyebrow, 'mb-3! text-[#F0C65B]']}>
           Admissions Open {site.intake}
         </p>
         <h2 class="font-display text-[clamp(1.9rem,1.4rem+1.8vw,3rem)] font-semibold leading-[1.12] tracking-[-.035em] text-white!">
-          Start your journey
-          <span class="block text-white/55">with Runax Institute</span>
+          Start Your <GoldUnderline class="text-[#F0C65B]">Journey</GoldUnderline>
         </h2>
-        <p class="mt-4! text-[17px] leading-[1.72] text-white/80">
+        <p class="mt-4! text-[16px] leading-normal text-white/80">
           Get admission updates, course details, and guidance for the upcoming academic session at our Newtown, Kolkata campus.
         </p>
 

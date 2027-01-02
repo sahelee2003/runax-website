@@ -23,11 +23,11 @@ const metadata = metadataFor(Astro.url.pathname);
 
   <section class="bg-(--surface) py-[clamp(3.2rem,6vw,5.25rem)]">
     <div class="container mx-auto px-4">
-      <SectionHeading center eyebrow="Runax Institute Programs" title={coursesOverview.heading} muted="designed for career readiness" />
+      <SectionHeading center eyebrow="Runax Institute Programs" title="Courses We" highlight="Offer" />
 
       <div data-auto-carousel class="-mx-4 mt-11 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-7 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3" data-reveal>
         {courseFamilies.map((course) => (
-          <article class="group flex w-[84%] shrink-0 snap-start flex-col overflow-hidden rounded-[22px] border border-(--line) bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-(--brand-red)/40 hover:shadow-[0_22px_48px_rgba(30,22,102,0.12)] sm:w-auto">
+          <article class="group flex w-[84%] shrink-0 snap-start flex-col overflow-hidden rounded-[22px] bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_48px_rgba(30,22,102,0.12)] sm:w-auto">
             <a href={course.path} class="block aspect-[16/10.5] overflow-hidden bg-(--surface-alt)">
               <img
                 src={course.cardImage.src}
@@ -42,7 +42,7 @@ const metadata = metadataFor(Astro.url.pathname);
               <h2 class="font-display text-[1.35rem] font-semibold text-(--brand-deep) group-hover:text-(--brand-red) transition-colors">
                 <a href={course.path}>{course.cardTitle}</a>
               </h2>
-              <p class="mt-3! flex-1 text-[17px] leading-[1.7] text-(--body-text)">
+              <p class="mt-3! flex-1 text-[16px] leading-normal text-(--body-text)">
                 {course.cardSummary}
               </p>
               <a
